@@ -7,7 +7,7 @@ comportamiento del planificador.
 ## Cómo se ejecuta
 
 ```bash
-# con CTest (30 tests, granulares)
+# con CTest (32 tests, granulares)
 ./build.sh && ctest --test-dir build --output-on-failure
 
 # o compilar y ejecutar de una vez
@@ -27,8 +27,9 @@ fallo).
 | Grupo | Tests | Protege contra |
 |---|---|---|
 | Arranque y CLI | `binario_existe`, `ayuda`, `sin_argumentos` | que el binario no arranque o cambie la interfaz de línea de órdenes |
-| Parser | `parse_blocks`, `parse_move` | que un dominio válido deje de parsear |
-| Planificación (golden) | `plan_blocks`, `plan_move`, `plan_bloques`, `determinismo` | que el motor devuelva **otro plan** sin querer |
+| Parser | `parse_blocks`, `parse_move`, `parse_hddl` | que un dominio válido deje de parsear |
+| Planificación (golden) | `plan_blocks`, `plan_move`, `plan_hddl`, `plan_hddl_const`, `plan_goal_hddl`, `plan_bloques`, `determinismo` | que el motor devuelva **otro plan** sin querer |
+| Recursión y ciclos | `plan_iteracion`, `ciclo_sin_avance` | que la poda de ciclos mate la recursión legítima (tarea que se repite con progreso) o que deje de cortar un bucle que no avanza |
 | Entradas inválidas | `rechaza_goal_plano`, `rechaza_sintaxis`, `rechaza_dominio_incorrecto` | que se acepten dominios/problemas mal formados o que se genere un plan con ellos |
 | Formatos de salida | `salida_texto` (`-o`), `salida_xml` (`-x`), `arbol` (`-t`), `format_output`, `format_output_repeat`, `format_output_order`, `panda_valida` | que se rompa la salida en texto, XML o el árbol de descomposición; `panda_valida` valida con `pandaPIparser` los planes formateados (se omite si no está) |
 | Python embebido | `plan_bloques` | que el intérprete embebido deje de funcionar (se omite si se compiló sin `python3-dev`) |
