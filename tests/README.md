@@ -7,7 +7,7 @@ comportamiento del planificador.
 ## Cómo se ejecuta
 
 ```bash
-# con CTest (25 tests, granulares)
+# con CTest (30 tests, granulares)
 ./build.sh && ctest --test-dir build --output-on-failure
 
 # o compilar y ejecutar de una vez
@@ -48,13 +48,11 @@ cambio altera un plan de forma deliberada, hay que actualizar el golden.
 
 ## Limitaciones conocidas
 
-- **Segfault con *goals* PDDL planos** (`(:goal (and ...))`). El planificador
-  imprime `Los goal 'planos' de pddl no están soportados.` y a continuación
-  muere por señal. Es un fallo **preexistente**, no introducido por estos
-  cambios: la rama de la gramática avisa por `errflow` pero no llama a
-  `yyerror`, así que el error no se contabiliza y el proceso sigue con el
-  objetivo sin definir. El test `rechaza_goal_plano` comprueba el contrato (se
-  avisa y **no** se genera plan), no el fallo.
+- **`:goal` plano con dominio HPDL.** El frontend HDDL compila el `:goal` a una red
+  de tareas, pero necesita las precondiciones de las acciones, que solo conoce si el
+  dominio se ha leído en HDDL. Con un dominio HPDL se emite un error explicando que
+  ahí el objetivo se escribe con `(:tasks-goal ...)` (antes el parser moría con
+  segfault). El test `rechaza_goal_plano` cubre ese caso.
 - **El código de salida del planificador es 0 aunque haya errores de parseo**
   (lo decide así su `main`). Por eso los tests de rechazo comprueban el texto de
   error en lugar del código de retorno.
