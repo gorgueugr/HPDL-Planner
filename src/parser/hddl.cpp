@@ -19,10 +19,10 @@
 #include <vector>
 
 #include "hpdl/common/constants.hh"
-#include "hpdl/common/constantSymbol.hh"
+#include "hpdl/common/constantsymbol.hh"
 #include "hpdl/common/termTable.hh"
 #include "hpdl/common/type.hh"
-#include "hpdl/common/variableSymbol.hh"
+#include "hpdl/common/variablesymbol.hh"
 #include "hpdl/htn/task.hh"
 #include "hpdl/common/meta.hh"
 #include "hpdl/domain/domain.hh"
