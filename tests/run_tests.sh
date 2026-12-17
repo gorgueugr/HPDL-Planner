@@ -100,6 +100,19 @@ t_plan_goal_hddl() {
     eq "hddl: :goal compilado a red de tareas (sin :htn)" \
        "$got" "$(cat "$EXP/blocks-goal.plan")"
 }
+t_plan_iteracion() {
+    # Recursion legitima: la tarea se repite con los mismos argumentos pero el
+    # estado avanza entre iteraciones (a1, a2, fin). La poda de ciclos no debe
+    # confundirla con un ciclo infinito.
+    local got; got="$(plan -d "$FIX/iteracion.hpdl" -p "$FIX/iteracion-problem.hpdl")"
+    eq "iteracion: recursion con progreso da su plan" \
+       "$got" "$(cat "$EXP/iteracion.plan")"
+}
+t_ciclo_sin_avance() {
+    # Recursion que no cambia el estado: se poda y no hay plan (sin colgarse).
+    local out; out="$(run -d "$FIX/ciclo.hpdl" -p "$FIX/ciclo-problem.hpdl")"
+    lack "ciclo: un bucle que no avanza no da plan" "$out" ":action "
+}
 t_parse_hddl() {
     local out; out="$(run -d "$FIX/blocks-hddl.hddl" -p "$FIX/blocks-hddl-problem.hddl")"
     lack "hddl: parsea sin errores" "$out" "error:"
@@ -292,7 +305,7 @@ t_parser_reproducible() {
 
 # --------------------------------------------------------------------------
 TESTS="binario_existe ayuda sin_argumentos parse_blocks parse_move plan_blocks plan_move
-plan_hddl plan_hddl_const plan_goal_hddl parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
+plan_hddl plan_hddl_const plan_goal_hddl plan_iteracion ciclo_sin_avance parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
 salida_texto salida_xml arbol format_output format_output_repeat format_output_order
 panda_valida includes_resueltos gramatica_sincronizada
 sin_python2 layout sin_flex_bison_en_cmake parser_reproducible"
