@@ -235,7 +235,7 @@ nombre suelto, asi que basta con anadir `include/` al *include path*.
 
 ## Tests
 
-Bateria de tests de integracion (26 tests, sin dependencias externas), pensada para
+Bateria de tests de integracion (30 tests, sin dependencias externas), pensada para
 detectar regresiones en el build, el parser, la planificacion y la estructura del repo:
 
 ```bash
