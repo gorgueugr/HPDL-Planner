@@ -9,12 +9,12 @@
  * their output stays byte-identical to the old direct printing; plan.cpp no
  * longer prints by itself, main picks a writer and calls write().
  */
-#include "hpdl/output/planwriter.hh"
-#include "hpdl/planner/plan.hh"
-#include "hpdl/htn/tasknetwork.hh"
-#include "hpdl/htn/primitivetask.hh"
-#include "hpdl/common/termTable.hh"
-#include "hpdl/common/term.hh"
+#include "output/planwriter.hh"
+#include "core/planner/plan.hh"
+#include "core/htn/tasknetwork.hh"
+#include "core/htn/primitivetask.hh"
+#include "core/common/termTable.hh"
+#include "core/common/term.hh"
 
 #include <iomanip>
 #include <sstream>
@@ -114,7 +114,7 @@ void XmlPlanWriter::write(Plan * plan, const PlanStatistics & stats, ostream * o
     if (!plan || !os)
         return;
     // Historical `-x` call: primitives, no types, temporal network included,
-    // no compound tasks, no inlines (see planner.cpp before the port).
+    // no compound tasks, no inlines (see main.cpp before the port).
     plan->toxml(os, true, false, true);
 }
 
