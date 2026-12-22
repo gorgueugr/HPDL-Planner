@@ -49,6 +49,9 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c
 list(REMOVE_ITEM SOURCES
   "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/constraints/tcnm-pc2.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/constraints/tcnm-pc2-cl.cpp"
+  # legacy planner helpers (RePlan/OldDecision): no caller in the live code
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/planner/replan.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/planner/oldDecision.cpp"
   # el parser generado esta versionado bajo grammar/generated y se anade aparte
   "${GENERATED_DIR}/parser.cpp"
   "${GENERATED_DIR}/lexer.cpp")
@@ -118,7 +121,8 @@ if(HPDL_BUILD_TESTS)
     binario_existe ayuda sin_argumentos parse_blocks parse_move
     plan_blocks plan_move plan_hddl plan_hddl_const plan_goal_hddl plan_iteracion ciclo_sin_avance parse_hddl plan_bloques determinismo
     rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
-    salida_texto salida_xml salida_json arbol format_output format_output_repeat
+    salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl
+    format_output format_output_repeat
     format_output_order panda_valida search_dfs_por_defecto search_desconocida
     includes_resueltos gramatica_sincronizada sin_python2 layout
     sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
