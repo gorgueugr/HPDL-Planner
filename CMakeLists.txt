@@ -44,15 +44,8 @@ endif()
 # --- Sources ----------------------------------------------------------------
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
-# Alternative temporal propagation variants: only the AC3 one is used
-# (USE_AC3, further down). PC2/PC2-CL are never compiled.
+# The generated parser is versioned under grammar/generated and is added separately.
 list(REMOVE_ITEM SOURCES
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/constraints/tcnm-pc2.cpp"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/constraints/tcnm-pc2-cl.cpp"
-  # legacy planner helpers (RePlan/OldDecision): no caller in the live code
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/planner/replan.cpp"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/core/legacy/planner/oldDecision.cpp"
-  # the generated parser is versioned under grammar/generated and is added separately
   "${GENERATED_DIR}/parser.cpp"
   "${GENERATED_DIR}/lexer.cpp")
 
@@ -120,13 +113,16 @@ if(HPDL_BUILD_TESTS)
   set(HPDL_TESTS
     binario_existe ayuda sin_argumentos parse_blocks parse_move
     plan_blocks plan_move plan_hddl plan_hddl_const plan_goal_hddl plan_iteracion ciclo_sin_avance parse_hddl plan_bloques determinismo
+    plan_hddl_constraints lack_hddl_constraints plan_hddl_constraint_typeof lack_hddl_constraint_typeof
+    plan_hddl_ordering_angle lack_hddl_ordering_angle hddl_ordering_forms
+    plan_hddl_head_const lack_hddl_head_const plan_hddl_narrow_sort lack_hddl_narrow_sort
     rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
     salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl
     format_output format_output_repeat
     format_output_order panda_valida search_dfs_por_defecto search_desconocida
     includes_resueltos gramatica_sincronizada sin_python2 layout
     sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
-    sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key)
+    sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto)
   foreach(t ${HPDL_TESTS})
     add_test(NAME ${t}
              COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_tests.sh"
