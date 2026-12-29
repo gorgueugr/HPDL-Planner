@@ -20,6 +20,7 @@
 
 #include "core/common/constants.hh"
 #include "core/common/constantsymbol.hh"
+#include "core/common/parameterContainer.hh"
 #include "core/common/termTable.hh"
 #include "core/common/type.hh"
 #include "core/common/variablesymbol.hh"
@@ -35,6 +36,7 @@
 #include "core/lang/effects/andEffect.hh"
 #include "core/lang/effects/literaleffect.hh"
 #include "core/lang/effects/foralleffect.hh"
+#include "core/lang/effects/wheneffect.hh"
 #include "core/lang/fluentConstant.hh"
 #include "core/lang/fluentNumber.hh"
 #include "core/lang/fluentVar.hh"
@@ -174,6 +176,37 @@ string sanitize(const string & t) {
     return r;
 }
 
+/// Known keyword fields of each section: any other one is reported and dropped.
+const set<string> & actionFields() {
+    static const set<string> f = { ":parameters", ":precondition", ":effect" };
+    return f;
+}
+
+const set<string> & methodFields() {
+    static const set<string> f = { ":task",        ":parameters", ":precondition",
+                                   ":constraints", ":subtasks",   ":ordered-subtasks",
+                                   ":ordered-tasks", ":tasks",    ":ordering" };
+    return f;
+}
+
+const set<string> & taskFields() {
+    static const set<string> f = { ":parameters" };
+    return f;
+}
+
+const set<string> & htnFields() {
+    static const set<string> f = { ":parameters",       ":constraints", ":tasks",
+                                   ":subtasks",         ":ordered-subtasks",
+                                   ":ordered-tasks",    ":ordering" };
+    return f;
+}
+
+const set<string> & problemSections() {
+    static const set<string> f = { ":domain", ":requirements", ":objects",
+                                   ":init",   ":htn",          ":goal" };
+    return f;
+}
+
 /// Copy of the tree replacing atoms according to `m`.
 Node renameNode(const Node & n, const map<string, string> & m) {
     if (!n.list) {
@@ -218,9 +251,15 @@ public:
     map<string, int> achieverCache;
     /// name of each `__goal_*` task (the TaskHeader needs it as meta)
     map<int, string> achieverName;
+    /// the domain declares :conditional-effects (only used to warn otherwise)
+    bool conditionalEffects;
+    /// one warning per domain when :when/:forall effects use it undeclared
+    bool warnedWhen;
+    bool warnedForall;
 
     Builder(Engine * e, Domain * d, Problem * p, Diagnostics * g, int fid)
-        : engine(e), dom(d), prob(p), diag(g), fileid(fid), sameId(-1), noopId(-1) {
+        : engine(e), dom(d), prob(p), diag(g), fileid(fid), sameId(-1), noopId(-1),
+          conditionalEffects(false), warnedWhen(false), warnedForall(false) {
         tt = e->getTermTable();
     }
 
@@ -334,6 +373,28 @@ public:
 
     // --- goals ------------------------------------------------------------
     Goal * goal(const Node & n, Scope * sc);
+
+    /**
+     * Adds the typed variables of a `(?x ?y - type ...)` list to a quantifier
+     * (`ParameterContainer`: a ForallGoal, an ExistsGoal or a ForallEffect)
+     * and binds them in the scope, so the body resolves them. It is what the
+     * HPDL grammar does with `variable_typed_list`.
+     */
+    void quantifiedVariables(const Node & varList, Scope * sc, ParameterContainer * pc) {
+        vector<TypedItem> vs = typedPairs(varList.kids, 0);
+        for (size_t i = 0; i < vs.size(); i++) {
+            pkey v = makeVar(vs[i].name);
+            sc->vars[vs[i].name] = v;
+            pc->addParameter(v);
+            if (!vs[i].type.empty() && sexp::lower(vs[i].type) != "object") {
+                vector<Type *> ts;
+                Type * t = dom->getModificableType(vs[i].type.c_str());
+                if (t)
+                    ts.push_back(t);
+                setTypes(v, ts);
+            }
+        }
+    }
 
     Goal * literalGoal(const Node & n, Scope * sc, bool polarity) {
         if (n.kids.empty())
@@ -819,6 +880,31 @@ public:
         return g;
     }
 
+    /**
+     * Reports the keyword fields of a section (`key value` pairs from `from`
+     * on) that the frontend does not read. Dropping them silently plans over a
+     * model the planner never saw: a method `:effect` (the SHOP2 pre-effect),
+     * `:causal-links` or a misspelled field.
+     */
+    void warnUnknownFields(const Node & sec, size_t from, const set<string> & known,
+                           const string & where, bool method = false) {
+        for (size_t i = from; i + 1 < sec.kids.size(); i++) {
+            if (!isKeyword(sec.kids[i]))
+                continue;
+            const string & key = sec.kids[i].atom;
+            if (known.count(key))
+                continue;
+            if (key == ":causal-links")
+                diag->warning(where + ": :causal-links no soportado, se omite");
+            else if (method && key == ":effect")
+                diag->warning(where + ": efecto de metodo no soportado, se omite: " +
+                              sexp::dump(sec.kids[i + 1]));
+            else
+                diag->warning(where + ": campo desconocido, se omite: " + key + " " +
+                              sexp::dump(sec.kids[i + 1]));
+        }
+    }
+
     Goal * unsupportedConstraint(const Node & n, const string & where) {
         diag->warning(where + ": restriccion no soportada, se omite: " +
                       sexp::dump(n));
@@ -1067,8 +1153,37 @@ public:
             return ae;
         }
         if (h == "when") {
-            diag->warning("efecto condicional (:when) omitido: no soportado por el frontend HDDL");
-            return 0;
+            if (!conditionalEffects && !warnedWhen) {
+                warnedWhen = true;
+                diag->warning("uso de :when sin declarar :conditional-effects");
+            }
+            if (n.kids.size() != 3)
+                return 0;
+            // the condition is a goal in the action/method variable scope (the
+            // same one the precondition uses); the body is another effect
+            Goal * cond = goal(n.kids[1], sc);
+            Effect * body = effect(n.kids[2], sc);
+            if (!cond || !body)
+                return 0;
+            return new WhenEffect(engine, cond, body);
+        }
+        if (h == "forall") {
+            if (!conditionalEffects && !warnedForall) {
+                warnedForall = true;
+                diag->warning("uso de :forall en efecto sin declarar :conditional-effects");
+            }
+            if (n.kids.size() != 3 || !n.kids[1].list)
+                return 0;
+            // the quantified variables live in the body effect only
+            ForallEffect * fe = new ForallEffect(engine);
+            quantifiedVariables(n.kids[1], sc, fe);
+            Effect * body = effect(n.kids[2], sc);
+            if (!body) {
+                delete fe;
+                return 0;
+            }
+            fe->setEffect(body);
+            return fe;
         }
         bool polarity = true;
         const Node * lit = &n;
@@ -1406,6 +1521,7 @@ public:
                 const Node & sec = *acts[a];
                 string name = sec.kids.size() > 1 ? sec.kids[1].atom : "";
                 map<string, Node> f = fieldsOf(sec, 2);
+                warnUnknownFields(sec, 2, actionFields(), "accion " + name);
                 int id = nameId(name);
                 PrimitiveTask * task = new PrimitiveTask(engine, id, newMeta(name));
                 Scope sc;
@@ -1453,6 +1569,7 @@ public:
             // a primitive action with the same name is a domain error
             CompoundTask * ct = new CompoundTask(engine, nameId(name), newMeta(name));
             map<string, Node> f = fieldsOf(sec, 2);
+            warnUnknownFields(sec, 2, taskFields(), "tarea " + name);
             vector<string> pnames;
             map<string, Node>::const_iterator pit = f.find(":parameters");
             if (pit != f.end()) {
@@ -1484,6 +1601,25 @@ public:
             const Node & sec = *meths[i];
             string mname = sec.kids.size() > 1 ? sec.kids[1].atom : "";
             map<string, Node> f = fieldsOf(sec, 2);
+            warnUnknownFields(sec, 2, methodFields(), "metodo " + mname, true);
+            // :ordered-subtasks and :subtasks/:ordering are alternatives in
+            // HDDL; preferring the ordered one silently would plan a network
+            // the file does not describe
+            map<string, Node>::const_iterator ord = f.find(":ordered-subtasks");
+            if (ord == f.end())
+                ord = f.find(":ordered-tasks");
+            if (ord != f.end()) {
+                const char * other = 0;
+                if (f.count(":subtasks"))
+                    other = ":subtasks";
+                else if (f.count(":ordering"))
+                    other = ":ordering";
+                else if (f.count(":tasks"))
+                    other = ":tasks";
+                if (other)
+                    diag->error("metodo " + mname + ": " + ord->first + " y " + other +
+                                " a la vez");
+            }
             map<string, Node>::const_iterator tit = f.find(":task");
             if (tit == f.end()) {
                 diag->warning("metodo " + mname + " sin :task, se omite");
@@ -1658,37 +1794,13 @@ Goal * Builder::goal(const Node & original, Scope * sc) {
     }
     if (h == "forall" && n.kids.size() == 3) {
         ForallGoal * fg = new ForallGoal(engine);
-        vector<TypedItem> vs = typedPairs(n.kids[1].kids, 0);
-        for (size_t i = 0; i < vs.size(); i++) {
-            pkey v = makeVar(vs[i].name);
-            sc->vars[vs[i].name] = v;
-            fg->addParameter(v);
-            if (!vs[i].type.empty() && sexp::lower(vs[i].type) != "object") {
-                vector<Type *> ts;
-                Type * t = dom->getModificableType(vs[i].type.c_str());
-                if (t)
-                    ts.push_back(t);
-                setTypes(v, ts);
-            }
-        }
+        quantifiedVariables(n.kids[1], sc, fg);
         fg->setGoal(goal(n.kids[2], sc));
         return fg;
     }
     if (h == "exists" && n.kids.size() == 3) {
         ExistsGoal * eg = new ExistsGoal(engine);
-        vector<TypedItem> vs = typedPairs(n.kids[1].kids, 0);
-        for (size_t i = 0; i < vs.size(); i++) {
-            pkey v = makeVar(vs[i].name);
-            sc->vars[vs[i].name] = v;
-            eg->addParameter(v);
-            if (!vs[i].type.empty() && sexp::lower(vs[i].type) != "object") {
-                vector<Type *> ts;
-                Type * t = dom->getModificableType(vs[i].type.c_str());
-                if (t)
-                    ts.push_back(t);
-                setTypes(v, ts);
-            }
-        }
+        quantifiedVariables(n.kids[1], sc, eg);
         eg->setGoal(goal(n.kids[2], sc));
         return eg;
     }
@@ -1821,6 +1933,18 @@ bool loadDomain(const std::string & text, const std::string & origin, Domain * d
     b.buildTypes(findSection(body, ":types"), &typeOrder, &typeParents);
     b.buildConstants(findSection(body, ":constants"));
     b.buildPredicates(findSection(body, ":predicates"), &typeOrder, typeParents);
+    // The requirements are not validated, but :conditional-effects is read to
+    // warn (once per domain) when a :when/:forall effect uses it undeclared.
+    const Node * reqSec = findSection(body, ":requirements");
+    if (reqSec) {
+        for (size_t k = 1; k < reqSec->kids.size(); k++) {
+            if (!reqSec->kids[k].list &&
+                sexp::lower(reqSec->kids[k].atom) == ":conditional-effects") {
+                b.conditionalEffects = true;
+                break;
+            }
+        }
+    }
     b.buildActions(body);
     b.buildTasks(body);
 
@@ -1883,6 +2007,15 @@ bool loadProblem(const std::string & text, const std::string & origin, Problem *
         if (define->kids[i].list)
             body.push_back(define->kids[i]);
 
+    for (size_t k = 0; k < body.size(); k++) {
+        if (body[k].kids.empty() || body[k].kids[0].list)
+            continue;
+        const string & sec = body[k].kids[0].atom;
+        if (!problemSections().count(sec))
+            diag->warning("seccion del problema no soportada, se omite: " +
+                          sexp::dump(body[k]));
+    }
+
     Engine * engine = problem->getEngine();
     Domain * dom = engine->getDomain();
     Builder b(engine, dom, problem, diag, (int) engine->getAPI()->files.size());
@@ -1942,6 +2075,11 @@ bool loadProblem(const std::string & text, const std::string & origin, Problem *
 
     if (htn) {
         map<string, Node> fields = fieldsOf(*htn, 1);
+        for (map<string, Node>::const_iterator fi = fields.begin(); fi != fields.end();
+             ++fi)
+            if (!htnFields().count(fi->first))
+                diag->warning(":htn: campo desconocido, se omite: " + fi->first + " " +
+                              sexp::dump(fi->second));
         Builder::Scope sc;
         // The :constraints of the :htn hold at the moment the initial network is
         // chosen: they become the precondition of a synthetic root task whose

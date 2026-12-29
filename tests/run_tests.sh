@@ -276,6 +276,117 @@ t_hddl_constraint_unsupported_warns() {
         "$out" "restriccion no soportada, se omite: (when (done ?x) (ok ?x))"
     has "hddl: la restriccion omitida no impide el plan" "$out" ":action (a o1)"
 }
+t_plan_hddl_when_effect() {
+    # A :when effect of an action is built as the engine's WhenEffect (the
+    # condition is a goal in the action scope, the body another effect). The
+    # HDDL domain and its HPDL twin must give the same plan; the old frontend
+    # warned and dropped the effect (Empty stack).
+    local hddl hpdl
+    hddl="$(plan -d "$FIX_HDDL/when-effect-hddl.hddl" -p "$FIX_HDDL/when-effect-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/when-effect.hpdl" -p "$FIX_HPDL/when-effect-problem.hpdl")"
+    eq "hddl: efecto :when, plan" "$hddl" "$(cat "$EXP/when-effect.plan")"
+    eq "hddl: efecto :when coincide con su gemelo HPDL" "$hddl" "$hpdl"
+}
+t_hddl_when_effect_without_requirement() {
+    # Real HDDL corpora often omit :conditional-effects: the effects are built
+    # anyway, one warning per kind (not per occurrence) and the plan is the
+    # same as with the requirement declared.
+    local out fw ff got
+    out="$(run -d "$FIX_HDDL/when-effect-noreq-hddl.hddl" -p "$FIX_HDDL/when-effect-noreq-hddl-problem.hddl")"
+    has "hddl: :when sin :conditional-effects avisa" \
+        "$out" "uso de :when sin declarar :conditional-effects"
+    has "hddl: :forall en efecto sin :conditional-effects avisa" \
+        "$out" "uso de :forall en efecto sin declarar :conditional-effects"
+    fw="$(printf '%s\n' "$out" | grep -c "uso de :when sin declarar" || true)"
+    ff="$(printf '%s\n' "$out" | grep -c "uso de :forall en efecto sin declarar" || true)"
+    eq "hddl: un solo aviso de :when por dominio" "$fw" "1"
+    eq "hddl: un solo aviso de :forall por dominio" "$ff" "1"
+    got="$(printf '%s\n' "$out" | grep -E '^:action ' || true)"
+    eq "hddl: el aviso de :conditional-effects no impide el plan" \
+       "$got" "$(cat "$EXP/when-effect-noreq-hddl.plan")"
+}
+t_plan_hddl_forall_effect() {
+    # A :forall effect quantifies over every constant of its type: the plan
+    # applies b to o2, which only holds if the forall body was applied to the
+    # whole type. HDDL and its HPDL twin must agree.
+    local hddl hpdl
+    hddl="$(plan -d "$FIX_HDDL/forall-effect-hddl.hddl" -p "$FIX_HDDL/forall-effect-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/forall-effect.hpdl" -p "$FIX_HPDL/forall-effect-problem.hpdl")"
+    eq "hddl: efecto :forall, plan" "$hddl" "$(cat "$EXP/forall-effect.plan")"
+    eq "hddl: efecto :forall coincide con su gemelo HPDL" "$hddl" "$hpdl"
+}
+t_hddl_nested_effects() {
+    # Both nestings of conditional effects: a :when inside a :forall (which
+    # the HPDL grammar also accepts) and a :forall inside a :when (which the
+    # HPDL grammar does not accept; only the HDDL frontend builds it). The
+    # condition of the :when is checked for every candidate, so the variant
+    # without the precondition fails.
+    local got
+    got="$(plan -d "$FIX_HDDL/nested-effect-hddl.hddl" -p "$FIX_HDDL/nested-effect-hddl-problem.hddl")"
+    eq "hddl: :when dentro de :forall, plan" "$got" "$(cat "$EXP/nested-effect-hddl.plan")"
+    got="$(plan -d "$FIX_HDDL/nested-effect-hddl.hddl" -p "$FIX_HDDL/nested-effect-hddl-noplan.hddl")"
+    lack "hddl: :when dentro de :forall respeta la condicion" "$got" ":action "
+    got="$(plan -d "$FIX_HDDL/when-forall-hddl.hddl" -p "$FIX_HDDL/when-forall-hddl-problem.hddl")"
+    eq "hddl: :forall dentro de :when, plan" "$got" "$(cat "$EXP/when-forall-hddl.plan")"
+    got="$(plan -d "$FIX_HDDL/when-forall-hddl.hddl" -p "$FIX_HDDL/when-forall-hddl-noplan.hddl")"
+    lack "hddl: :forall dentro de :when respeta la condicion" "$got" ":action "
+}
+t_hddl_method_effect_warns() {
+    # A method :effect (the SHOP2 pre-effect) and :causal-links are not read by
+    # the frontend: they warn instead of being dropped in silence, and the
+    # method still plans its network.
+    local out
+    out="$(run -d "$FIX_HDDL/method-effect-hddl.hddl" -p "$FIX_HDDL/method-effect-hddl-problem.hddl")"
+    has "hddl: :effect de metodo avisa" \
+        "$out" "metodo m: efecto de metodo no soportado, se omite: (and (q1 ?x))"
+    has "hddl: :causal-links del metodo avisa" \
+        "$out" "metodo m: :causal-links no soportado, se omite"
+    eq "hddl: los campos no soportados del metodo no cambian el plan" \
+       "$(plan -d "$FIX_HDDL/method-effect-hddl.hddl" -p "$FIX_HDDL/method-effect-hddl-problem.hddl")" \
+       "$(cat "$EXP/method-effect-hddl.plan")"
+}
+t_hddl_unknown_fields_warn() {
+    # Any keyword field outside the known set of :action, :task or the
+    # problem's :htn, and any unknown problem section, warn instead of being
+    # ignored silently; the plan is the same.
+    local out
+    out="$(run -d "$FIX_HDDL/unknown-fields-hddl.hddl" -p "$FIX_HDDL/unknown-fields-hddl-problem.hddl")"
+    has "hddl: campo desconocido en :action avisa" \
+        "$out" "accion a: campo desconocido, se omite: :cost 3"
+    has "hddl: campo desconocido en :task avisa" \
+        "$out" "tarea t: campo desconocido, se omite: :cost 2"
+    has "hddl: campo desconocido en :htn avisa" \
+        "$out" ":htn: campo desconocido, se omite: :bogus (x)"
+    has "hddl: seccion del problema no soportada avisa" \
+        "$out" "seccion del problema no soportada, se omite: (:metric total-cost)"
+    eq "hddl: los campos desconocidos no cambian el plan" \
+       "$(plan -d "$FIX_HDDL/unknown-fields-hddl.hddl" -p "$FIX_HDDL/unknown-fields-hddl-problem.hddl")" \
+       "$(cat "$EXP/unknown-fields-hddl.plan")"
+}
+t_hddl_both_subtasks_error() {
+    # :ordered-subtasks and :subtasks/:ordering are alternatives in HDDL: a
+    # method with both is an error, not a silent preference for the ordered
+    # one, and the domain does not plan.
+    local out
+    out="$(run -d "$FIX_HDDL/both-subtasks-hddl.hddl" -p "$FIX_HDDL/both-subtasks-hddl-problem.hddl")"
+    has "hddl: :ordered-subtasks y :subtasks a la vez es error" \
+        "$out" "metodo m: :ordered-subtasks y :subtasks a la vez"
+    lack "hddl: el metodo con las dos formas no planifica" "$out" ":action "
+}
+t_hddl_inline_tree() {
+    # A method without subtasks is filled with the inline action `noop-empty`:
+    # `-t` prints it as `:inline` (in the method network and in the task list)
+    # like the HPDL frontend's inlines, not as a subtask, so a converter does
+    # not count an action that is not in the plan. The plan does not change.
+    local out got
+    out="$(run -t -d "$FIX_HDDL/empty-method-hddl.hddl" -p "$FIX_HDDL/empty-method-hddl-problem.hddl")"
+    has "hddl: la red de un metodo vacio imprime (:inline ())" "$out" "(:inline ())"
+    has "hddl: la lista de tareas imprime la accion inline como (:inline)" \
+        "$out" ":action (:inline)"
+    lack "hddl: noop-empty ya no aparece en el arbol" "$out" "noop-empty"
+    got="$(plan -d "$FIX_HDDL/empty-method-hddl.hddl" -p "$FIX_HDDL/empty-method-hddl-problem.hddl")"
+    eq "hddl: la accion inline no aparece en el plan" "$got" "$(cat "$EXP/empty-method-hddl.plan")"
+}
 t_plan_hddl_head_const() {
     # (:task (t c1)): the method parameter is the task parameter and the plan
     # applies the action to the constant.
@@ -696,6 +807,9 @@ hddl_ordering_forms plan_hddl_ordering_single_angle lack_hddl_ordering_single_an
 plan_hddl_ordering_single_prefix lack_hddl_ordering_single_prefix hddl_ordering_problem_single
 hddl_ordering_bad_shape_warns hddl_constraint_boolean hddl_htn_constraints hddl_constraint_unsupported_warns
 boolean_negation_engine
+plan_hddl_when_effect hddl_when_effect_without_requirement plan_hddl_forall_effect hddl_nested_effects
+hddl_method_effect_warns hddl_unknown_fields_warn hddl_both_subtasks_error
+hddl_inline_tree
 plan_hddl_head_const lack_hddl_head_const plan_hddl_narrow_sort lack_hddl_narrow_sort
 plan_iteracion ciclo_sin_avance parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
 salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl format_output format_output_repeat format_output_order
