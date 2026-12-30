@@ -37,6 +37,18 @@ PAPI::PAPI(TermTable * shared_termtable)
     n_domain_errors=0;
     n_domain_warnings=0;
     hddlInput=true;
+    errtyping = false;
+    errfluents = false;
+    errdisjunctive = false;
+    errexistential = false;
+    erruniversal = false;
+    errnegative = false;
+    errconditionals = false;
+    errmetatags = false;
+    errhtn = false;
+    errder = false;
+    errdurative = false;
+    loaded = false;
     loaders = ModelLoaders::create(hddlInput);
 };
 
@@ -332,4 +344,43 @@ bool PAPI::exec(void * handle, const Header * func, const Unifier * context,
 void PAPI::execQueue(void)
 {
     wpython.execQueue();
+}
+
+// --- Frontend parse state: requirements and parser diagnostics --------------
+
+void PAPI::addRequirement(const char * requirement)
+{
+    if(!hasRequirement(requirement))
+        requirements.push_back(requirement);
+    if(domain && !domain->isTimed() && hasRequirement(":durative-actions"))
+        domain->setTimed();
+}
+
+bool PAPI::hasRequirement(const char * requirement) const
+{
+    vector<string>::const_iterator i;
+    for(i=requirements.begin(); i!= requirements.end();i++)
+        if(0==(*i).compare(requirement))
+            return true;
+
+    //special cases (implies).
+    if(strcmp(requirement,":strips") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":typing") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":negative-preconditions") == 0 && (hasRequirement(":adl") || hasRequirement(":quantified-preconditions")))
+        return true;
+    if(strcmp(requirement,":disjunctive-preconditions") == 0 && (hasRequirement(":adl") || hasRequirement(":quantified-preconditions")))
+        return true;
+    if(strcmp(requirement,":equality") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":quantified-preconditions") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":conditional-effects") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":durative-actions") == 0 && hasRequirement(":timed-initial-literals")){
+        return true;
+    }
+
+    return false;
 }

@@ -108,7 +108,7 @@ uses**. Typing is native (no flattened `type_member_*` predicates needed).
     numeric effect (`(at end (and ...))`, `:when`, `:forall`) is an error.
   - The domain is marked temporal: `:durative-actions`/`:timed-initial-literals` in
     `:requirements` (or a durative action / timed initial literal read) calls
-    `Domain::addRequirement(":durative-actions")`, which sets `Domain::isTimed()`.
+    `PAPI::addRequirement(":durative-actions")`, which sets `Domain::isTimed()`.
   - Timed wrappers are only recognised in a durative action's `:condition`/`:effect` and
     in `:init`; the predicate `at` of the corpus (`(at ?x - locatable ?v - location)`) is
     told apart by shape (`kids[1]` is `start`, `end` or a number and `kids[2]` a list),

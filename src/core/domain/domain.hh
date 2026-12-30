@@ -218,34 +218,6 @@ class Domain : public SessionObject
 	  */
 	vector<Task *> * getUnifyTask(TaskHeader * th, vector<VUndo *> * undo) const;
 
-	/**
-	  @brief Add a PDDL 2.2 requirement to the requires list.
-	  @param requirement the requirement to add (i.e. "strips")
-	  @return */
-	void addRequirement(const char * requirement);
-
-	/**
-	  @brief Look for the requirements of the domain.
-	  @param requirement the requirement to search.
-	  @return true if this is a requirement on the current domain, false otherwise*/
-	bool hasRequirement(const char * requirement);
-
-	/** flag vars for avoid to show repeat error msg */
-	bool errtyping;
-	bool errfluents;
-	bool errdisjunctive;
-	bool errexistential;
-	bool erruniversal;
-	bool errnegative;
-	bool errconditionals;
-	bool errmetatags ;
-	bool errhtn;
-	bool errder;
-	bool errdurative;
-
-	// flag to avoid defining the domain twice
-	bool loaded;
-
 	// dictionaries to transform names
 	// into identifiers
 	/** Dictionary for the identifiers of the literals */
@@ -290,6 +262,12 @@ class Domain : public SessionObject
 	 */
 	inline bool isTimed(void) const {return istimed;};
 
+	/**
+	 * Marks the domain as temporal (the frontend does it when the domain
+	 * declares durative actions/timed initial literals).
+	 */
+	inline void setTimed(void) {istimed = true;};
+
 	// Different configuration flags.
 
 	/** Selected time unit */
@@ -325,8 +303,6 @@ class Domain : public SessionObject
 
 	string name;
 
-	// the requirements on the planner imposed by the domain
-	vector<string> requirements;
 
 	/** Determines whether solving the problem will need the temporal data
 	 * structures */

@@ -2533,7 +2533,7 @@ yyreduce:
     {
   case 8: /* domain_definition_2: domain_definition_31  */
 #line 462 "src/input/grammar/parser.yy"
-                                {engine->getDomain()->addRequirement("strips");}
+                                {papi->addRequirement("strips");}
 #line 2538 "src/input/grammar/generated/parser.cpp"
     break;
 
@@ -2574,14 +2574,14 @@ yyreduce:
   case 23: /* domainName: LEFTPAR PDDL_DOMAIN term_name RIGHTPAR  */
 #line 522 "src/input/grammar/parser.yy"
                                 {
-                                    if(engine->getDomain()->loaded)
+                                    if(papi->loaded)
                                     {
                                         snprintf(parerr,256,"There is a domain [%s] already loaded.",engine->getDomain()->getName());
                                         yyerror(engine, papi, parerr);
                                         YYABORT;
                                     }
                                     engine->getDomain()->setDomainName(((string *)(yyvsp[-1].otype))->c_str());
-                                engine->getDomain()->loaded=true;
+                                papi->loaded=true;
                                     delete (string *)(yyvsp[-1].otype);
                                 }
 #line 2588 "src/input/grammar/generated/parser.cpp"
@@ -2617,97 +2617,97 @@ yyreduce:
 
   case 32: /* require_key: PDDL_STRIPS  */
 #line 570 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":strips");}
+                                { papi->addRequirement(":strips");}
 #line 2622 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 33: /* require_key: PDDL_TYPING  */
 #line 572 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":typing");}
+                                { papi->addRequirement(":typing");}
 #line 2628 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 34: /* require_key: PDDL_NEGATIVE_PRECONDITIONS  */
 #line 574 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":negative-preconditions");}
+                                { papi->addRequirement(":negative-preconditions");}
 #line 2634 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 35: /* require_key: PDDL_DISJUNCTIVE_PRECONDITIONS  */
 #line 576 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":disjunctive-preconditions");}
+                                { papi->addRequirement(":disjunctive-preconditions");}
 #line 2640 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 36: /* require_key: PDDL_EQUALITY  */
 #line 578 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":equality");}
+                                { papi->addRequirement(":equality");}
 #line 2646 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 37: /* require_key: PDDL_EXISTENTIAL_PRECONDITIONS  */
 #line 580 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":existential-preconditions");}
+                                { papi->addRequirement(":existential-preconditions");}
 #line 2652 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 38: /* require_key: PDDL_UNIVERSAL_PRECONDITIONS  */
 #line 582 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":universal-preconditions");}
+                                { papi->addRequirement(":universal-preconditions");}
 #line 2658 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 39: /* require_key: PDDL_QUANTIFIED_PRECONDITIONS  */
 #line 584 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":quantified-preconditions");}
+                                { papi->addRequirement(":quantified-preconditions");}
 #line 2664 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 40: /* require_key: PDDL_CONDITIONAL_EFFECTS  */
 #line 586 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":conditional-effects");}
+                                { papi->addRequirement(":conditional-effects");}
 #line 2670 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 41: /* require_key: PDDL_FLUENTS  */
 #line 588 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":fluents");}
+                                { papi->addRequirement(":fluents");}
 #line 2676 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 42: /* require_key: PDDL_ADL  */
 #line 590 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":adl");}
+                                { papi->addRequirement(":adl");}
 #line 2682 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 43: /* require_key: PDDL_DURATIVE_ACTIONS  */
 #line 592 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":durative-actions");}
+                                { papi->addRequirement(":durative-actions");}
 #line 2688 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 44: /* require_key: PDDL_DERIVED_PREDICATES  */
 #line 594 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":derived-predicates");}
+                                { papi->addRequirement(":derived-predicates");}
 #line 2694 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 45: /* require_key: PDDL_TIMED_INITIAL_LITERALS  */
 #line 596 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":timed-initial-literals");}
+                                { papi->addRequirement(":timed-initial-literals");}
 #line 2700 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 46: /* require_key: META_TAGS  */
 #line 598 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":metatags");}
+                                { papi->addRequirement(":metatags");}
 #line 2706 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 47: /* require_key: HTN_EXPANSION  */
 #line 600 "src/input/grammar/parser.yy"
-                                { engine->getDomain()->addRequirement(":htn-expansion");}
+                                { papi->addRequirement(":htn-expansion");}
 #line 2712 "src/input/grammar/generated/parser.cpp"
     break;
 
@@ -2722,9 +2722,9 @@ yyreduce:
   case 49: /* types_def: LEFTPAR PDDL_TYPES typed_list RIGHTPAR  */
 #line 611 "src/input/grammar/parser.yy"
                                 {
-                                    if(!engine->getDomain()->errtyping && !engine->getDomain()->hasRequirement(":typing"))
+                                    if(!papi->errtyping && !papi->hasRequirement(":typing"))
                                     {
-                                        engine->getDomain()->errtyping = true;
+                                        papi->errtyping = true;
                                         yyerror(engine, papi, "Using a clause that requires `:typing' and is not declared in requirements clause");
                                     }
                                 // check that the types have been correctly defined
@@ -3205,9 +3205,9 @@ yyreduce:
   case 84: /* functions_def: LEFTPAR PDDL_FUNCTIONS function_typed_list RIGHTPAR  */
 #line 1023 "src/input/grammar/parser.yy"
                                 {
-                                    if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                    if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 }
@@ -3331,9 +3331,9 @@ yyreduce:
   case 97: /* structure_def: derived_def  */
 #line 1140 "src/input/grammar/parser.yy"
                                 {
-                                  if(!engine->getDomain()->errder && !engine->getDomain()->hasRequirement(":derived-predicates"))
+                                  if(!papi->errder && !papi->hasRequirement(":derived-predicates"))
                                   {
-                                        engine->getDomain()->errhtn = true;
+                                        papi->errhtn = true;
                                         yyerror(engine, papi, "Using a clause that requires `:derived-predicates' and is not declared in requirements clause");
                                   }
                                 }
@@ -3442,9 +3442,9 @@ yyreduce:
                                         tv->clear();
                                         delete tv;
                                 }
-                                if(!engine->getDomain()->errhtn && !engine->getDomain()->hasRequirement(":htn-expansion"))
+                                if(!papi->errhtn && !papi->hasRequirement(":htn-expansion"))
                                 {
-                                        engine->getDomain()->errhtn = true;
+                                        papi->errhtn = true;
                                         yyerror(engine, papi, "Using a clause that requires `:htn-expansion' and is not declared in requirements clause");
                                 }
                                 CompoundTask * compTask= cbuilding;
@@ -3827,9 +3827,9 @@ yyreduce:
                                 }
 
                                     (yyval.otype) = mt;
-                                    if(!engine->getDomain()->errmetatags && !engine->getDomain()->hasRequirement(":metatags"))
+                                    if(!papi->errmetatags && !papi->hasRequirement(":metatags"))
                                     {
-                                        engine->getDomain()->errmetatags = true;
+                                        papi->errmetatags = true;
                                         yyerror(engine, papi, "Using a clause that requires `:metatags' and is not declared in requirements clause");
                                     }
                                 }
@@ -4255,9 +4255,9 @@ yyreduce:
                                 {
                                 FluentVar * fv = (FluentVar *) (yyvsp[-2].otype);
                                 BoundGoal * bg = new BoundGoal(engine, fv,(Evaluable *)(yyvsp[-1].otype));
-                                    if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                    if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 (yyval.otype) = bg;
@@ -4385,9 +4385,9 @@ yyreduce:
                                 g->setPolarity(true);
                                 }
                                 /* negative-preconditions */
-                                if(!engine->getDomain()->errnegative && !engine->getDomain()->hasRequirement(":negative-preconditions"))
+                                if(!papi->errnegative && !papi->hasRequirement(":negative-preconditions"))
                                 {
-                                        engine->getDomain()->errnegative = true;
+                                        papi->errnegative = true;
                                 yyerror(engine, papi, "Using a clause that requires `:negative-preconditions' and is not declared in requirements clause");
                                 }
                                 (yyval.otype) = g;
@@ -4399,9 +4399,9 @@ yyreduce:
 #line 1931 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new ImplyGoal(engine, (Goal *) (yyvsp[-2].otype), (Goal *) (yyvsp[-1].otype));
-                                    if(!engine->getDomain()->errdisjunctive && !engine->getDomain()->hasRequirement(":disjunctive-preconditions"))
+                                    if(!papi->errdisjunctive && !papi->hasRequirement(":disjunctive-preconditions"))
                                     {
-                                        engine->getDomain()->errdisjunctive = true;
+                                        papi->errdisjunctive = true;
                                         yyerror(engine, papi, "Using a clause that requires `:disjunctive-preconditions' and is not declared in requirements clause");
                                     }
                                 }
@@ -4433,9 +4433,9 @@ yyreduce:
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
                                 fag->setGoal(g);
                                 /* universal-preconditions */
-                                    if(!engine->getDomain()->errexistential && !engine->getDomain()->hasRequirement(":existential-preconditions"))
+                                    if(!papi->errexistential && !papi->hasRequirement(":existential-preconditions"))
                                     {
-                                        engine->getDomain()->errexistential = true;
+                                        papi->errexistential = true;
                                         yyerror(engine, papi, "Using a clause that requires `:existential-preconditions' and is not declared in requirements clause");
                                     }
                                 (yyval.otype) = fag;
@@ -4470,9 +4470,9 @@ yyreduce:
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
                                 fag->setGoal(g);
                                 /* universal-preconditions */
-                                    if(!engine->getDomain()->erruniversal && !engine->getDomain()->hasRequirement(":universal-preconditions"))
+                                    if(!papi->erruniversal && !papi->hasRequirement(":universal-preconditions"))
                                     {
-                                        engine->getDomain()->erruniversal = true;
+                                        papi->erruniversal = true;
                                         yyerror(engine, papi, "Using a clause that requires `:universal-preconditions' and is not declared in requirements clause");
                                     }
                                 (yyval.otype) = fag;
@@ -4498,9 +4498,9 @@ yyreduce:
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
                                 TimeInterval * ti = (TimeInterval *) (yyvsp[-2].otype);
                                 g->setTime(ti);
-                                    if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                    if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                     {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                     }
                                     if(!isDurative) {
@@ -5337,9 +5337,9 @@ yyreduce:
                                 else{
                                         ((FluentEffect *)e)->setTime(ti);
                                 }
-                                    if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                    if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                     {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                     }
                                     if(!isDurative)
@@ -5377,9 +5377,9 @@ yyreduce:
                                 ForallEffect * fae = (ForallEffect *) (yyvsp[-6].otype);
                                 Effect * e = (Effect *) (yyvsp[-1].otype);
                                 fae->setEffect(e);
-                                    if(!engine->getDomain()->errconditionals && !engine->getDomain()->hasRequirement(":conditional-effects"))
+                                    if(!papi->errconditionals && !papi->hasRequirement(":conditional-effects"))
                                     {
-                                        engine->getDomain()->errconditionals = true;
+                                        papi->errconditionals = true;
                                         yyerror(engine, papi, "Using a clause that requires `:conditional-effects' and is not declared in requirements clause");
                                     }
                                 (yyval.otype) = fae;
@@ -5391,9 +5391,9 @@ yyreduce:
 #line 2825 "src/input/grammar/parser.yy"
                                 {
                                 WhenEffect * we = new WhenEffect(engine, (Goal *)(yyvsp[-2].otype),(Effect *)(yyvsp[-1].otype));
-                                    if(!engine->getDomain()->errconditionals && !engine->getDomain()->hasRequirement(":conditional-effects"))
+                                    if(!papi->errconditionals && !papi->hasRequirement(":conditional-effects"))
                                     {
-                                        engine->getDomain()->errconditionals = true;
+                                        papi->errconditionals = true;
                                         yyerror(engine, papi, "Using a clause that requires `:conditional-effects' and is not declared in requirements clause");
                                     }
                                 (yyval.otype) = we;
@@ -5428,9 +5428,9 @@ yyreduce:
 #line 2851 "src/input/grammar/parser.yy"
                                 {
                                 FluentEffect * fe = new FluentEffect(engine, (FOperation)(yyvsp[-3].type_int),(FluentLiteral *)(yyvsp[-2].otype),(Evaluable *)(yyvsp[-1].otype));
-                                    if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                    if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 (yyval.otype) = fe;
@@ -5557,9 +5557,9 @@ yyreduce:
                                 Function * f = (Function *) (yyvsp[-2].otype);
                                 f->setValue((yyvsp[-1].type_number));
                                 papi->problem->addToInitialState(f);
-                                if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 }
@@ -5587,9 +5587,9 @@ yyreduce:
                                         l->setTime(n);
                                 }
                                     /*requires timed-initial-literals */
-                                if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                 {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:timed-initial-literals' and is not declared in requirements clause");
                                 }
                                 papi->problem->addToInitialState(l);
@@ -5603,9 +5603,9 @@ yyreduce:
                                 LiteralEffect * l = (LiteralEffect *) (yyvsp[-1].otype);
                                 TimeLineLiteralEffect * tl = new TimeLineLiteralEffect(engine, l->getId(),l->getMetaId(),l->getParameters(),l->getPolarity());
                                 delete l;
-                                if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                 {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:timed-initial-literals' and is not declared in requirements clause");
                                 }
                                 tl->setInterval((int)(yyvsp[-5].type_number),(int)(yyvsp[-3].type_number));
@@ -5647,9 +5647,9 @@ yyreduce:
 #line 3038 "src/input/grammar/parser.yy"
                                 {
                                 papi->problem->setInitialGoal((TaskNetwork *)(yyvsp[-1].otype));
-                                   if(!engine->getDomain()->errhtn && !engine->getDomain()->hasRequirement(":htn-expansion"))
+                                   if(!papi->errhtn && !papi->hasRequirement(":htn-expansion"))
                                    {
-                                        engine->getDomain()->errhtn = true;
+                                        papi->errhtn = true;
                                         yyerror(engine, papi, "Using a clause that requires `:htn-expansion' that is not declared in requirements clause");
                                    }
                                 if((yyvsp[-3].otype)){
@@ -5829,8 +5829,8 @@ yyreduce:
                                  engine->getDomain()->addTask(priTask);
                                  delete context;
                                  context = 0;
-                                 if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions")){
-                                     engine->getDomain()->errdurative = true;
+                                 if(!papi->errdurative && !papi->hasRequirement(":durative-actions")){
+                                     papi->errdurative = true;
                                      yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                  }
                                 }

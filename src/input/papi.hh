@@ -145,6 +145,35 @@ class PAPI: public AxiomEvaluator {
                       UnifierTable * ut, double * res) const;
     virtual void execQueue(void);
 
+    // --- Frontend parse state: PDDL/HPDL requirements and parser diagnostics ---
+    // (they used to live in Domain; only the frontends use them. Domain keeps
+    // only isTimed(), which addRequirement sets for :durative-actions.)
+
+    /**
+     * Adds a requirement to the list. :durative-actions (implied by
+     * :timed-initial-literals) marks the loaded domain as timed.
+     */
+    void addRequirement(const char * requirement);
+
+    /** Whether the requirement holds (including the PDDL implications: :adl => ...). */
+    bool hasRequirement(const char * requirement) const;
+
+    /** flag vars for avoid to show repeat error msg */
+    bool errtyping;
+    bool errfluents;
+    bool errdisjunctive;
+    bool errexistential;
+    bool erruniversal;
+    bool errnegative;
+    bool errconditionals;
+    bool errmetatags;
+    bool errhtn;
+    bool errder;
+    bool errdurative;
+
+    // flag to avoid defining the domain twice
+    bool loaded;
+
     /** Records a file as the current origin (fileid = id of the new entry). */
     void recordFile(const std::string & name);
 
@@ -209,6 +238,9 @@ class PAPI: public AxiomEvaluator {
     int n_problem_warnings;
     int n_domain_errors;
     int n_domain_warnings;
+
+    // requirements declared by the domain being parsed
+    vector<string> requirements;
 
     // fallback registry when the PAPI has no session
     std::vector<std::string> ownFiles;

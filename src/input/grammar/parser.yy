@@ -459,7 +459,7 @@ domain_definition:              LEFTPAR PDDL_DEFINE
 
 domain_definition_2:            require_def  domain_definition_31
                                 | domain_definition_31
-                                {engine->getDomain()->addRequirement("strips");}
+                                {papi->addRequirement("strips");}
                                 ;
 domain_definition_31:            customization_def domain_definition_32
                                 | domain_definition_32
@@ -520,14 +520,14 @@ domain_definition_7:            structure_def_list RIGHTPAR
 
 domainName:                     LEFTPAR PDDL_DOMAIN term_name RIGHTPAR
                                 {
-                                    if(engine->getDomain()->loaded)
+                                    if(papi->loaded)
                                     {
                                         snprintf(parerr,256,"There is a domain [%s] already loaded.",engine->getDomain()->getName());
                                         yyerror(engine, papi, parerr);
                                         YYABORT;
                                     }
                                     engine->getDomain()->setDomainName(((string *)$3)->c_str());
-                                engine->getDomain()->loaded=true;
+                                papi->loaded=true;
                                     delete (string *)$3;
                                 }
                                 | error
@@ -567,37 +567,37 @@ require_key_list:               /* empty */
                                 ;
 
 require_key:                    PDDL_STRIPS
-                                { engine->getDomain()->addRequirement(":strips");}
+                                { papi->addRequirement(":strips");}
                                 |PDDL_TYPING
-                                { engine->getDomain()->addRequirement(":typing");}
+                                { papi->addRequirement(":typing");}
                                 |PDDL_NEGATIVE_PRECONDITIONS
-                                { engine->getDomain()->addRequirement(":negative-preconditions");}
+                                { papi->addRequirement(":negative-preconditions");}
                                 |PDDL_DISJUNCTIVE_PRECONDITIONS
-                                { engine->getDomain()->addRequirement(":disjunctive-preconditions");}
+                                { papi->addRequirement(":disjunctive-preconditions");}
                                 |PDDL_EQUALITY
-                                { engine->getDomain()->addRequirement(":equality");}
+                                { papi->addRequirement(":equality");}
                                 |PDDL_EXISTENTIAL_PRECONDITIONS
-                                { engine->getDomain()->addRequirement(":existential-preconditions");}
+                                { papi->addRequirement(":existential-preconditions");}
                                 |PDDL_UNIVERSAL_PRECONDITIONS
-                                { engine->getDomain()->addRequirement(":universal-preconditions");}
+                                { papi->addRequirement(":universal-preconditions");}
                                 |PDDL_QUANTIFIED_PRECONDITIONS
-                                { engine->getDomain()->addRequirement(":quantified-preconditions");}
+                                { papi->addRequirement(":quantified-preconditions");}
                                 |PDDL_CONDITIONAL_EFFECTS
-                                { engine->getDomain()->addRequirement(":conditional-effects");}
+                                { papi->addRequirement(":conditional-effects");}
                                 |PDDL_FLUENTS
-                                { engine->getDomain()->addRequirement(":fluents");}
+                                { papi->addRequirement(":fluents");}
                                 |PDDL_ADL
-                                { engine->getDomain()->addRequirement(":adl");}
+                                { papi->addRequirement(":adl");}
                                 |PDDL_DURATIVE_ACTIONS
-                                { engine->getDomain()->addRequirement(":durative-actions");}
+                                { papi->addRequirement(":durative-actions");}
                                 |PDDL_DERIVED_PREDICATES
-                                { engine->getDomain()->addRequirement(":derived-predicates");}
+                                { papi->addRequirement(":derived-predicates");}
                                 |PDDL_TIMED_INITIAL_LITERALS
-                                { engine->getDomain()->addRequirement(":timed-initial-literals");}
+                                { papi->addRequirement(":timed-initial-literals");}
                                 | META_TAGS
-                                { engine->getDomain()->addRequirement(":metatags");}
+                                { papi->addRequirement(":metatags");}
                                 |HTN_EXPANSION
-                                { engine->getDomain()->addRequirement(":htn-expansion");}
+                                { papi->addRequirement(":htn-expansion");}
                                 ;
 
 
@@ -609,9 +609,9 @@ term_name:                        PDDL_NAME
 
 types_def:                      LEFTPAR PDDL_TYPES typed_list RIGHTPAR
                                 {
-                                    if(!engine->getDomain()->errtyping && !engine->getDomain()->hasRequirement(":typing"))
+                                    if(!papi->errtyping && !papi->hasRequirement(":typing"))
                                     {
-                                        engine->getDomain()->errtyping = true;
+                                        papi->errtyping = true;
                                         yyerror(engine, papi, "Using a clause that requires `:typing' and is not declared in requirements clause");
                                     }
                                 // check that the types have been correctly defined
@@ -1021,9 +1021,9 @@ var_typel:                        /* empty */
 
 functions_def:                  LEFTPAR PDDL_FUNCTIONS function_typed_list RIGHTPAR
                                 {
-                                    if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                    if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 }
@@ -1138,9 +1138,9 @@ structure_def:                   action_def
                                 | durative_action_def
                                 | derived_def
                                 {
-                                  if(!engine->getDomain()->errder && !engine->getDomain()->hasRequirement(":derived-predicates"))
+                                  if(!papi->errder && !papi->hasRequirement(":derived-predicates"))
                                   {
-                                        engine->getDomain()->errhtn = true;
+                                        papi->errhtn = true;
                                         yyerror(engine, papi, "Using a clause that requires `:derived-predicates' and is not declared in requirements clause");
                                   }
                                 }
@@ -1243,9 +1243,9 @@ htn_task_def:                   LEFTPAR
                                         tv->clear();
                                         delete tv;
                                 }
-                                if(!engine->getDomain()->errhtn && !engine->getDomain()->hasRequirement(":htn-expansion"))
+                                if(!papi->errhtn && !papi->hasRequirement(":htn-expansion"))
                                 {
-                                        engine->getDomain()->errhtn = true;
+                                        papi->errhtn = true;
                                         yyerror(engine, papi, "Using a clause that requires `:htn-expansion' and is not declared in requirements clause");
                                 }
                                 CompoundTask * compTask= cbuilding;
@@ -1515,9 +1515,9 @@ tag_element:                        LEFTPAR TAG PDDL_NAME
                                 }
 
                                     $$ = mt;
-                                    if(!engine->getDomain()->errmetatags && !engine->getDomain()->hasRequirement(":metatags"))
+                                    if(!papi->errmetatags && !papi->hasRequirement(":metatags"))
                                     {
-                                        engine->getDomain()->errmetatags = true;
+                                        papi->errmetatags = true;
                                         yyerror(engine, papi, "Using a clause that requires `:metatags' and is not declared in requirements clause");
                                     }
                                 }
@@ -1840,9 +1840,9 @@ goal_def:                       LEFTPAR RIGHTPAR
                                 {
                                 FluentVar * fv = (FluentVar *) $<otype>4;
                                 BoundGoal * bg = new BoundGoal(engine, fv,(Evaluable *)$5);
-                                    if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                    if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 $$ = bg;
@@ -1920,9 +1920,9 @@ simple_goal_def:                LEFTPAR PDDL_AND
                                 g->setPolarity(true);
                                 }
                                 /* negative-preconditions */
-                                if(!engine->getDomain()->errnegative && !engine->getDomain()->hasRequirement(":negative-preconditions"))
+                                if(!papi->errnegative && !papi->hasRequirement(":negative-preconditions"))
                                 {
-                                        engine->getDomain()->errnegative = true;
+                                        papi->errnegative = true;
                                 yyerror(engine, papi, "Using a clause that requires `:negative-preconditions' and is not declared in requirements clause");
                                 }
                                 $$ = g;
@@ -1930,9 +1930,9 @@ simple_goal_def:                LEFTPAR PDDL_AND
                                 | LEFTPAR PDDL_IMPLY goal_def goal_def RIGHTPAR
                                 {
                                 $$ = new ImplyGoal(engine, (Goal *) $3, (Goal *) $4);
-                                    if(!engine->getDomain()->errdisjunctive && !engine->getDomain()->hasRequirement(":disjunctive-preconditions"))
+                                    if(!papi->errdisjunctive && !papi->hasRequirement(":disjunctive-preconditions"))
                                     {
-                                        engine->getDomain()->errdisjunctive = true;
+                                        papi->errdisjunctive = true;
                                         yyerror(engine, papi, "Using a clause that requires `:disjunctive-preconditions' and is not declared in requirements clause");
                                     }
                                 }
@@ -1952,9 +1952,9 @@ simple_goal_def:                LEFTPAR PDDL_AND
                                 Goal * g = (Goal *) $8;
                                 fag->setGoal(g);
                                 /* universal-preconditions */
-                                    if(!engine->getDomain()->errexistential && !engine->getDomain()->hasRequirement(":existential-preconditions"))
+                                    if(!papi->errexistential && !papi->hasRequirement(":existential-preconditions"))
                                     {
-                                        engine->getDomain()->errexistential = true;
+                                        papi->errexistential = true;
                                         yyerror(engine, papi, "Using a clause that requires `:existential-preconditions' and is not declared in requirements clause");
                                     }
                                 $$ = fag;
@@ -1977,9 +1977,9 @@ simple_goal_def:                LEFTPAR PDDL_AND
                                 Goal * g = (Goal *) $8;
                                 fag->setGoal(g);
                                 /* universal-preconditions */
-                                    if(!engine->getDomain()->erruniversal && !engine->getDomain()->hasRequirement(":universal-preconditions"))
+                                    if(!papi->erruniversal && !papi->hasRequirement(":universal-preconditions"))
                                     {
-                                        engine->getDomain()->erruniversal = true;
+                                        papi->erruniversal = true;
                                         yyerror(engine, papi, "Using a clause that requires `:universal-preconditions' and is not declared in requirements clause");
                                     }
                                 $$ = fag;
@@ -1995,9 +1995,9 @@ timed_goal:                     LEFTPAR time_specifier simple_goal_def RIGHTPAR
                                 Goal * g = (Goal *) $3;
                                 TimeInterval * ti = (TimeInterval *) $2;
                                 g->setTime(ti);
-                                    if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                    if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                     {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                     }
                                     if(!isDurative) {
@@ -2782,9 +2782,9 @@ timed_effect:                        LEFTPAR time_point p_effect RIGHTPAR
                                 else{
                                         ((FluentEffect *)e)->setTime(ti);
                                 }
-                                    if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                    if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                     {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                     }
                                     if(!isDurative)
@@ -2814,9 +2814,9 @@ c_effect:                       LEFTPAR
                                 ForallEffect * fae = (ForallEffect *) $<otype>3;
                                 Effect * e = (Effect *) $8;
                                 fae->setEffect(e);
-                                    if(!engine->getDomain()->errconditionals && !engine->getDomain()->hasRequirement(":conditional-effects"))
+                                    if(!papi->errconditionals && !papi->hasRequirement(":conditional-effects"))
                                     {
-                                        engine->getDomain()->errconditionals = true;
+                                        papi->errconditionals = true;
                                         yyerror(engine, papi, "Using a clause that requires `:conditional-effects' and is not declared in requirements clause");
                                     }
                                 $$ = fae;
@@ -2824,9 +2824,9 @@ c_effect:                       LEFTPAR
                                 | LEFTPAR PDDL_WHEN goal_def cond_effect RIGHTPAR
                                 {
                                 WhenEffect * we = new WhenEffect(engine, (Goal *)$3,(Effect *)$4);
-                                    if(!engine->getDomain()->errconditionals && !engine->getDomain()->hasRequirement(":conditional-effects"))
+                                    if(!papi->errconditionals && !papi->hasRequirement(":conditional-effects"))
                                     {
-                                        engine->getDomain()->errconditionals = true;
+                                        papi->errconditionals = true;
                                         yyerror(engine, papi, "Using a clause that requires `:conditional-effects' and is not declared in requirements clause");
                                     }
                                 $$ = we;
@@ -2850,9 +2850,9 @@ c_effect_list:                  /* empty */
 p_effect:                       LEFTPAR assign_op f_head_ref fluent_exp RIGHTPAR
                                 {
                                 FluentEffect * fe = new FluentEffect(engine, (FOperation)$2,(FluentLiteral *)$3,(Evaluable *)$4);
-                                    if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                    if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 $$ = fe;
@@ -2961,9 +2961,9 @@ init_el:                        literal_name
                                 Function * f = (Function *) $3;
                                 f->setValue($4);
                                 papi->problem->addToInitialState(f);
-                                if(!engine->getDomain()->errfluents && !engine->getDomain()->hasRequirement(":fluents"))
+                                if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
-                                        engine->getDomain()->errfluents = true;
+                                        papi->errfluents = true;
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 }
@@ -2981,9 +2981,9 @@ init_el:                        literal_name
                                         l->setTime(n);
                                 }
                                     /*requires timed-initial-literals */
-                                if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                 {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:timed-initial-literals' and is not declared in requirements clause");
                                 }
                                 papi->problem->addToInitialState(l);
@@ -2997,9 +2997,9 @@ init_el:                        literal_name
                                 LiteralEffect * l = (LiteralEffect *) $7;
                                 TimeLineLiteralEffect * tl = new TimeLineLiteralEffect(engine, l->getId(),l->getMetaId(),l->getParameters(),l->getPolarity());
                                 delete l;
-                                if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions"))
+                                if(!papi->errdurative && !papi->hasRequirement(":durative-actions"))
                                 {
-                                        engine->getDomain()->errdurative = true;
+                                        papi->errdurative = true;
                                         yyerror(engine, papi, "Using a clause that requires `:timed-initial-literals' and is not declared in requirements clause");
                                 }
                                 tl->setInterval((int)$3,(int)$5);
@@ -3037,9 +3037,9 @@ goal:                           LEFTPAR PDDL_GOAL goal_def RIGHTPAR
                                 RIGHTPAR
                                 {
                                 papi->problem->setInitialGoal((TaskNetwork *)$5);
-                                   if(!engine->getDomain()->errhtn && !engine->getDomain()->hasRequirement(":htn-expansion"))
+                                   if(!papi->errhtn && !papi->hasRequirement(":htn-expansion"))
                                    {
-                                        engine->getDomain()->errhtn = true;
+                                        papi->errhtn = true;
                                         yyerror(engine, papi, "Using a clause that requires `:htn-expansion' that is not declared in requirements clause");
                                    }
                                 if($3){
@@ -3197,8 +3197,8 @@ durative_action_def:            LEFTPAR
                                  engine->getDomain()->addTask(priTask);
                                  delete context;
                                  context = 0;
-                                 if(!engine->getDomain()->errdurative && !engine->getDomain()->hasRequirement(":durative-actions")){
-                                     engine->getDomain()->errdurative = true;
+                                 if(!papi->errdurative && !papi->hasRequirement(":durative-actions")){
+                                     papi->errdurative = true;
                                      yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                  }
                                 };
