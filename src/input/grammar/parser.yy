@@ -113,7 +113,7 @@ struct SearchLineInfo
     SearchLineInfo(PAPI * papi, const Type * t)
     {
         if(t->getFileId() != -1) {
-        fileName = papi->files[t->getFileId()];
+        fileName = papi->fileName(t->getFileId());
         lineNumber = t->getLineNumber();
         }
         else{
@@ -124,13 +124,13 @@ struct SearchLineInfo
 
     SearchLineInfo(PAPI * papi, const ConstantSymbol * c)
     {
-        fileName = papi->files[c->getFileId()];
+        fileName = papi->fileName(c->getFileId());
         lineNumber = c->getLineNumber();
     }
 
     SearchLineInfo(PAPI * papi, int mid) {
         Meta * m = papi->domain->metainfo[mid];
-        fileName = papi->files[m->fileid];
+        fileName = papi->fileName(m->fileid);
         lineNumber = m->linenumber;
     }
 };

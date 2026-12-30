@@ -92,6 +92,20 @@ void Engine::setErrorStream(ostream * os)
     err_stream = os ? os : &cerr;
 }
 
+int Engine::recordSource(const std::string & name)
+{
+    sources.push_back(name);
+    return (int) sources.size() - 1;
+}
+
+const std::string & Engine::sourceName(int id) const
+{
+    static const std::string none;
+    if (id < 0 || id >= (int) sources.size())
+        return none;
+    return sources[id];
+}
+
 Plan * Engine::createPlan(void)
 {
     // One Plan per session; if it already exists it is returned (the previous one is not freed

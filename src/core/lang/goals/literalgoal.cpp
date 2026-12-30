@@ -4,11 +4,11 @@
 #include "core/planner/state.hh"
 #include "core/common/constants.hh"
 #include "core/domain/domain.hh"
-#include "input/papi.hh"
 #include "core/domain/problem.hh"
 #include "core/lang/effects/literaleffect.hh"
 #include "core/lang/goals/literalgoal.hh"
 #include "core/planner/plan.hh"
+#include "core/unify/unify.hh"
 
 int mCounter=0;
 
@@ -421,7 +421,7 @@ bool LiteralGoal::isReachable(ostream * err, bool inheritPolarity) const
         *err << "Warning Literal: ";
         print(err,0);
         *err << " may be not reachable, defined near or in: ";
-        *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+        *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
         *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
         return false;
     }

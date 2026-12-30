@@ -4,7 +4,6 @@
 #include <sstream>
 #include "core/domain/domain.hh"
 #include "core/common/constants.hh"
-#include "input/papi.hh"
 
 //Variable to control the printing
 
@@ -163,7 +162,7 @@ bool Method::isReachable(ostream * err) const
     if(precondition) {
         if(!precondition->isReachable(err,true)){
 	    *err << "In action: " << getName() << " defined near or in: ";
-	    *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+	    *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
 	    *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
 	    return false;
 	}

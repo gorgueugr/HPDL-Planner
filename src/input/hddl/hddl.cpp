@@ -3557,7 +3557,7 @@ bool loadDomain(const std::string & text, const std::string & origin, Domain * d
     }
 
     Engine * engine = domain->getEngine();
-    Builder b(engine, domain, 0, diag, (int) engine->getAPI()->files.size());
+    Builder b(engine, domain, 0, diag, engine->sourceCount());
 
     vector<string> typeOrder;
     map<string, string> typeParents;
@@ -3659,7 +3659,7 @@ bool loadProblem(const std::string & text, const std::string & origin, Problem *
 
     Engine * engine = problem->getEngine();
     Domain * dom = engine->getDomain();
-    Builder b(engine, dom, problem, diag, (int) engine->getAPI()->files.size());
+    Builder b(engine, dom, problem, diag, engine->sourceCount());
     // recover the domain preconditions (needed to compile :goal)
     for (size_t a = 0; a < info.actionPreconditions.size(); a++) {
         vector<Node> forms;

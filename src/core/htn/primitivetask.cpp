@@ -1,7 +1,6 @@
 #include "core/htn/primitivetask.hh"
 #include <math.h>
 #include "core/planner/state.hh"
-#include "input/papi.hh"
 #include "core/domain/problem.hh"
 #include "core/domain/domain.hh"
 #include "core/undo/undoARLiteralState.hh"
@@ -924,7 +923,7 @@ bool PrimitiveTask::isReachable(ostream * err) const
     if(precondition) {
         if(!precondition->isReachable(err,true)){
             *err << "In action: " << getName() << " defined near or in: ";
-            *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+            *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
             *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
             return false;
         }

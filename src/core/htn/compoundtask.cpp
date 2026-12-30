@@ -4,7 +4,6 @@
 #include "core/planner/plan.hh"
 #include "core/common/constants.hh"
 #include "core/lang/textTag.hh"
-#include "input/papi.hh"
 
 extern bool PRINT_NUMBERTYPE;
 extern bool PRINT_OBJECTTYPE;
@@ -196,7 +195,7 @@ bool CompoundTask::isReachable(ostream * err) const
     for(i=methods.begin();i!=e; i++){
 	if(!(*i)->isReachable(err)) {
 	    *err << "In task: " << getName() << " defined near or in: ";
-	    *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+	    *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
 	    *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
 	    return false;
 	}

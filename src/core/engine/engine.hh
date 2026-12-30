@@ -2,6 +2,7 @@
 #define HPDL_ENGINE_ENGINE_HH
 
 #include <string>
+#include <vector>
 #include <sstream>
 #include <iosfwd>
 
@@ -49,6 +50,11 @@ class Engine {
         Plan * getCurrentPlan(void) const { return current ? current : plan; }
         void setCurrentPlan(Plan * p) { current = p; }
 
+        /** Registry of source files the model was read from (diagnostics). */
+        int recordSource(const std::string & name);
+        const std::string & sourceName(int id) const;
+        int sourceCount(void) const { return (int) sources.size(); }
+
         /** Identifier counter of the session. */
         int takeId(void) { return next_id++; }
         int currentId(void) const { return next_id; }
@@ -68,6 +74,7 @@ class Engine {
         Plan * plan;
         Plan * current;
         std::ostream * err_stream;
+        std::vector<std::string> sources;
         int next_id;
 };
 

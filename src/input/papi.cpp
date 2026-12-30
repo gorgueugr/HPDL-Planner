@@ -134,8 +134,7 @@ Domain * PAPI::loadDomain(istream * flow, const char * debugname)
 {
     lexer = new MyLexer(flow,errStream(),engine);
     lexer->setFileName(debugname);
-    fileid = files.size();
-    files.push_back(debugname);
+    recordFile(debugname);
     domain = new Domain(engine);
 
     if(yyparse(engine, this) || lexer->getErrors()){
@@ -181,8 +180,7 @@ Problem * PAPI::loadProblem(const char * problemfile)
 Problem * PAPI::loadProblem(istream * flow, const char * debugname){
     lexer = new MyLexer(flow,errStream(),engine);
     lexer->setFileName(debugname);
-    fileid = files.size();
-    files.push_back(debugname);
+    recordFile(debugname);
     problem = new Problem(domain);
 
 
@@ -206,8 +204,22 @@ Problem * PAPI::loadProblem(istream * flow, const char * debugname){
 
 void PAPI::recordFile(const std::string & name)
 {
-    fileid = (int) files.size();
-    files.push_back(name);
+    fileid = engine ? engine->recordSource(name)
+                    : (int) (ownFiles.push_back(name), ownFiles.size() - 1);
+}
+
+std::string PAPI::fileName(int id) const
+{
+    if (engine)
+        return engine->sourceName(id);
+    if (id < 0 || id >= (int) ownFiles.size())
+        return std::string();
+    return ownFiles[id];
+}
+
+int PAPI::fileCount(void) const
+{
+    return engine ? engine->sourceCount() : (int) ownFiles.size();
 }
 
 ostream * PAPI::errStream(void)

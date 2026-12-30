@@ -3,7 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include "core/domain/domain.hh"
-#include "input/papi.hh"
+#include "core/unify/unify.hh"
 
 //Variable to control the printing
 
@@ -1060,7 +1060,7 @@ struct NotWellDefined {
                         (*cb)->printHead(err);
                         *err << " defined near or in:";
                         *err << "["
-                                << engine->getAPI()->files[engine->getDomain()->metainfo[(*cb)->getMetaId()]->fileid]
+                                << engine->sourceName(engine->getDomain()->metainfo[(*cb)->getMetaId()]->fileid)
                                 << "]";
                         *err << ":"
                                 << engine->getDomain()->metainfo[(*cb)->getMetaId()]->linenumber
