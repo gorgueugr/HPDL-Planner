@@ -11,7 +11,7 @@
 #include "core/planner/causalTable.hh"
 #include "core/lang/function.hh"
 #include "core/unify/unify.hh"
-#include "input/papi.hh"
+#include "core/engine/axiomevaluator.hh"
 #include "core/debug/debugger.hh"
 #include "core/lang/effects/timeLineLitEffect.hh"
 #include "core/undo/undoARLiteralState.hh"
@@ -283,13 +283,15 @@ bool Plan::solve(void) {
             << " ***) Initializating planning process..." << endl;
     }
 
-#ifdef PYTHON_FOUND
-    if(FLAG_VERBOSE)
+    AxiomEvaluator * evaluator = engine->getAxiomEvaluator();
+    if(evaluator)
     {
-        *errStream() << "(*** " << stack.size() << " ***) Initializating python..." << endl;
+        if(FLAG_VERBOSE)
+        {
+            *errStream() << "(*** " << stack.size() << " ***) Initializating python..." << endl;
+        }
+        evaluator->execQueue();
     }
-    engine->getAPI()->wpython.execQueue();
-#endif
 
     // If the agenda is empty we have to carry out the empty task
     // network. We are done

@@ -307,3 +307,29 @@ void PAPI::setTStart(time_t t){
     domain->FLAG_TIME_START = t;
 };
 
+
+// --- AxiomEvaluator port (core/engine/axiomevaluator.hh) ---------------------
+
+void * PAPI::compile(const Header * func, const char * code)
+{
+    return (void *) wpython.parse(func, code);
+}
+
+void PAPI::release(void * handle)
+{
+#ifdef PYTHON_FOUND
+    if(handle)
+        Py_DECREF((PyObject *) handle);
+#endif
+}
+
+bool PAPI::exec(void * handle, const Header * func, const Unifier * context,
+                UnifierTable * ut, double * res) const
+{
+    return wpython.exec((PyObject *) handle, func, context, ut, res);
+}
+
+void PAPI::execQueue(void)
+{
+    wpython.execQueue();
+}

@@ -11,6 +11,7 @@ class Problem;
 class TermTable;
 class Plan;
 class PAPI;
+class AxiomEvaluator;
 
 /**
  * Planner session.
@@ -38,6 +39,10 @@ class Engine {
         Problem * getProblem(void) const;
         TermTable * getTermTable(void) const;
         PAPI * getAPI(void) const { return api; }
+
+        /** Optional port for the Python axioms/functions (0 = none). */
+        AxiomEvaluator * getAxiomEvaluator(void) const { return evaluator; }
+        void setAxiomEvaluator(AxiomEvaluator * e) { evaluator = e; }
         bool hasErrors(void) const;
 
         /** Error stream of this session. */
@@ -68,6 +73,7 @@ class Engine {
         void adopt(void);
 
         PAPI * api;
+        AxiomEvaluator * evaluator;
         Domain * domain;
         Problem * problem;
         TermTable * termtable;

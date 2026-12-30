@@ -13,6 +13,7 @@
 #include <vector>
 #include "core/unify/unify.hh"
 #include "core/common/timeunits.hh"
+#include "core/engine/axiomevaluator.hh"
 #include "bindings/python/pythonWrapper.hh"
 #include "input/hddl/hddl.hh"
 #include "input/modelloader.hh"
@@ -36,7 +37,7 @@ ofstream * openwfile(const char * fileName);
  * It is a base class from which all the necessary information
  * can be extracted.
 **/
-class PAPI {
+class PAPI: public AxiomEvaluator {
     public:
     /**
     * The class constructor.
@@ -135,6 +136,14 @@ class PAPI {
     * hddl::looksLike. See input/modelloader.hh.
     **/
     ModelLoaderRegistry * loaders;
+
+    // AxiomEvaluator port (core/engine/axiomevaluator.hh): the python
+    // axioms/functions are evaluated by the embedded interpreter (wpython).
+    virtual void * compile(const Header * func, const char * code);
+    virtual void release(void * handle);
+    virtual bool exec(void * handle, const Header * func, const Unifier * context,
+                      UnifierTable * ut, double * res) const;
+    virtual void execQueue(void);
 
     /** Records a file as the current origin (fileid = id of the new entry). */
     void recordFile(const std::string & name);

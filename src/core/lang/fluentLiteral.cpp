@@ -1,10 +1,9 @@
 #include "core/lang/fluentLiteral.hh"
 #include "core/lang/function.hh"
-#include "bindings/python/pyDefFunction.hh"
 #include "core/domain/domain.hh"
 #include "core/common/constantsymbol.hh"
 #include "core/unify/unify.hh"
-#include "input/papi.hh"
+#include "core/engine/axiomevaluator.hh"
 
 void FluentLiteral::printEvaluable(ostream * os, int indent) const
 {
@@ -61,10 +60,11 @@ pkey FluentLiteral::eval(const State* sta, const Unifier* u, Function ** f) cons
     for(iscit i = range.first;i!=range.second;i++){
         if(unify(engine, getParameters(),(*i).second->getParameters())){
             if((*i).second->isFunction()){
-                if(((PyDefFunction *)(*i).second)->isPython()) {
+                if((*i).second->isPython()) {
                     // call python so that it evaluates the function.
                     double result=0;
-                    if(engine->getAPI()->wpython.exec(((PyDefFunction *)(*i).second)->getCode(),this,u,0,&result)){
+                    AxiomEvaluator * evaluator = engine ? engine->getAxiomEvaluator() : 0;
+                    if(evaluator && evaluator->exec((*i).second->pythonCode(),this,u,0,&result)){
                         return make_pair(-1,result);
                     }
                     else
@@ -86,7 +86,7 @@ bool FluentLiteral::isType(const Type * t) const{
     for(i=range.first;i!=range.second;i++){
     if(unify(engine, getParameters(),(*i).second->getParameters())){
         if((*i).second->isFunction()){
-        return ((PyDefFunction *)(*i).second)->isType(t);
+        return (*i).second->matchesType(t);
         }
     }
     }
@@ -117,10 +117,11 @@ pkey FluentLiteral::evaltp(const State* sta, const Unifier* u, pkey * tp, bool *
     for(iscit i = range.first;i!=range.second;i++){
     if(unify(engine, getParameters(),(*i).second->getParameters())){
         if((*i).second->isFunction()){
-        if(((PyDefFunction *)(*i).second)->isPython()) {
+        if((*i).second->isPython()) {
             // call python so that it evaluates the function.
             double result=0;
-            if(engine->getAPI()->wpython.exec(((PyDefFunction *)(*i).second)->getCode(),this,u,0,&result)){
+            AxiomEvaluator * evaluator = engine ? engine->getAxiomEvaluator() : 0;
+            if(evaluator && evaluator->exec((*i).second->pythonCode(),this,u,0,&result)){
             return make_pair(-1,result);
             }
             else

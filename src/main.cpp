@@ -290,6 +290,11 @@ int main(int argc, char *argv[]){
         // this index keeps a counter of identifiers that are being assigned to
         // variables, literals, functions and constants.
         session->resetIds();
+        // Python axioms/functions (legacy SIADEX): the port is the input
+        // facade, which owns the interpreter wrapper (see AxiomEvaluator).
+#ifdef PYTHON_FOUND
+        session->setAxiomEvaluator(session->getAPI());
+#endif
         // parse the domain and the problem file
         session->parse(domainf.c_str(),problemf.c_str(),fast);
         if(session->hasErrors())

@@ -1,5 +1,4 @@
 #include "core/lang/axiom.hh"
-#include "input/papi.hh"
 
 extern bool PRINT_NUMBERTYPE;
 extern bool PRINT_OBJECTTYPE;
@@ -93,7 +92,8 @@ UnifierTable * Axiom::test(const State * state, const Unifier * context, bool po
 	else{
 	    ut = new UnifierTable();
 	    double res;
-	    if(engine->getAPI()->wpython.exec(code,this,context,ut,&res)){
+	    AxiomEvaluator * evaluator = engine ? engine->getAxiomEvaluator() : 0;
+	    if(evaluator && evaluator->exec(code,this,context,ut,&res)){
 		if(pol)
 		    return ut;
 		else {
@@ -118,7 +118,8 @@ UnifierTable * Axiom::test(const State * state, const Unifier * context, bool po
 
 bool Axiom::setCode(const char * c) {
 
-    if(!(code= engine->getAPI()->wpython.parse(this,c)))
+    AxiomEvaluator * evaluator = engine ? engine->getAxiomEvaluator() : 0;
+    if(!(evaluator && (code = evaluator->compile(this,c))))
     {
 	*errStream() << "Error: PyFunction::setCode(): Unable to parse python axiom: " << endl;
 	return false;
