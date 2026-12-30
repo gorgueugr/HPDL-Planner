@@ -174,6 +174,95 @@ t_goal_unsupported_error() {
         ok "hddl: :goal con forall no escribe fichero de plan"
     fi
 }
+t_plan_derived_hddl() {
+    # (:derived (q ?x - thing) (p ?x)) builds the engine Axiom the HPDL
+    # grammar builds, keyed by the id of the declared predicate `q`: the action
+    # requires `q`, only `p` is in :init and the axiom has to fire. It used to
+    # be dropped with no warning (Empty stack). The HPDL twin must agree.
+    local hddl hpdl got
+    hddl="$(plan -d "$FIX_HDDL/derived-hddl.hddl" -p "$FIX_HDDL/derived-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/derived.hpdl" -p "$FIX_HPDL/derived-problem.hpdl")"
+    eq "hddl: :derived construye el axioma y la accion se aplica" "$hddl" \
+       "$(cat "$EXP/derived.plan")"
+    eq "hddl: :derived coincide con su gemelo HPDL" "$hddl" "$hpdl"
+    got="$(plan -d "$FIX_HDDL/derived-hddl.hddl" -p "$FIX_HDDL/derived-hddl-noplan.hddl")"
+    lack "hddl: :derived sin el hecho base no da plan" "$got" ":action "
+    got="$(plan -d "$FIX_HPDL/derived.hpdl" -p "$FIX_HPDL/derived-noplan.hpdl")"
+    lack "hpdl: :derived sin el hecho base no da plan" "$got" ":action "
+}
+t_hddl_unknown_domain_section_warns() {
+    # A top-level section of the domain outside the set the frontend reads
+    # (an invented one, a domain :constraints, a :durative-action) warns
+    # instead of being dropped in silence; the plan does not change.
+    local out got
+    out="$(run -d "$FIX_HDDL/unknown-domain-section-hddl.hddl" -p "$FIX_HDDL/unknown-domain-section-hddl-problem.hddl")"
+    has "hddl: seccion del dominio desconocida avisa" "$out" \
+        "seccion del dominio no soportada, se omite: (:funky (zz))"
+    has "hddl: :constraints del dominio avisa" "$out" \
+        "seccion del dominio no soportada, se omite: (:constraints (forall (?x - thing) (p ?x)))"
+    got="$(plan -d "$FIX_HDDL/unknown-domain-section-hddl.hddl" -p "$FIX_HDDL/unknown-domain-section-hddl-problem.hddl")"
+    eq "hddl: la seccion desconocida no cambia el plan" "$got" \
+       "$(cat "$EXP/unknown-domain-section-hddl.plan")"
+    # the sections the frontend does read must not warn
+    lack "hddl: los campos leidos no avisan" "$out" "seccion del dominio no soportada, se omite: (:predicates"
+    lack "hddl: el :derived leido no avisa" "$out" "seccion del dominio no soportada, se omite: (:derived"
+}
+t_hddl_derived_undeclared() {
+    # A :derived on a predicate that :predicates does not declare is an error,
+    # not an axiom silently dropped.
+    local out
+    out="$(run -d "$FIX_HDDL/derived-undeclared-hddl.hddl" -p "$FIX_HDDL/derived-undeclared-hddl-problem.hddl")"
+    has "hddl: :derived de predicado no declarado es error" "$out" \
+        "predicado no declarado: \`q'"
+    lack "hddl: :derived de predicado no declarado no planifica" "$out" ":action "
+}
+t_plan_derived_numeric_hddl() {
+    # The body of a :derived is a Builder::goal: a conjunction with a numeric
+    # comparison over a function declared in :functions is built there too, so
+    # the derived predicate depends on the numeric state.
+    local got
+    got="$(plan -d "$FIX_HDDL/derived-numeric-hddl.hddl" -p "$FIX_HDDL/derived-numeric-hddl-problem.hddl")"
+    eq "hddl: :derived con cuerpo numerico, plan" "$got" "$(cat "$EXP/derived-numeric.plan")"
+    got="$(plan -d "$FIX_HDDL/derived-numeric-hddl.hddl" -p "$FIX_HDDL/derived-numeric-hddl-noplan.hddl")"
+    lack "hddl: :derived numerico sin el hecho base no da plan" "$got" ":action "
+}
+t_plan_numeric_hddl() {
+    # Numeric fluents in the native HDDL frontend: (:functions ...) declares
+    # the PyDefFunction the HPDL grammar declares, (>= (fuel) 5) is a
+    # ComparationGoal over FluentLiteral/FluentNumber, decrease/increase are
+    # FluentEffects and (= (fuel) 10) in :init is the engine Function. The
+    # HDDL domain and its HPDL twin must give the same plan.
+    local hddl hpdl got
+    hddl="$(plan -d "$FIX_HDDL/numeric-hddl.hddl" -p "$FIX_HDDL/numeric-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/numeric.hpdl" -p "$FIX_HPDL/numeric-problem.hpdl")"
+    eq "hddl: funciones numericas y efectos decrease/increase, plan" "$hddl" \
+       "$(cat "$EXP/numeric.plan")"
+    eq "hddl: numerico coincide con su gemelo HPDL" "$hddl" "$hpdl"
+    got="$(plan -d "$FIX_HDDL/numeric-hddl.hddl" -p "$FIX_HDDL/numeric-hddl-noplan.hddl")"
+    lack "hddl: sin combustible suficiente no hay plan" "$got" ":action "
+    got="$(plan -d "$FIX_HPDL/numeric.hpdl" -p "$FIX_HPDL/numeric-noplan.hpdl")"
+    lack "hpdl: sin combustible suficiente no hay plan" "$got" ":action "
+    # a numeric comparison in the problem's :htn :constraints goes through the
+    # same Builder::goal/constraintGoal as a method :constraints
+    got="$(plan -d "$FIX_HDDL/numeric-hddl.hddl" -p "$FIX_HDDL/numeric-htn-constraints-hddl-problem.hddl")"
+    eq "hddl: :constraints numerica del :htn, plan" "$got" "$(cat "$EXP/numeric.plan")"
+    got="$(plan -d "$FIX_HDDL/numeric-hddl.hddl" -p "$FIX_HDDL/numeric-htn-constraints-hddl-noplan.hddl")"
+    lack "hddl: :constraints numerica del :htn insatisfacible no da plan" "$got" ":action "
+}
+t_plan_numeric_arith_hddl() {
+    # Arithmetic over functions, a comparison between two functions, assign and
+    # scale-up/scale-down effects, a decimal initial value and a numeric
+    # method :constraints condition: the HDDL frontend builds the same
+    # FluentOperator/FluentEffect/FluentNumber objects as the grammar.
+    local hddl hpdl got
+    hddl="$(plan -d "$FIX_HDDL/numeric-arith-hddl.hddl" -p "$FIX_HDDL/numeric-arith-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/numeric-arith.hpdl" -p "$FIX_HPDL/numeric-arith-problem.hpdl")"
+    eq "hddl: aritmetica, assign, scale-up/down y restriccion numerica, plan" "$hddl" \
+       "$(cat "$EXP/numeric-arith.plan")"
+    eq "hddl: aritmetica numerica coincide con su gemelo HPDL" "$hddl" "$hpdl"
+    got="$(plan -d "$FIX_HDDL/numeric-arith-hddl.hddl" -p "$FIX_HDDL/numeric-arith-hddl-noplan.hddl")"
+    lack "hddl: expresion numerica insatisfacible no da plan" "$got" ":action "
+}
 t_plan_hddl_constraints() {
     # The method :constraints are a conjunct of the method precondition; on
     # (t o1 o2) the constraint (not (= ?x ?y)) holds and the plan exists.
@@ -892,6 +981,9 @@ TESTS="binario_existe ayuda sin_argumentos parse_blocks parse_move plan_blocks p
 plan_hddl plan_hddl_const plan_goal_hddl plan_hddl_constraints lack_hddl_constraints
 plan_goal_or lack_goal_or plan_goal_exists lack_goal_exists
 plan_goal_check lack_goal_check goal_unsupported_error
+plan_numeric_hddl plan_numeric_arith_hddl
+plan_derived_hddl hddl_derived_undeclared plan_derived_numeric_hddl
+hddl_unknown_domain_section_warns
 plan_hddl_constraint_typeof lack_hddl_constraint_typeof plan_hddl_ordering_angle lack_hddl_ordering_angle
 hddl_ordering_forms plan_hddl_ordering_single_angle lack_hddl_ordering_single_angle
 plan_hddl_ordering_single_prefix lack_hddl_ordering_single_prefix hddl_ordering_problem_single

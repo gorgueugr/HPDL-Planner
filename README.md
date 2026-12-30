@@ -152,6 +152,11 @@ fills `Domain`/`Problem`; nothing in the core changes.
 | method with no subtasks (`:ordered-subtasks (and)`) | empty action `noop-empty` (inline; the `-t` tree prints it as `:inline`) |
 | `:when cond effect` in an action's `:effect` | the engine's `WhenEffect` (the condition is a goal in the action scope, the body another effect) |
 | `:forall (?v - T) effect` in an action's `:effect` | the engine's `ForallEffect` (the quantified variables with their types) |
+| `(:functions (f ?x - T) ...)` | the `PyDefFunction` the HPDL grammar declares (typed parameters, value type `number` by default, `- T` or `- (either ...)` honoured), in `ldictionary` + literal table |
+| `(>= (fuel) 5)`, `(= (f ?x) 10)`, `(+ (level ?x) 5)` | the grammar's `Evaluable` tree: `FluentLiteral`, `FluentOperator`, `FluentNumber`, `FluentVar`/`FluentConstant`, in a `ComparationGoal` |
+| `(increase|decrease|assign|scale-up|scale-down (f ...) exp)` | the engine's `FluentEffect` with the matching `FOperation` |
+| `(= (fuel-left v1) 10)` in `:init` | the engine's `Function` with the value (`setValue`), added to the initial state |
+| `(:derived (q ?x - T) <goal>)` | the engine's `Axiom` keyed by the declared predicate id, its typed parameters and the body as a `Builder::goal` (an undeclared predicate is an error) |
 
 Two things are **not** syntax translation but engine requirements:
 
@@ -172,13 +177,39 @@ latter only in HDDL: the HPDL grammar only admits literal effects as the body of
 `:conditional-effects`, so the domain is read anyway and one warning per kind is printed
 (`uso de :when sin declarar :conditional-effects`).
 
+**Numeric fluents** are built through the same objects as the HPDL grammar:
+`(:functions ...)` declares `PyDefFunction`s with typed parameters (value type `number`
+unless `- T`/`- (either ...)` says otherwise, a second definition with the same name and
+arity is an error), numeric expressions are `Evaluable` trees (`FluentNumber`,
+`FluentVar`/`FluentConstant`, `FluentOperator` for `+ - * / :pow :abs :sqrt`,
+`FluentLiteral` for a function application),
+comparisons in preconditions, method `:constraints` and the `:htn :constraints` become
+`ComparationGoal`s, the five numeric effects become `FluentEffect`s and `(= (f ...) n)`
+in `:init` is the engine `Function`. `:requirements` is not validated (a `:numeric-fluents`
+or `:fluents` entry is not needed and does not change anything: the engine has no flag
+for it). `:metric` stays a problem section the frontend does not read and warns
+`seccion del problema no soportada, se omite`. Durative actions and timed initial
+literals are a separate piece of work and are not implemented by this frontend.
+
+**Derived predicates** are not dropped any more: `(:derived (q ?x - T) <goal>)` builds
+the engine's `Axiom` (parameters typed, body through `Builder::goal`, so the full goal
+language works in it including numeric comparisons) and adds it to the domain's axiom
+table, which is what `LiteralGoal` consults. The predicate must be declared in
+`:predicates`: an undeclared one is an error (`predicado no declarado`), and a head whose
+parameters do not match any declared literal of that name is the grammar's
+`(1) No matching predicate`.
+
 Ignored with a warning: nothing is dropped in silence. Method `:effect` and
-`:causal-links`, fields outside the known set of `:action`/`:method`/`:task`/`:htn`
-and unknown problem sections warn instead of being ignored, and a method that mixes
-`:ordered-subtasks` with `:subtasks`/`:ordering` is an error (HDDL makes them
-alternatives). `:constraints` are **not** ignored: a method's `:constraints` are a
-conjunct of its precondition and the problem's `:htn :constraints` go through the
-synthetic root task `hddl_root`.
+`:causal-links`, fields outside the known set of `:action`/`:method`/`:task`/`:htn`,
+unknown problem sections and **unknown domain sections** warn instead of being ignored,
+and a method that mixes `:ordered-subtasks` with `:subtasks`/`:ordering` is an error
+(HDDL makes them alternatives). The domain sections the frontend reads are exactly
+`:requirements`, `:types`, `:constants`, `:predicates`, `:functions`, `:derived`,
+`:action`, `:task` and `:method`: anything else, a domain-level `:constraints` or a
+`(:durative-action ...)` included, warns `seccion del dominio no soportada, se omite`.
+Method `:constraints` are **not** ignored: they are a conjunct of the method
+precondition, and the problem's `:htn :constraints` go through the synthetic root task
+`hddl_root`.
 
 ### PDDL `:goal`
 
