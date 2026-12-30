@@ -345,7 +345,7 @@ void PrimitiveTask::prettyPrint(ostream * os, pair<unsigned int,unsigned int> tp
     char cad[32];
 
     // get the string to process
-    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag("prettyprint");
+    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag(PRETTYPRINT_TAG);
     if(t == 0){
         *os << ":action (" << getName();
         for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
@@ -366,7 +366,7 @@ void PrimitiveTask::prettyPrint(ostream * os, pair<unsigned int,unsigned int> tp
 
 void PrimitiveTask::prettyPrintNoDur(ostream * os) const {
     // get the string to process
-    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag("prettyprint");
+    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag(PRETTYPRINT_TAG);
     if(t == 0){
         *os << ":action (" << getName();
         for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
@@ -704,7 +704,7 @@ void PrimitiveTask::prettyPrint(ostream * os, pair<unsigned int,unsigned int> tp
     time_t end = (*sched)[tpoints.second].first;
 
     // get the string to process
-    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag("prettyprint");
+    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag(PRETTYPRINT_TAG);
     char cad[128];
     if(t == 0){
         *os << ":action (" << getName();

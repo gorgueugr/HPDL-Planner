@@ -107,7 +107,7 @@ void CompoundTask::printHead(ostream * os) const
 void CompoundTask::prettyPrint(ostream * os) const
 {
     // get the string to process
-    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag("prettyprint"); 
+    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag(PRETTYPRINT_TAG); 
     if(t == 0){
 	printHead(os);
 	return;

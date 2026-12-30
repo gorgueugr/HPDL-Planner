@@ -113,6 +113,7 @@
     #include "core/lang/effects/timeLineLitEffect.hh"
     #include "core/planner/plan.hh"
     #include "core/lang/textTag.hh"
+    #include "input/hpdl/texttag.hh"
 
     #define yytrue true
     #define yyfalse false
@@ -268,7 +269,7 @@ struct TestType {
 };
 
 
-#line 272 "src/input/grammar/generated/parser.cpp"
+#line 273 "src/input/grammar/generated/parser.cpp"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -1041,50 +1042,50 @@ static const yytype_uint8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   443,   443,   444,   445,   448,   455,   460,   461,   464,
-     465,   468,   469,   472,   473,   476,   477,   480,   481,   484,
-     485,   488,   518,   521,   533,   536,   548,   558,   561,   564,
-     565,   566,   569,   571,   573,   575,   577,   579,   581,   583,
-     585,   587,   589,   591,   593,   595,   597,   599,   604,   610,
-     627,   632,   633,   657,   657,   657,   688,   692,   693,   696,
-     713,   734,   758,   762,   768,   774,   788,   805,   834,   840,
-     848,   851,   852,   856,   855,   906,   910,   909,   968,   975,
-     975,   978,   979,   994,  1022,  1032,  1034,  1038,  1037,  1107,
-    1113,  1118,  1119,  1133,  1134,  1137,  1138,  1139,  1147,  1148,
-    1153,  1179,  1151,  1208,  1206,  1260,  1267,  1272,  1279,  1285,
-    1291,  1297,  1303,  1310,  1314,  1320,  1326,  1332,  1338,  1344,
-    1350,  1356,  1362,  1368,  1376,  1382,  1390,  1391,  1395,  1400,
-    1405,  1411,  1412,  1418,  1420,  1421,  1415,  1475,  1479,  1486,
-    1489,  1498,  1497,  1526,  1528,  1530,  1535,  1534,  1564,  1563,
-    1595,  1594,  1626,  1630,  1655,  1661,  1669,  1673,  1679,  1705,
-    1721,  1744,  1757,  1780,  1796,  1797,  1801,  1803,  1810,  1816,
-    1809,  1836,  1835,  1850,  1856,  1863,  1862,  1874,  1878,  1885,
-    1891,  1884,  1900,  1906,  1899,  1914,  1930,  1940,  1946,  1939,
-    1963,  1971,  1962,  1987,  1989,  1993,  2010,  2013,  2017,  2023,
-    2024,  2027,  2035,  2036,  2046,  2048,  2058,  2057,  2121,  2120,
-    2184,  2185,  2188,  2214,  2224,  2259,  2270,  2272,  2275,  2279,
-    2283,  2287,  2293,  2331,  2343,  2349,  2355,  2361,  2367,  2373,
-    2381,  2387,  2405,  2430,  2434,  2450,  2473,  2474,  2478,  2480,
-    2482,  2486,  2491,  2496,  2501,  2572,  2571,  2690,  2689,  2752,
-    2753,  2757,  2760,  2759,  2770,  2774,  2800,  2808,  2798,  2824,
-    2834,  2836,  2840,  2841,  2850,  2860,  2867,  2871,  2872,  2882,
-    2881,  2892,  2896,  2900,  2904,  2908,  2912,  2918,  2919,  2922,
-    2923,  2926,  2927,  2930,  2931,  2934,  2934,  2948,  2951,  2955,
-    2959,  2970,  2970,  2991,  3012,  3022,  3027,  3028,  3031,  3033,
-    3069,  3071,  3080,  3079,  3142,  3169,  3184,  3140,  3205,  3211,
-    3219,  3226,  3231,  3237,  3243,  3250,  3260,  3264,  3268,  3272,
-    3272,  3272,  3285,  3284,  3296,  3311,  3329,  3329,  3329,  3333,
-    3339,  3343,  3344,  3348,  3349,  3350,  3351,  3352,  3353,  3354,
-    3355,  3356,  3357,  3361,  3365,  3370,  3374,  3378,  3384,  3394,
-    3400,  3405,  3418,  3431,  3436,  3442,  3448,  3458,  3471,  3478,
-    3485,  3492,  3499,  3508,  3513,  3522,  3526,  3526,  3526,  3534,
-    3538,  3542,  3546,  3550,  3554,  3560,  3566,  3566,  3566,  3576,
-    3582,  3588,  3592,  3596,  3604,  3608,  3613,  3620,  3624,  3628,
-    3632,  3636,  3640,  3644,  3648,  3655,  3659,  3659,  3659,  3665,
-    3669,  3673,  3677,  3677,  3677,  3695,  3698,  3703,  3703,  3703,
-    3711,  3711,  3711,  3720,  3720,  3720,  3733,  3732,  3814,  3817,
-    3818,  3821,  3822,  3825,  3829,  3833,  3837,  3841,  3850,  3861,
-    3865,  3869,  3873,  3877,  3881
+       0,   444,   444,   445,   446,   449,   456,   461,   462,   465,
+     466,   469,   470,   473,   474,   477,   478,   481,   482,   485,
+     486,   489,   519,   522,   534,   537,   549,   559,   562,   565,
+     566,   567,   570,   572,   574,   576,   578,   580,   582,   584,
+     586,   588,   590,   592,   594,   596,   598,   600,   605,   611,
+     628,   633,   634,   658,   658,   658,   689,   693,   694,   697,
+     714,   735,   759,   763,   769,   775,   789,   806,   835,   841,
+     849,   852,   853,   857,   856,   907,   911,   910,   969,   976,
+     976,   979,   980,   995,  1023,  1033,  1035,  1039,  1038,  1108,
+    1114,  1119,  1120,  1134,  1135,  1138,  1139,  1140,  1148,  1149,
+    1154,  1180,  1152,  1209,  1207,  1261,  1268,  1273,  1280,  1286,
+    1292,  1298,  1304,  1311,  1315,  1321,  1327,  1333,  1339,  1345,
+    1351,  1357,  1363,  1369,  1377,  1383,  1391,  1392,  1396,  1401,
+    1406,  1412,  1413,  1419,  1421,  1422,  1416,  1476,  1480,  1487,
+    1490,  1499,  1498,  1527,  1529,  1531,  1536,  1535,  1565,  1564,
+    1596,  1595,  1627,  1631,  1656,  1662,  1670,  1674,  1680,  1706,
+    1722,  1745,  1758,  1781,  1797,  1798,  1802,  1804,  1811,  1817,
+    1810,  1837,  1836,  1851,  1857,  1864,  1863,  1875,  1879,  1886,
+    1892,  1885,  1901,  1907,  1900,  1915,  1931,  1941,  1947,  1940,
+    1964,  1972,  1963,  1988,  1990,  1994,  2011,  2014,  2018,  2024,
+    2025,  2028,  2036,  2037,  2047,  2049,  2059,  2058,  2122,  2121,
+    2185,  2186,  2189,  2215,  2225,  2260,  2271,  2273,  2276,  2280,
+    2284,  2288,  2294,  2332,  2344,  2350,  2356,  2362,  2368,  2374,
+    2382,  2388,  2406,  2431,  2435,  2451,  2474,  2475,  2479,  2481,
+    2483,  2487,  2492,  2497,  2502,  2573,  2572,  2691,  2690,  2753,
+    2754,  2758,  2761,  2760,  2771,  2775,  2801,  2809,  2799,  2825,
+    2835,  2837,  2841,  2842,  2851,  2861,  2868,  2872,  2873,  2883,
+    2882,  2893,  2897,  2901,  2905,  2909,  2913,  2919,  2920,  2923,
+    2924,  2927,  2928,  2931,  2932,  2935,  2935,  2949,  2952,  2956,
+    2960,  2971,  2971,  2992,  3013,  3023,  3028,  3029,  3032,  3034,
+    3070,  3072,  3081,  3080,  3143,  3170,  3185,  3141,  3206,  3212,
+    3220,  3227,  3232,  3238,  3244,  3251,  3261,  3265,  3269,  3273,
+    3273,  3273,  3286,  3285,  3297,  3312,  3330,  3330,  3330,  3334,
+    3340,  3344,  3345,  3349,  3350,  3351,  3352,  3353,  3354,  3355,
+    3356,  3357,  3358,  3362,  3366,  3371,  3375,  3379,  3385,  3395,
+    3401,  3406,  3419,  3432,  3437,  3443,  3449,  3459,  3472,  3479,
+    3486,  3493,  3500,  3509,  3514,  3523,  3527,  3527,  3527,  3535,
+    3539,  3543,  3547,  3551,  3555,  3561,  3567,  3567,  3567,  3577,
+    3583,  3589,  3593,  3597,  3605,  3609,  3614,  3621,  3625,  3629,
+    3633,  3637,  3641,  3645,  3649,  3656,  3660,  3660,  3660,  3666,
+    3670,  3674,  3678,  3678,  3678,  3696,  3699,  3704,  3704,  3704,
+    3712,  3712,  3712,  3721,  3721,  3721,  3734,  3733,  3815,  3818,
+    3819,  3822,  3823,  3826,  3830,  3834,  3838,  3842,  3851,  3862,
+    3866,  3870,  3874,  3878,  3882
 };
 #endif
 
@@ -2532,13 +2533,13 @@ yyreduce:
   switch (yyn)
     {
   case 8: /* domain_definition_2: domain_definition_31  */
-#line 462 "src/input/grammar/parser.yy"
+#line 463 "src/input/grammar/parser.yy"
                                 {papi->addRequirement("strips");}
-#line 2538 "src/input/grammar/generated/parser.cpp"
+#line 2539 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 21: /* domain_definition_7: structure_def_list RIGHTPAR  */
-#line 489 "src/input/grammar/parser.yy"
+#line 490 "src/input/grammar/parser.yy"
                                 {
                                 // after the action declarations
                                 // check that the tasks defined in the
@@ -2568,11 +2569,11 @@ yyreduce:
                                         }
                                 }
                                 }
-#line 2572 "src/input/grammar/generated/parser.cpp"
+#line 2573 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 23: /* domainName: LEFTPAR PDDL_DOMAIN term_name RIGHTPAR  */
-#line 522 "src/input/grammar/parser.yy"
+#line 523 "src/input/grammar/parser.yy"
                                 {
                                     if(papi->loaded)
                                     {
@@ -2584,11 +2585,11 @@ yyreduce:
                                 papi->loaded=true;
                                     delete (string *)(yyvsp[-1].otype);
                                 }
-#line 2588 "src/input/grammar/generated/parser.cpp"
+#line 2589 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 25: /* problemName: LEFTPAR PDDL_PROBLEM term_name RIGHTPAR  */
-#line 537 "src/input/grammar/parser.yy"
+#line 538 "src/input/grammar/parser.yy"
                                 {
                                     if(!engine->getDomain() || !papi->problem)
                                     {
@@ -2598,11 +2599,11 @@ yyreduce:
                                     papi->problem->setProblemName(((string *)(yyvsp[-1].otype))->c_str());
                                     delete (string *)(yyvsp[-1].otype);
                                 }
-#line 2602 "src/input/grammar/generated/parser.cpp"
+#line 2603 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 26: /* domainRef: LEFTPAR PDDL_DOMAINREF term_name RIGHTPAR  */
-#line 549 "src/input/grammar/parser.yy"
+#line 550 "src/input/grammar/parser.yy"
                                 {
                                     if(strcmp(engine->getDomain()->getName(),((string *)(yyvsp[-1].otype))->c_str()))
                                     {
@@ -2612,115 +2613,115 @@ yyreduce:
                                     }
                                     delete (string *)(yyvsp[-1].otype);
                                 }
-#line 2616 "src/input/grammar/generated/parser.cpp"
+#line 2617 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 32: /* require_key: PDDL_STRIPS  */
-#line 570 "src/input/grammar/parser.yy"
+#line 571 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":strips");}
-#line 2622 "src/input/grammar/generated/parser.cpp"
+#line 2623 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 33: /* require_key: PDDL_TYPING  */
-#line 572 "src/input/grammar/parser.yy"
+#line 573 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":typing");}
-#line 2628 "src/input/grammar/generated/parser.cpp"
+#line 2629 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 34: /* require_key: PDDL_NEGATIVE_PRECONDITIONS  */
-#line 574 "src/input/grammar/parser.yy"
+#line 575 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":negative-preconditions");}
-#line 2634 "src/input/grammar/generated/parser.cpp"
+#line 2635 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 35: /* require_key: PDDL_DISJUNCTIVE_PRECONDITIONS  */
-#line 576 "src/input/grammar/parser.yy"
+#line 577 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":disjunctive-preconditions");}
-#line 2640 "src/input/grammar/generated/parser.cpp"
+#line 2641 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 36: /* require_key: PDDL_EQUALITY  */
-#line 578 "src/input/grammar/parser.yy"
+#line 579 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":equality");}
-#line 2646 "src/input/grammar/generated/parser.cpp"
+#line 2647 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 37: /* require_key: PDDL_EXISTENTIAL_PRECONDITIONS  */
-#line 580 "src/input/grammar/parser.yy"
+#line 581 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":existential-preconditions");}
-#line 2652 "src/input/grammar/generated/parser.cpp"
+#line 2653 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 38: /* require_key: PDDL_UNIVERSAL_PRECONDITIONS  */
-#line 582 "src/input/grammar/parser.yy"
+#line 583 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":universal-preconditions");}
-#line 2658 "src/input/grammar/generated/parser.cpp"
+#line 2659 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 39: /* require_key: PDDL_QUANTIFIED_PRECONDITIONS  */
-#line 584 "src/input/grammar/parser.yy"
+#line 585 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":quantified-preconditions");}
-#line 2664 "src/input/grammar/generated/parser.cpp"
+#line 2665 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 40: /* require_key: PDDL_CONDITIONAL_EFFECTS  */
-#line 586 "src/input/grammar/parser.yy"
+#line 587 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":conditional-effects");}
-#line 2670 "src/input/grammar/generated/parser.cpp"
+#line 2671 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 41: /* require_key: PDDL_FLUENTS  */
-#line 588 "src/input/grammar/parser.yy"
+#line 589 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":fluents");}
-#line 2676 "src/input/grammar/generated/parser.cpp"
+#line 2677 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 42: /* require_key: PDDL_ADL  */
-#line 590 "src/input/grammar/parser.yy"
+#line 591 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":adl");}
-#line 2682 "src/input/grammar/generated/parser.cpp"
+#line 2683 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 43: /* require_key: PDDL_DURATIVE_ACTIONS  */
-#line 592 "src/input/grammar/parser.yy"
+#line 593 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":durative-actions");}
-#line 2688 "src/input/grammar/generated/parser.cpp"
+#line 2689 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 44: /* require_key: PDDL_DERIVED_PREDICATES  */
-#line 594 "src/input/grammar/parser.yy"
+#line 595 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":derived-predicates");}
-#line 2694 "src/input/grammar/generated/parser.cpp"
+#line 2695 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 45: /* require_key: PDDL_TIMED_INITIAL_LITERALS  */
-#line 596 "src/input/grammar/parser.yy"
+#line 597 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":timed-initial-literals");}
-#line 2700 "src/input/grammar/generated/parser.cpp"
+#line 2701 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 46: /* require_key: META_TAGS  */
-#line 598 "src/input/grammar/parser.yy"
+#line 599 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":metatags");}
-#line 2706 "src/input/grammar/generated/parser.cpp"
+#line 2707 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 47: /* require_key: HTN_EXPANSION  */
-#line 600 "src/input/grammar/parser.yy"
+#line 601 "src/input/grammar/parser.yy"
                                 { papi->addRequirement(":htn-expansion");}
-#line 2712 "src/input/grammar/generated/parser.cpp"
+#line 2713 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 48: /* term_name: PDDL_NAME  */
-#line 605 "src/input/grammar/parser.yy"
+#line 606 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new string((yyvsp[0].type_string));
                                 }
-#line 2720 "src/input/grammar/generated/parser.cpp"
+#line 2721 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 49: /* types_def: LEFTPAR PDDL_TYPES typed_list RIGHTPAR  */
-#line 611 "src/input/grammar/parser.yy"
+#line 612 "src/input/grammar/parser.yy"
                                 {
                                     if(!papi->errtyping && !papi->hasRequirement(":typing"))
                                     {
@@ -2735,17 +2736,17 @@ yyreduce:
                                 }
                                 engine->getDomain()->buildTypeRelations();
                                 }
-#line 2739 "src/input/grammar/generated/parser.cpp"
+#line 2740 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 51: /* typed_list: %empty  */
-#line 632 "src/input/grammar/parser.yy"
+#line 633 "src/input/grammar/parser.yy"
                                 {(yyval.otype) = 0;}
-#line 2745 "src/input/grammar/generated/parser.cpp"
+#line 2746 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 52: /* typed_list: type_def_list  */
-#line 634 "src/input/grammar/parser.yy"
+#line 635 "src/input/grammar/parser.yy"
                                 {
                                 vector<Type *> * ptrTypes = (vector<Type *> *) (yyvsp[0].otype);
                                 vector<Type *>::iterator i,e;
@@ -2769,23 +2770,23 @@ yyreduce:
                                 }
                                 delete ptrTypes;
                                 }
-#line 2773 "src/input/grammar/generated/parser.cpp"
+#line 2774 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 53: /* $@1: %empty  */
-#line 657 "src/input/grammar/parser.yy"
+#line 658 "src/input/grammar/parser.yy"
                                                             {errtypes=false;}
-#line 2779 "src/input/grammar/generated/parser.cpp"
+#line 2780 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 54: /* $@2: %empty  */
-#line 657 "src/input/grammar/parser.yy"
+#line 658 "src/input/grammar/parser.yy"
                                                                                    {errtypes=true;}
-#line 2785 "src/input/grammar/generated/parser.cpp"
+#line 2786 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 55: /* typed_list: type_def_list PDDL_HYPHEN $@1 type $@2 typed_list  */
-#line 658 "src/input/grammar/parser.yy"
+#line 659 "src/input/grammar/parser.yy"
                                 {
                                 vector<Type *> * ptrTypes = (vector<Type *> *) (yyvsp[-5].otype);
                                 vector<Type *> * ptrParents = (vector<Type *> *) (yyvsp[-2].otype);
@@ -2816,23 +2817,23 @@ yyreduce:
                                         delete ptrParents;
                                 delete ptrTypes;
                                 }
-#line 2820 "src/input/grammar/generated/parser.cpp"
+#line 2821 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 56: /* typed_list: error  */
-#line 689 "src/input/grammar/parser.yy"
+#line 690 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=0;}
-#line 2826 "src/input/grammar/generated/parser.cpp"
+#line 2827 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 58: /* constant_list: constant_def_list  */
-#line 694 "src/input/grammar/parser.yy"
+#line 695 "src/input/grammar/parser.yy"
                                 {delete (vector<ConstantSymbol *> *) (yyvsp[0].otype);}
-#line 2832 "src/input/grammar/generated/parser.cpp"
+#line 2833 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 59: /* constant_list: constant_def_list PDDL_HYPHEN type constant_list  */
-#line 697 "src/input/grammar/parser.yy"
+#line 698 "src/input/grammar/parser.yy"
                                 {
                                 vector<ConstantSymbol *> * ptr = (vector<ConstantSymbol *> *) (yyvsp[-3].otype);
                                 vector<Type *> * types = (vector<Type *> *) (yyvsp[-1].otype);
@@ -2847,11 +2848,11 @@ yyreduce:
                                 }
                                 delete ptr;
                                 }
-#line 2851 "src/input/grammar/generated/parser.cpp"
+#line 2852 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 60: /* constant_def_list: PDDL_NAME  */
-#line 714 "src/input/grammar/parser.yy"
+#line 715 "src/input/grammar/parser.yy"
                                 { vector<ConstantSymbol *> * ptr = new vector<ConstantSymbol *>;
                                   ConstantSymbol * n = new ConstantSymbol(engine, (yyvsp[0].type_string));
                                   // check that the constant is not already defined
@@ -2872,11 +2873,11 @@ yyreduce:
                                   }
                                   (yyval.otype)=ptr;
                                 }
-#line 2876 "src/input/grammar/generated/parser.cpp"
+#line 2877 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 61: /* constant_def_list: constant_def_list PDDL_NAME  */
-#line 735 "src/input/grammar/parser.yy"
+#line 736 "src/input/grammar/parser.yy"
                                 { vector<ConstantSymbol *> * ptr = (vector<ConstantSymbol *> *) (yyvsp[-1].otype);
                                   ConstantSymbol * n = new ConstantSymbol(engine, (yyvsp[0].type_string));
                                   // check that the constant is not already defined
@@ -2897,37 +2898,37 @@ yyreduce:
                                 }
                                   (yyval.otype)=ptr;
                                 }
-#line 2901 "src/input/grammar/generated/parser.cpp"
+#line 2902 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 62: /* type: LEFTPAR PDDL_EITHER type_ref_list RIGHTPAR  */
-#line 759 "src/input/grammar/parser.yy"
+#line 760 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = (yyvsp[-1].otype);
                                 }
-#line 2909 "src/input/grammar/generated/parser.cpp"
+#line 2910 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 63: /* type: type_ref  */
-#line 763 "src/input/grammar/parser.yy"
+#line 764 "src/input/grammar/parser.yy"
                                 { vector<Type *> * ptr = new vector<Type *> ;
                                 if((yyvsp[0].otype))
                                 ptr->push_back((Type *)(yyvsp[0].otype));
                                   (yyval.otype)=ptr;
                                 }
-#line 2919 "src/input/grammar/generated/parser.cpp"
+#line 2920 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 64: /* type: error  */
-#line 769 "src/input/grammar/parser.yy"
+#line 770 "src/input/grammar/parser.yy"
                                 { vector<Type *> * ptr = new vector<Type *> ;
                                   (yyval.otype)=ptr;
                                 }
-#line 2927 "src/input/grammar/generated/parser.cpp"
+#line 2928 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 65: /* type_def_list: PDDL_NAME  */
-#line 775 "src/input/grammar/parser.yy"
+#line 776 "src/input/grammar/parser.yy"
                                 { vector<Type *> * ptr = new vector<Type *>;
                                 if(strcasecmp((yyvsp[0].type_string),"object")==0){
                                 snprintf(parerr,256,"`object' is a built-in type and can't be redefined.");
@@ -2941,11 +2942,11 @@ yyreduce:
                                 }
                                   (yyval.otype)=ptr;
                                 }
-#line 2945 "src/input/grammar/generated/parser.cpp"
+#line 2946 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 66: /* type_def_list: type_def_list PDDL_NAME  */
-#line 789 "src/input/grammar/parser.yy"
+#line 790 "src/input/grammar/parser.yy"
                                 { vector<Type *> * ptr = (vector<Type *> *) (yyvsp[-1].otype);
                                 if(strcasecmp((yyvsp[0].type_string),"object")==0){
                                 snprintf(parerr,256,"`object' is a built-in type and can't be redefined.");
@@ -2959,11 +2960,11 @@ yyreduce:
                                 }
                                   (yyval.otype)=ptr;
                                 }
-#line 2963 "src/input/grammar/generated/parser.cpp"
+#line 2964 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 67: /* type_ref: term_name  */
-#line 806 "src/input/grammar/parser.yy"
+#line 807 "src/input/grammar/parser.yy"
                                 {
                                 // look up the type reference in the domain
                                 string * s = (string *) (yyvsp[0].otype);
@@ -2990,31 +2991,31 @@ yyreduce:
                                     (yyval.otype)=t;
                                 }
                                 }
-#line 2994 "src/input/grammar/generated/parser.cpp"
+#line 2995 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 68: /* type_ref_list: type_ref  */
-#line 835 "src/input/grammar/parser.yy"
+#line 836 "src/input/grammar/parser.yy"
                                 { vector<const Type *> * ptr = new vector<const Type *> ;
                                 if((yyvsp[0].otype))
                                     ptr->push_back((const Type *)(yyvsp[0].otype));
                                   (yyval.otype)=ptr;
                                 }
-#line 3004 "src/input/grammar/generated/parser.cpp"
+#line 3005 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 69: /* type_ref_list: type_ref_list type_ref  */
-#line 841 "src/input/grammar/parser.yy"
+#line 842 "src/input/grammar/parser.yy"
                                 { vector<const Type *> * ptr = (vector<const Type *> *) (yyvsp[-1].otype);
                                   if((yyvsp[0].otype))
                                 ptr->push_back((const Type *)(yyvsp[0].otype));
                                   (yyval.otype)=ptr;
                                 }
-#line 3014 "src/input/grammar/generated/parser.cpp"
+#line 3015 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 73: /* $@3: %empty  */
-#line 856 "src/input/grammar/parser.yy"
+#line 857 "src/input/grammar/parser.yy"
                                 {
                                   string * nameLit = (string *) (yyvsp[0].otype);
                                   LiteralEffect * lit=0;
@@ -3036,11 +3037,11 @@ yyreduce:
                                   container = lit;
                                   delete nameLit;
                                 }
-#line 3040 "src/input/grammar/generated/parser.cpp"
+#line 3041 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 74: /* atomic_formula_skeleton: LEFTPAR term_name $@3 variable_typed_list RIGHTPAR  */
-#line 878 "src/input/grammar/parser.yy"
+#line 879 "src/input/grammar/parser.yy"
                                 {
                                   LiteralEffect * lit= (LiteralEffect *) container;
                                   container = 0;
@@ -3069,11 +3070,11 @@ yyreduce:
                                       delete lit;
                                   }
                                 }
-#line 3073 "src/input/grammar/generated/parser.cpp"
+#line 3074 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 76: /* $@4: %empty  */
-#line 910 "src/input/grammar/parser.yy"
+#line 911 "src/input/grammar/parser.yy"
                                 {
                                   string * nameLit = (string *) (yyvsp[0].otype);
                                   Axiom * lit=0;
@@ -3095,11 +3096,11 @@ yyreduce:
                                   container = lit;
                                   delete nameLit;
                                 }
-#line 3099 "src/input/grammar/generated/parser.cpp"
+#line 3100 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 77: /* derived_formula_skeleton: LEFTPAR term_name $@4 variable_typed_list RIGHTPAR  */
-#line 932 "src/input/grammar/parser.yy"
+#line 933 "src/input/grammar/parser.yy"
                                 {
                                   Axiom * lit= (Axiom *) container;
                                   container = 0;
@@ -3136,25 +3137,25 @@ yyreduce:
                                   engine->getDomain()->addAxiom(lit);
                                   (yyval.otype) = lit;
                                 }
-#line 3140 "src/input/grammar/generated/parser.cpp"
+#line 3141 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 78: /* derived_formula_skeleton: error  */
-#line 969 "src/input/grammar/parser.yy"
+#line 970 "src/input/grammar/parser.yy"
                                 {
                                   (yyval.otype) =0;
                                 }
-#line 3148 "src/input/grammar/generated/parser.cpp"
+#line 3149 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 79: /* $@5: %empty  */
-#line 975 "src/input/grammar/parser.yy"
+#line 976 "src/input/grammar/parser.yy"
                                 {contador = 0;}
-#line 3154 "src/input/grammar/generated/parser.cpp"
+#line 3155 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 82: /* var_typel: var_typel variable  */
-#line 980 "src/input/grammar/parser.yy"
+#line 981 "src/input/grammar/parser.yy"
                                 {
                                   // if we have a container to put the variable in
                                   // we add it
@@ -3169,11 +3170,11 @@ yyreduce:
                                       container->addParameter(*(yyvsp[0].termtype));
                                   }
                                 }
-#line 3173 "src/input/grammar/generated/parser.cpp"
+#line 3174 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 83: /* var_typel: var_typel PDDL_HYPHEN type  */
-#line 995 "src/input/grammar/parser.yy"
+#line 996 "src/input/grammar/parser.yy"
                                 {
                                   if(!container)
                                       *engine->err() << "(mensaje recordatorio) (-- Aqui deber�a haber un container --)" << endl;
@@ -3199,11 +3200,11 @@ yyreduce:
                                       yywarning(engine, papi, parerr);
                                   }
                                 }
-#line 3203 "src/input/grammar/generated/parser.cpp"
+#line 3204 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 84: /* functions_def: LEFTPAR PDDL_FUNCTIONS function_typed_list RIGHTPAR  */
-#line 1023 "src/input/grammar/parser.yy"
+#line 1024 "src/input/grammar/parser.yy"
                                 {
                                     if(!papi->errfluents && !papi->hasRequirement(":fluents"))
                                     {
@@ -3211,11 +3212,11 @@ yyreduce:
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 }
-#line 3215 "src/input/grammar/generated/parser.cpp"
+#line 3216 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 87: /* $@6: %empty  */
-#line 1038 "src/input/grammar/parser.yy"
+#line 1039 "src/input/grammar/parser.yy"
                                 {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 PyDefFunction * lit=0;
@@ -3239,11 +3240,11 @@ yyreduce:
                                 delete nameLit;
                                 context = new LDictionary;
                                 }
-#line 3243 "src/input/grammar/generated/parser.cpp"
+#line 3244 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 88: /* function_def: LEFTPAR term_name $@6 variable_typed_list RIGHTPAR opt_type code  */
-#line 1062 "src/input/grammar/parser.yy"
+#line 1063 "src/input/grammar/parser.yy"
                                 {
                                 PyDefFunction * lit= (PyDefFunction *) container;
                                 container = 0;
@@ -3286,34 +3287,34 @@ yyreduce:
                                         delete types;
                                 }
                                 }
-#line 3290 "src/input/grammar/generated/parser.cpp"
+#line 3291 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 89: /* opt_type: %empty  */
-#line 1107 "src/input/grammar/parser.yy"
+#line 1108 "src/input/grammar/parser.yy"
                                 {
                                 Type * number = engine->getDomain()->getModificableType("number");
                                 vector<Type *> * vt = new vector<Type *>;
                                 vt->push_back(number);
                                 (yyval.otype)=vt;
                                 }
-#line 3301 "src/input/grammar/generated/parser.cpp"
+#line 3302 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 90: /* opt_type: PDDL_HYPHEN type  */
-#line 1114 "src/input/grammar/parser.yy"
+#line 1115 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=(yyvsp[0].otype);}
-#line 3307 "src/input/grammar/generated/parser.cpp"
+#line 3308 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 91: /* code: %empty  */
-#line 1118 "src/input/grammar/parser.yy"
+#line 1119 "src/input/grammar/parser.yy"
                                 {(yyval.type_string) = 0;}
-#line 3313 "src/input/grammar/generated/parser.cpp"
+#line 3314 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 92: /* code: PYTHON_CODE  */
-#line 1120 "src/input/grammar/parser.yy"
+#line 1121 "src/input/grammar/parser.yy"
                                 {
                                     static string code = "";
                                 code = (yyvsp[0].type_string);
@@ -3325,11 +3326,11 @@ yyreduce:
                                         (yyval.type_string) = 0;
                                     }
                                  }
-#line 3329 "src/input/grammar/generated/parser.cpp"
+#line 3330 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 97: /* structure_def: derived_def  */
-#line 1140 "src/input/grammar/parser.yy"
+#line 1141 "src/input/grammar/parser.yy"
                                 {
                                   if(!papi->errder && !papi->hasRequirement(":derived-predicates"))
                                   {
@@ -3337,11 +3338,11 @@ yyreduce:
                                         yyerror(engine, papi, "Using a clause that requires `:derived-predicates' and is not declared in requirements clause");
                                   }
                                 }
-#line 3341 "src/input/grammar/generated/parser.cpp"
+#line 3342 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 100: /* @7: %empty  */
-#line 1153 "src/input/grammar/parser.yy"
+#line 1154 "src/input/grammar/parser.yy"
                                 {
                                 context = new LDictionary;
                                 string * name = (string *) (yyvsp[0].otype);
@@ -3366,11 +3367,11 @@ yyreduce:
                                 delete name;
                                 (yyval.otype) = priTask;
                                 }
-#line 3370 "src/input/grammar/generated/parser.cpp"
+#line 3371 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 101: /* $@8: %empty  */
-#line 1179 "src/input/grammar/parser.yy"
+#line 1180 "src/input/grammar/parser.yy"
                                 {
                                         // if there is any tag
                                         if((yyvsp[0].otype)){
@@ -3385,11 +3386,11 @@ yyreduce:
                                         }
                                         container = 0;
                                 }
-#line 3389 "src/input/grammar/generated/parser.cpp"
+#line 3390 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 102: /* action_def: LEFTPAR PDDL_ACTION term_name @7 PDDL_PARAMETERS LEFTPAR variable_typed_list RIGHTPAR meta_list $@8 preconditions_def effect_def RIGHTPAR  */
-#line 1196 "src/input/grammar/parser.yy"
+#line 1197 "src/input/grammar/parser.yy"
                                 {
                                 PrimitiveTask * priTask= (PrimitiveTask *) (yyvsp[-9].otype);
                                 priTask->setPrecondition((Goal *) (yyvsp[-2].otype));
@@ -3398,11 +3399,11 @@ yyreduce:
                                 delete context;
                                 context = 0;
                                 }
-#line 3402 "src/input/grammar/generated/parser.cpp"
+#line 3403 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 103: /* $@9: %empty  */
-#line 1208 "src/input/grammar/parser.yy"
+#line 1209 "src/input/grammar/parser.yy"
                                 {
                                 context = new LDictionary;
                                 string * name = (string *) (yyvsp[0].otype);
@@ -3427,11 +3428,11 @@ yyreduce:
                                 delete name;
                                 cbuilding = compTask;
                                 }
-#line 3431 "src/input/grammar/generated/parser.cpp"
+#line 3432 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 104: /* htn_task_def: LEFTPAR HTN_TASK term_name $@9 PDDL_PARAMETERS LEFTPAR variable_typed_list RIGHTPAR meta_list methods_def_body RIGHTPAR  */
-#line 1236 "src/input/grammar/parser.yy"
+#line 1237 "src/input/grammar/parser.yy"
                                 {
                                 if((yyvsp[-2].otype)){
                                         TagVector * tv = (TagVector *) (yyvsp[-2].otype);
@@ -3453,264 +3454,264 @@ yyreduce:
                                 context = 0;
                                 cbuilding=0;
                                 }
-#line 3457 "src/input/grammar/generated/parser.cpp"
+#line 3458 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 105: /* duration_constraints: simple_duration_constraint  */
-#line 1261 "src/input/grammar/parser.yy"
+#line 1262 "src/input/grammar/parser.yy"
                                 {
                                 vector<TCTR> * v = new vector<TCTR>;
                                 TCTR * ele = (TCTR *) (yyvsp[0].otype);
                                 v->push_back(*ele);
                                 (yyval.otype)= v;
                                 }
-#line 3468 "src/input/grammar/generated/parser.cpp"
+#line 3469 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 106: /* duration_constraints: LEFTPAR PDDL_AND sduration_constraint_list RIGHTPAR  */
-#line 1268 "src/input/grammar/parser.yy"
+#line 1269 "src/input/grammar/parser.yy"
                                 {
                                 vector<TCTR> * v = (vector<TCTR> *) (yyvsp[-1].otype);
                                 (yyval.otype)= v;
                                 }
-#line 3477 "src/input/grammar/generated/parser.cpp"
+#line 3478 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 107: /* duration_constraints: LEFTPAR RIGHTPAR  */
-#line 1273 "src/input/grammar/parser.yy"
+#line 1274 "src/input/grammar/parser.yy"
                                 {
                                 vector<TCTR> * v = new vector<TCTR>;
                                 (yyval.otype)= v;
                                 }
-#line 3486 "src/input/grammar/generated/parser.cpp"
+#line 3487 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 108: /* sdur_constraint: LEFTPAR EQUAL PDDL_DURATIONVAR fluent_exp RIGHTPAR  */
-#line 1280 "src/input/grammar/parser.yy"
+#line 1281 "src/input/grammar/parser.yy"
                                 {
                                     static TCTR p;
                                     p = make_pair(EQ_DUR,(Evaluable *)(yyvsp[-1].otype));
                                     (yyval.otype) = &p;
                                 }
-#line 3496 "src/input/grammar/generated/parser.cpp"
+#line 3497 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 109: /* sdur_constraint: LEFTPAR LESS_EQUAL PDDL_DURATIONVAR fluent_exp RIGHTPAR  */
-#line 1286 "src/input/grammar/parser.yy"
+#line 1287 "src/input/grammar/parser.yy"
                                 {
                                     static TCTR p;
                                     p = make_pair(LEQ_DUR,(Evaluable *)(yyvsp[-1].otype));
                                     (yyval.otype) = &p;
                                 }
-#line 3506 "src/input/grammar/generated/parser.cpp"
+#line 3507 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 110: /* sdur_constraint: LEFTPAR GREATHER_EQUAL PDDL_DURATIONVAR fluent_exp RIGHTPAR  */
-#line 1292 "src/input/grammar/parser.yy"
+#line 1293 "src/input/grammar/parser.yy"
                                 {
                                     static TCTR p;
                                     p = make_pair(GEQ_DUR,(Evaluable *)(yyvsp[-1].otype));
                                     (yyval.otype) = &p;
                                 }
-#line 3516 "src/input/grammar/generated/parser.cpp"
+#line 3517 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 111: /* sdur_constraint: LEFTPAR LESS PDDL_DURATIONVAR fluent_exp RIGHTPAR  */
-#line 1298 "src/input/grammar/parser.yy"
+#line 1299 "src/input/grammar/parser.yy"
                                 {
                                     static TCTR p;
                                     p = make_pair(LESS_DUR,(Evaluable *)(yyvsp[-1].otype));
                                     (yyval.otype) = &p;
                                 }
-#line 3526 "src/input/grammar/generated/parser.cpp"
+#line 3527 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 112: /* sdur_constraint: LEFTPAR GREATHER PDDL_DURATIONVAR fluent_exp RIGHTPAR  */
-#line 1304 "src/input/grammar/parser.yy"
+#line 1305 "src/input/grammar/parser.yy"
                                 {
                                     static TCTR p;
                                     p = make_pair(GRE_DUR,(Evaluable *)(yyvsp[-1].otype));
                                     (yyval.otype) = &p;
                                 }
-#line 3536 "src/input/grammar/generated/parser.cpp"
+#line 3537 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 113: /* simple_duration_constraint: sdur_constraint  */
-#line 1311 "src/input/grammar/parser.yy"
+#line 1312 "src/input/grammar/parser.yy"
                                 {
                                     (yyval.otype) = (yyvsp[0].otype);
                                 }
-#line 3544 "src/input/grammar/generated/parser.cpp"
+#line 3545 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 114: /* simple_duration_constraint: LEFTPAR EQUAL STARTVAR fluent_exp RIGHTPAR  */
-#line 1315 "src/input/grammar/parser.yy"
+#line 1316 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(EQ_START,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3554 "src/input/grammar/generated/parser.cpp"
+#line 3555 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 115: /* simple_duration_constraint: LEFTPAR LESS_EQUAL STARTVAR fluent_exp RIGHTPAR  */
-#line 1321 "src/input/grammar/parser.yy"
+#line 1322 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(LEQ_START,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3564 "src/input/grammar/generated/parser.cpp"
+#line 3565 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 116: /* simple_duration_constraint: LEFTPAR GREATHER_EQUAL STARTVAR fluent_exp RIGHTPAR  */
-#line 1327 "src/input/grammar/parser.yy"
+#line 1328 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(GEQ_START,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3574 "src/input/grammar/generated/parser.cpp"
+#line 3575 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 117: /* simple_duration_constraint: LEFTPAR LESS STARTVAR fluent_exp RIGHTPAR  */
-#line 1333 "src/input/grammar/parser.yy"
+#line 1334 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(LESS_START,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3584 "src/input/grammar/generated/parser.cpp"
+#line 3585 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 118: /* simple_duration_constraint: LEFTPAR GREATHER STARTVAR fluent_exp RIGHTPAR  */
-#line 1339 "src/input/grammar/parser.yy"
+#line 1340 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(GRE_START,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3594 "src/input/grammar/generated/parser.cpp"
+#line 3595 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 119: /* simple_duration_constraint: LEFTPAR EQUAL ENDVAR fluent_exp RIGHTPAR  */
-#line 1345 "src/input/grammar/parser.yy"
+#line 1346 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(EQ_END,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3604 "src/input/grammar/generated/parser.cpp"
+#line 3605 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 120: /* simple_duration_constraint: LEFTPAR LESS_EQUAL ENDVAR fluent_exp RIGHTPAR  */
-#line 1351 "src/input/grammar/parser.yy"
+#line 1352 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(LEQ_END,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3614 "src/input/grammar/generated/parser.cpp"
+#line 3615 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 121: /* simple_duration_constraint: LEFTPAR GREATHER_EQUAL ENDVAR fluent_exp RIGHTPAR  */
-#line 1357 "src/input/grammar/parser.yy"
+#line 1358 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(GEQ_END,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3624 "src/input/grammar/generated/parser.cpp"
+#line 3625 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 122: /* simple_duration_constraint: LEFTPAR LESS ENDVAR fluent_exp RIGHTPAR  */
-#line 1363 "src/input/grammar/parser.yy"
+#line 1364 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(LESS_END,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3634 "src/input/grammar/generated/parser.cpp"
+#line 3635 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 123: /* simple_duration_constraint: LEFTPAR GREATHER ENDVAR fluent_exp RIGHTPAR  */
-#line 1369 "src/input/grammar/parser.yy"
+#line 1370 "src/input/grammar/parser.yy"
                                 {
                                 static TCTR p;
                                 p = make_pair(GRE_END,(Evaluable *)(yyvsp[-1].otype));
                                 (yyval.otype) = &p;
                                 }
-#line 3644 "src/input/grammar/generated/parser.cpp"
+#line 3645 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 124: /* sduration_constraint_list: simple_duration_constraint  */
-#line 1377 "src/input/grammar/parser.yy"
+#line 1378 "src/input/grammar/parser.yy"
                                 {
                                 vector<pair<int,Evaluable *> > * v = new vector<pair<int,Evaluable *> >;
                                 v->push_back(*((pair<int,Evaluable *> *) (yyvsp[0].otype)));
                                 (yyval.otype)= v;
                                 }
-#line 3654 "src/input/grammar/generated/parser.cpp"
+#line 3655 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 125: /* sduration_constraint_list: sduration_constraint_list simple_duration_constraint  */
-#line 1383 "src/input/grammar/parser.yy"
+#line 1384 "src/input/grammar/parser.yy"
                                 {
                                 vector<pair<int,Evaluable *> > * v = (vector<pair<int,Evaluable *> > *) (yyvsp[-1].otype);
                                 v->push_back(*((pair<int,Evaluable *> *) (yyvsp[0].otype)));
                                 (yyval.otype)= v;
                                 }
-#line 3664 "src/input/grammar/generated/parser.cpp"
+#line 3665 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 127: /* methods_def_body: LEFTPAR EXCLAMATION method_list RIGHTPAR  */
-#line 1392 "src/input/grammar/parser.yy"
+#line 1393 "src/input/grammar/parser.yy"
                                 {
                                 cbuilding->setFirst();
                                 }
-#line 3672 "src/input/grammar/generated/parser.cpp"
+#line 3673 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 128: /* methods_def_body: LEFTPAR RANDOM EXCLAMATION method_list RIGHTPAR  */
-#line 1396 "src/input/grammar/parser.yy"
+#line 1397 "src/input/grammar/parser.yy"
                                 {
                                 cbuilding->setFirst();
                                 cbuilding->setRandom();
                                 }
-#line 3681 "src/input/grammar/generated/parser.cpp"
+#line 3682 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 129: /* methods_def_body: LEFTPAR EXCLAMATION RANDOM method_list RIGHTPAR  */
-#line 1401 "src/input/grammar/parser.yy"
+#line 1402 "src/input/grammar/parser.yy"
                                 {
                                 cbuilding->setFirst();
                                 cbuilding->setRandom();
                                 }
-#line 3690 "src/input/grammar/generated/parser.cpp"
+#line 3691 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 130: /* methods_def_body: LEFTPAR RANDOM method_list RIGHTPAR  */
-#line 1406 "src/input/grammar/parser.yy"
+#line 1407 "src/input/grammar/parser.yy"
                                 {
                                 cbuilding->setRandom();
                                 }
-#line 3698 "src/input/grammar/generated/parser.cpp"
+#line 3699 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 133: /* $@10: %empty  */
-#line 1418 "src/input/grammar/parser.yy"
+#line 1419 "src/input/grammar/parser.yy"
                                 {container=cbuilding;}
-#line 3704 "src/input/grammar/generated/parser.cpp"
+#line 3705 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 134: /* $@11: %empty  */
-#line 1420 "src/input/grammar/parser.yy"
+#line 1421 "src/input/grammar/parser.yy"
                                 {container=0;}
-#line 3710 "src/input/grammar/generated/parser.cpp"
+#line 3711 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 135: /* @12: %empty  */
-#line 1421 "src/input/grammar/parser.yy"
+#line 1422 "src/input/grammar/parser.yy"
                                 {
                                 string * name = (string *) (yyvsp[-3].otype);
                                 // check that the method has not been defined before
@@ -3750,11 +3751,11 @@ yyreduce:
                                         context->insert(make_pair(engine->getTermTable()->getVariable((*j))->getName(),(*j).first));
                                 (yyval.otype) = method;
                                 }
-#line 3754 "src/input/grammar/generated/parser.cpp"
+#line 3755 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 136: /* method_body: LEFTPAR HTN_METHOD term_name $@10 meta_list $@11 @12 preconditions_def HTN_TASKS task_network RIGHTPAR  */
-#line 1463 "src/input/grammar/parser.yy"
+#line 1464 "src/input/grammar/parser.yy"
                                 {
                                 Method * method = (Method *) (yyvsp[-4].otype);
                                 method->setPrecondition((Goal *) (yyvsp[-3].otype));
@@ -3764,55 +3765,55 @@ yyreduce:
                                 context = oldContext;
                                 oldContext = 0;
                                 }
-#line 3768 "src/input/grammar/generated/parser.cpp"
+#line 3769 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 137: /* meta_list: %empty  */
-#line 1475 "src/input/grammar/parser.yy"
+#line 1476 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = 0;
                                 }
-#line 3776 "src/input/grammar/generated/parser.cpp"
+#line 3777 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 138: /* meta_list: META LEFTPAR tag_list RIGHTPAR  */
-#line 1480 "src/input/grammar/parser.yy"
+#line 1481 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = (yyvsp[-1].otype);
                                 }
-#line 3784 "src/input/grammar/generated/parser.cpp"
+#line 3785 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 139: /* tag_list: %empty  */
-#line 1486 "src/input/grammar/parser.yy"
+#line 1487 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new TagVector();
                                 }
-#line 3792 "src/input/grammar/generated/parser.cpp"
+#line 3793 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 140: /* tag_list: tag_list tag_element  */
-#line 1490 "src/input/grammar/parser.yy"
+#line 1491 "src/input/grammar/parser.yy"
                                 {
                                 TagVector * tv = (TagVector *) (yyvsp[-1].otype);
                                 tv->push_back((Tag *)(yyvsp[0].otype));
                                 (yyval.otype) = tv;
                                 }
-#line 3802 "src/input/grammar/generated/parser.cpp"
+#line 3803 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 141: /* @13: %empty  */
-#line 1498 "src/input/grammar/parser.yy"
+#line 1499 "src/input/grammar/parser.yy"
                                 {
                                 const char * name = (const char *) (yyvsp[0].type_string);
                                 TextTag * mt = new TextTag(name);
                                 (yyval.otype) = mt;
                                 }
-#line 3812 "src/input/grammar/generated/parser.cpp"
+#line 3813 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 142: /* tag_element: LEFTPAR TAG PDDL_NAME @13 HTN_TEXT RIGHTPAR  */
-#line 1504 "src/input/grammar/parser.yy"
+#line 1505 "src/input/grammar/parser.yy"
                                 {
                                 TextTag * mt = (TextTag *) (yyvsp[-2].otype);
                                     string text = (const char *) (yyvsp[-1].type_string);
@@ -3833,29 +3834,29 @@ yyreduce:
                                         yyerror(engine, papi, "Using a clause that requires `:metatags' and is not declared in requirements clause");
                                     }
                                 }
-#line 3837 "src/input/grammar/generated/parser.cpp"
+#line 3838 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 143: /* task_def: atomic_task_formula  */
-#line 1527 "src/input/grammar/parser.yy"
+#line 1528 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=(yyvsp[0].otype);}
-#line 3843 "src/input/grammar/generated/parser.cpp"
+#line 3844 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 144: /* task_def: LEFTPAR HTN_ACHIEVE goal_def RIGHTPAR  */
-#line 1529 "src/input/grammar/parser.yy"
+#line 1530 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=0; *engine->err() << "No implementado achieve" << endl;}
-#line 3849 "src/input/grammar/generated/parser.cpp"
+#line 3850 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 145: /* task_def: inlinetask  */
-#line 1531 "src/input/grammar/parser.yy"
+#line 1532 "src/input/grammar/parser.yy"
                                 {(yyval.otype) =(yyvsp[0].otype);}
-#line 3855 "src/input/grammar/generated/parser.cpp"
+#line 3856 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 146: /* @14: %empty  */
-#line 1535 "src/input/grammar/parser.yy"
+#line 1536 "src/input/grammar/parser.yy"
                                 {
                                 PrimitiveTask * priTask=0;
                                 Meta * mt = 0;
@@ -3877,22 +3878,22 @@ yyreduce:
                                 priTask->setInline();
                                 (yyval.otype) = priTask;
                                 }
-#line 3881 "src/input/grammar/generated/parser.cpp"
+#line 3882 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 147: /* inlinetask: LEFTPAR HTN_INLINE @14 goal_def effect RIGHTPAR  */
-#line 1557 "src/input/grammar/parser.yy"
+#line 1558 "src/input/grammar/parser.yy"
                                 {
                                         PrimitiveTask * priTask= (PrimitiveTask *) (yyvsp[-3].otype);
                                         priTask->setPrecondition((Goal *) (yyvsp[-2].otype));
                                         priTask->setEffect((Effect *) (yyvsp[-1].otype));
                                         (yyval.otype) = priTask;
                                 }
-#line 3892 "src/input/grammar/generated/parser.cpp"
+#line 3893 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 148: /* @15: %empty  */
-#line 1564 "src/input/grammar/parser.yy"
+#line 1565 "src/input/grammar/parser.yy"
                                 {
                                 PrimitiveTask * priTask=0;
                                 Meta * mt = 0;
@@ -3914,22 +3915,22 @@ yyreduce:
                                 priTask->setInline(2);
                                 (yyval.otype) = priTask;
                                 }
-#line 3918 "src/input/grammar/generated/parser.cpp"
+#line 3919 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 149: /* inlinetask: LEFTPAR HTN_INLINECUT @15 goal_def effect RIGHTPAR  */
-#line 1586 "src/input/grammar/parser.yy"
+#line 1587 "src/input/grammar/parser.yy"
                                 {
                                         PrimitiveTask * priTask= (PrimitiveTask *) (yyvsp[-3].otype);
                                         priTask->setPrecondition((Goal *) (yyvsp[-2].otype));
                                         priTask->setEffect((Effect *) (yyvsp[-1].otype));
                                         (yyval.otype) = priTask;
                                 }
-#line 3929 "src/input/grammar/generated/parser.cpp"
+#line 3930 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 150: /* $@16: %empty  */
-#line 1595 "src/input/grammar/parser.yy"
+#line 1596 "src/input/grammar/parser.yy"
                                 {
                                 string * name = (string *) (yyvsp[0].otype);
                                 TaskHeader * th=0;
@@ -3951,11 +3952,11 @@ yyreduce:
                                 delete name;
                                 contador=0;
                                 }
-#line 3955 "src/input/grammar/generated/parser.cpp"
+#line 3956 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 151: /* atomic_task_formula: LEFTPAR term_name $@16 term_list RIGHTPAR  */
-#line 1617 "src/input/grammar/parser.yy"
+#line 1618 "src/input/grammar/parser.yy"
                                 {
                                 // leave for a later check whether
                                 // the th corresponds to some task of the domain
@@ -3963,19 +3964,19 @@ yyreduce:
                                 container = 0;
                                 (yyval.otype) = th;
                                 }
-#line 3967 "src/input/grammar/generated/parser.cpp"
+#line 3968 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 152: /* task_network: task_element  */
-#line 1627 "src/input/grammar/parser.yy"
+#line 1628 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = (yyvsp[0].otype);
                                 }
-#line 3975 "src/input/grammar/generated/parser.cpp"
+#line 3976 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 153: /* task_network: LEFTPAR RIGHTPAR  */
-#line 1631 "src/input/grammar/parser.yy"
+#line 1632 "src/input/grammar/parser.yy"
                                 {
                                 // this is a noop
                                 Meta * mt = 0;
@@ -3997,49 +3998,49 @@ yyreduce:
                                 TaskNetwork * tn = new TaskNetwork(engine, priTask);
                                 (yyval.otype) = tn;
                                 }
-#line 4001 "src/input/grammar/generated/parser.cpp"
+#line 4002 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 154: /* task_list: task_list task_element  */
-#line 1656 "src/input/grammar/parser.yy"
+#line 1657 "src/input/grammar/parser.yy"
                                 {
                                 vector<TaskNetwork *> * vt = (vector<TaskNetwork *> *) (yyvsp[-1].otype);
                                 vt->push_back((TaskNetwork *) (yyvsp[0].otype));
                                 (yyval.otype) = vt;
                                 }
-#line 4011 "src/input/grammar/generated/parser.cpp"
+#line 4012 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 155: /* task_list: task_element  */
-#line 1662 "src/input/grammar/parser.yy"
+#line 1663 "src/input/grammar/parser.yy"
                                 {
                                 vector<TaskNetwork *> * vt = new vector<TaskNetwork *>;
                                 vt->push_back((TaskNetwork *) (yyvsp[0].otype));
                                 (yyval.otype) = vt;
                                 }
-#line 4021 "src/input/grammar/generated/parser.cpp"
+#line 4022 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 156: /* task_element: task_def  */
-#line 1670 "src/input/grammar/parser.yy"
+#line 1671 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new TaskNetwork(engine, (Task *) (yyvsp[0].otype));
                                 }
-#line 4029 "src/input/grammar/generated/parser.cpp"
+#line 4030 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 157: /* task_element: EXCLAMATION task_def  */
-#line 1674 "src/input/grammar/parser.yy"
+#line 1675 "src/input/grammar/parser.yy"
                                 {
                                 TaskNetwork * tn = new TaskNetwork(engine, (Task *) (yyvsp[0].otype));
                                 tn->setInmediate(0,true);
                                 (yyval.otype) = tn;
                                 }
-#line 4039 "src/input/grammar/generated/parser.cpp"
+#line 4040 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 158: /* task_element: LESS duration_constraints task_list GREATHER  */
-#line 1680 "src/input/grammar/parser.yy"
+#line 1681 "src/input/grammar/parser.yy"
                                 {
                                 vector<TCTR> * v = (vector<TCTR> *) (yyvsp[-2].otype);
                                 vector<TCTR>::iterator iv, ev = v->end();
@@ -4065,11 +4066,11 @@ yyreduce:
                                         tn->setBTTask((*j)-1);
                                 (yyval.otype) = tn;
                                 }
-#line 4069 "src/input/grammar/generated/parser.cpp"
+#line 4070 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 159: /* task_element: LESS task_list GREATHER  */
-#line 1706 "src/input/grammar/parser.yy"
+#line 1707 "src/input/grammar/parser.yy"
                                 {
                                 vector<TaskNetwork *> * vt = (vector<TaskNetwork *> *) (yyvsp[-1].otype);
 
@@ -4085,11 +4086,11 @@ yyreduce:
                                         tn->setBTTask((*j)-1);
                                 (yyval.otype) = tn;
                                 }
-#line 4089 "src/input/grammar/generated/parser.cpp"
+#line 4090 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 160: /* task_element: LEFTPAR duration_constraints task_list RIGHTPAR  */
-#line 1722 "src/input/grammar/parser.yy"
+#line 1723 "src/input/grammar/parser.yy"
                                 {
                                 vector<TCTR> * v = (vector<TCTR> *) (yyvsp[-2].otype);
                                 vector<TCTR>::iterator iv, ev = v->end();
@@ -4112,11 +4113,11 @@ yyreduce:
 
                                 (yyval.otype) = tn;
                                 }
-#line 4116 "src/input/grammar/generated/parser.cpp"
+#line 4117 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 161: /* task_element: LEFTPAR task_list RIGHTPAR  */
-#line 1745 "src/input/grammar/parser.yy"
+#line 1746 "src/input/grammar/parser.yy"
                                 {
                                 vector<TaskNetwork *> * vt = (vector<TaskNetwork *> *) (yyvsp[-1].otype);
 
@@ -4129,11 +4130,11 @@ yyreduce:
                                 delete vt;
                                 (yyval.otype) = tn;
                                 }
-#line 4133 "src/input/grammar/generated/parser.cpp"
+#line 4134 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 162: /* task_element: LEFTBRAC duration_constraints task_list RIGHTBRAC  */
-#line 1758 "src/input/grammar/parser.yy"
+#line 1759 "src/input/grammar/parser.yy"
                                 {
                                 vector<TCTR> * v = (vector<TCTR> *) (yyvsp[-2].otype);
                                 vector<TCTR>::iterator iv, ev = v->end();
@@ -4156,11 +4157,11 @@ yyreduce:
 
                                 (yyval.otype) = tn;
                                 }
-#line 4160 "src/input/grammar/generated/parser.cpp"
+#line 4161 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 163: /* task_element: LEFTBRAC task_list RIGHTBRAC  */
-#line 1781 "src/input/grammar/parser.yy"
+#line 1782 "src/input/grammar/parser.yy"
                                 {
                                 vector<TaskNetwork *> * vt = (vector<TaskNetwork *> *) (yyvsp[-1].otype);
 
@@ -4173,57 +4174,57 @@ yyreduce:
                                 delete vt;
                                 (yyval.otype) = tn;
                                 }
-#line 4177 "src/input/grammar/generated/parser.cpp"
+#line 4178 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 164: /* preconditions_def: %empty  */
-#line 1796 "src/input/grammar/parser.yy"
+#line 1797 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = 0;}
-#line 4183 "src/input/grammar/generated/parser.cpp"
+#line 4184 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 165: /* preconditions_def: PDDL_PRECONDITION goal_def  */
-#line 1798 "src/input/grammar/parser.yy"
+#line 1799 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = (yyvsp[0].otype);}
-#line 4189 "src/input/grammar/generated/parser.cpp"
+#line 4190 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 166: /* goal_def: LEFTPAR RIGHTPAR  */
-#line 1802 "src/input/grammar/parser.yy"
+#line 1803 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = 0;}
-#line 4195 "src/input/grammar/generated/parser.cpp"
+#line 4196 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 167: /* goal_def: LEFTPAR EXCLAMATION goal_def RIGHTPAR  */
-#line 1804 "src/input/grammar/parser.yy"
+#line 1805 "src/input/grammar/parser.yy"
                                 {
                                 CutGoal * cg = new CutGoal(engine);
                                 cg->setGoal((Goal *)(yyvsp[-1].otype));
                                 (yyval.otype) = cg;
                                 }
-#line 4205 "src/input/grammar/generated/parser.cpp"
+#line 4206 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 168: /* @17: %empty  */
-#line 1810 "src/input/grammar/parser.yy"
+#line 1811 "src/input/grammar/parser.yy"
                                 {
                                 SortGoal * sg = new SortGoal(engine);
                                 container = sg;
                                 (yyval.otype) = sg;
                                 }
-#line 4215 "src/input/grammar/generated/parser.cpp"
+#line 4216 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 169: /* $@18: %empty  */
-#line 1816 "src/input/grammar/parser.yy"
+#line 1817 "src/input/grammar/parser.yy"
                                 {
                                 container = 0;
                                 }
-#line 4223 "src/input/grammar/generated/parser.cpp"
+#line 4224 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 170: /* goal_def: LEFTPAR SORTBY @17 v_list $@18 goal_def RIGHTPAR  */
-#line 1820 "src/input/grammar/parser.yy"
+#line 1821 "src/input/grammar/parser.yy"
                                 {
                                 SortGoal * sg = (SortGoal *) (yyvsp[-4].otype);
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
@@ -4239,19 +4240,19 @@ yyreduce:
                                 }
                                 (yyval.otype) = sg;
                                 }
-#line 4243 "src/input/grammar/generated/parser.cpp"
+#line 4244 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 171: /* @19: %empty  */
-#line 1836 "src/input/grammar/parser.yy"
+#line 1837 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new FluentVar(engine, (pkey *)(yyvsp[0].termtype));
                                 }
-#line 4251 "src/input/grammar/generated/parser.cpp"
+#line 4252 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 172: /* goal_def: LEFTPAR PDDL_BIND variable @19 fluent_exp RIGHTPAR  */
-#line 1840 "src/input/grammar/parser.yy"
+#line 1841 "src/input/grammar/parser.yy"
                                 {
                                 FluentVar * fv = (FluentVar *) (yyvsp[-2].otype);
                                 BoundGoal * bg = new BoundGoal(engine, fv,(Evaluable *)(yyvsp[-1].otype));
@@ -4262,121 +4263,121 @@ yyreduce:
                                     }
                                 (yyval.otype) = bg;
                                 }
-#line 4266 "src/input/grammar/generated/parser.cpp"
+#line 4267 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 173: /* goal_def: LEFTPAR PPRINT simple_goal_def RIGHTPAR  */
-#line 1851 "src/input/grammar/parser.yy"
+#line 1852 "src/input/grammar/parser.yy"
                                 {
                                 PrintGoal * pg = new PrintGoal(engine);
                                 pg->setGoal((Goal *) (yyvsp[-1].otype));
                                 (yyval.otype) = pg;
                                 }
-#line 4276 "src/input/grammar/generated/parser.cpp"
+#line 4277 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 174: /* goal_def: LEFTPAR PPRINT HTN_TEXT RIGHTPAR  */
-#line 1857 "src/input/grammar/parser.yy"
+#line 1858 "src/input/grammar/parser.yy"
                                 {
                                 PrintGoal * pg = new PrintGoal(engine);
                                 pg->setStr((yyvsp[-1].type_string));
                                 (yyval.otype) = pg;
                                 }
-#line 4286 "src/input/grammar/generated/parser.cpp"
+#line 4287 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 175: /* @20: %empty  */
-#line 1863 "src/input/grammar/parser.yy"
+#line 1864 "src/input/grammar/parser.yy"
                                 {
                                 PrintGoal * pg = new PrintGoal(engine);
                                 container = pg;
                                 (yyval.otype) = pg;
                                 contador = 0;
                                 }
-#line 4297 "src/input/grammar/generated/parser.cpp"
+#line 4298 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 176: /* goal_def: LEFTPAR PPRINT @20 term_list RIGHTPAR  */
-#line 1870 "src/input/grammar/parser.yy"
+#line 1871 "src/input/grammar/parser.yy"
                                 {
                                 container = 0;
                                 (yyval.otype) = (yyvsp[-2].otype);
                                 }
-#line 4306 "src/input/grammar/generated/parser.cpp"
+#line 4307 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 177: /* goal_def: simple_goal_def  */
-#line 1875 "src/input/grammar/parser.yy"
+#line 1876 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = (yyvsp[0].otype);
                                 }
-#line 4314 "src/input/grammar/generated/parser.cpp"
+#line 4315 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 178: /* goal_def: timed_goal  */
-#line 1879 "src/input/grammar/parser.yy"
+#line 1880 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = (yyvsp[0].otype);
                                 }
-#line 4322 "src/input/grammar/generated/parser.cpp"
+#line 4323 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 179: /* @21: %empty  */
-#line 1885 "src/input/grammar/parser.yy"
+#line 1886 "src/input/grammar/parser.yy"
                                 {
                                 AndGoal * ag = new AndGoal(engine);
                                 gcontainer.push_back(ag);
                                 (yyval.otype) = ag;
                                 }
-#line 4332 "src/input/grammar/generated/parser.cpp"
+#line 4333 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 180: /* $@22: %empty  */
-#line 1891 "src/input/grammar/parser.yy"
+#line 1892 "src/input/grammar/parser.yy"
                                 {
                                 gcontainer.pop_back();
                                 }
-#line 4340 "src/input/grammar/generated/parser.cpp"
+#line 4341 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 181: /* simple_goal_def: LEFTPAR PDDL_AND @21 goal_def_list $@22 RIGHTPAR  */
-#line 1895 "src/input/grammar/parser.yy"
+#line 1896 "src/input/grammar/parser.yy"
                                 {
                                 AndGoal * ag = (AndGoal *) (yyvsp[-3].otype);
                                 (yyval.otype) = ag;
                                 }
-#line 4349 "src/input/grammar/generated/parser.cpp"
+#line 4350 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 182: /* @23: %empty  */
-#line 1900 "src/input/grammar/parser.yy"
+#line 1901 "src/input/grammar/parser.yy"
                                 {
                                 OrGoal * ag = new OrGoal(engine);
                                 gcontainer.push_back(ag);
                                 (yyval.otype) = ag;
                                 }
-#line 4359 "src/input/grammar/generated/parser.cpp"
+#line 4360 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 183: /* $@24: %empty  */
-#line 1906 "src/input/grammar/parser.yy"
+#line 1907 "src/input/grammar/parser.yy"
                                 {
                                 gcontainer.pop_back();
                                 }
-#line 4367 "src/input/grammar/generated/parser.cpp"
+#line 4368 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 184: /* simple_goal_def: LEFTPAR PDDL_OR @23 goal_def_list $@24 RIGHTPAR  */
-#line 1910 "src/input/grammar/parser.yy"
+#line 1911 "src/input/grammar/parser.yy"
                                 {
                                 OrGoal * ag = (OrGoal *) (yyvsp[-3].otype);
                                 (yyval.otype) = ag;
                                 }
-#line 4376 "src/input/grammar/generated/parser.cpp"
+#line 4377 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 185: /* simple_goal_def: LEFTPAR PDDL_NOT goal_def RIGHTPAR  */
-#line 1915 "src/input/grammar/parser.yy"
+#line 1916 "src/input/grammar/parser.yy"
                                 { Goal * g = (Goal *) (yyvsp[-1].otype);
                                 if(g){
                                 if(g->getPolarity())
@@ -4392,11 +4393,11 @@ yyreduce:
                                 }
                                 (yyval.otype) = g;
                                 }
-#line 4396 "src/input/grammar/generated/parser.cpp"
+#line 4397 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 186: /* simple_goal_def: LEFTPAR PDDL_IMPLY goal_def goal_def RIGHTPAR  */
-#line 1931 "src/input/grammar/parser.yy"
+#line 1932 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new ImplyGoal(engine, (Goal *) (yyvsp[-2].otype), (Goal *) (yyvsp[-1].otype));
                                     if(!papi->errdisjunctive && !papi->hasRequirement(":disjunctive-preconditions"))
@@ -4405,29 +4406,29 @@ yyreduce:
                                         yyerror(engine, papi, "Using a clause that requires `:disjunctive-preconditions' and is not declared in requirements clause");
                                     }
                                 }
-#line 4409 "src/input/grammar/generated/parser.cpp"
+#line 4410 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 187: /* @25: %empty  */
-#line 1940 "src/input/grammar/parser.yy"
+#line 1941 "src/input/grammar/parser.yy"
                                 {
                                 ExistsGoal * fag = new ExistsGoal(engine);
                                 container = fag;
                                 (yyval.otype) = fag;
                                 }
-#line 4419 "src/input/grammar/generated/parser.cpp"
+#line 4420 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 188: /* $@26: %empty  */
-#line 1946 "src/input/grammar/parser.yy"
+#line 1947 "src/input/grammar/parser.yy"
                                 {
                                 container = 0;
                                 }
-#line 4427 "src/input/grammar/generated/parser.cpp"
+#line 4428 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 189: /* simple_goal_def: LEFTPAR PDDL_EXISTS @25 LEFTPAR variable_typed_list RIGHTPAR $@26 goal_def RIGHTPAR  */
-#line 1950 "src/input/grammar/parser.yy"
+#line 1951 "src/input/grammar/parser.yy"
                                 {
                                 ExistsGoal * fag = (ExistsGoal *) (yyvsp[-6].otype);
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
@@ -4440,11 +4441,11 @@ yyreduce:
                                     }
                                 (yyval.otype) = fag;
                                 }
-#line 4444 "src/input/grammar/generated/parser.cpp"
+#line 4445 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 190: /* @27: %empty  */
-#line 1963 "src/input/grammar/parser.yy"
+#line 1964 "src/input/grammar/parser.yy"
                                 {
                                 // create the forall and put it as
                                 // the element that will contain the variables
@@ -4452,19 +4453,19 @@ yyreduce:
                                 container = fag;
                                 (yyval.otype) = fag;
                                 }
-#line 4456 "src/input/grammar/generated/parser.cpp"
+#line 4457 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 191: /* $@28: %empty  */
-#line 1971 "src/input/grammar/parser.yy"
+#line 1972 "src/input/grammar/parser.yy"
                                 {
                                 container = 0;
                                 }
-#line 4464 "src/input/grammar/generated/parser.cpp"
+#line 4465 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 192: /* simple_goal_def: LEFTPAR PDDL_FORALL @27 LEFTPAR variable_typed_list RIGHTPAR $@28 goal_def RIGHTPAR  */
-#line 1975 "src/input/grammar/parser.yy"
+#line 1976 "src/input/grammar/parser.yy"
                                 {
                                 ForallGoal * fag = (ForallGoal *) (yyvsp[-6].otype);
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
@@ -4477,23 +4478,23 @@ yyreduce:
                                     }
                                 (yyval.otype) = fag;
                                 }
-#line 4481 "src/input/grammar/generated/parser.cpp"
+#line 4482 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 193: /* simple_goal_def: f_comp  */
-#line 1988 "src/input/grammar/parser.yy"
+#line 1989 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = (yyvsp[0].otype);}
-#line 4487 "src/input/grammar/generated/parser.cpp"
+#line 4488 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 194: /* simple_goal_def: atomic_formula_term_goal  */
-#line 1990 "src/input/grammar/parser.yy"
+#line 1991 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = (LiteralGoal *) (yyvsp[0].otype);}
-#line 4493 "src/input/grammar/generated/parser.cpp"
+#line 4494 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 195: /* timed_goal: LEFTPAR time_specifier simple_goal_def RIGHTPAR  */
-#line 1994 "src/input/grammar/parser.yy"
+#line 1995 "src/input/grammar/parser.yy"
                                 {
                                 Goal * g = (Goal *) (yyvsp[-1].otype);
                                 TimeInterval * ti = (TimeInterval *) (yyvsp[-2].otype);
@@ -4508,46 +4509,46 @@ yyreduce:
                                     }
                                 (yyval.otype) = g;
                                 }
-#line 4512 "src/input/grammar/generated/parser.cpp"
+#line 4513 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 196: /* order: %empty  */
-#line 2010 "src/input/grammar/parser.yy"
+#line 2011 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = DEFAULT_CRITERIA;
                                 }
-#line 4520 "src/input/grammar/generated/parser.cpp"
+#line 4521 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 197: /* order: ASC  */
-#line 2014 "src/input/grammar/parser.yy"
+#line 2015 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = SASC;
                                 }
-#line 4528 "src/input/grammar/generated/parser.cpp"
+#line 4529 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 198: /* order: DESC  */
-#line 2018 "src/input/grammar/parser.yy"
+#line 2019 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = SDESC;
                                 }
-#line 4536 "src/input/grammar/generated/parser.cpp"
+#line 4537 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 201: /* v_crit: variable order  */
-#line 2028 "src/input/grammar/parser.yy"
+#line 2029 "src/input/grammar/parser.yy"
                                 {
                                 pkey ret = *(yyvsp[-1].termtype);
                                 SortGoal * sg = (SortGoal *) container;
                                 sg->addCriteria((SortType)(yyvsp[0].type_int));
                                 sg->addParameter(ret);
                                 }
-#line 4547 "src/input/grammar/generated/parser.cpp"
+#line 4548 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 203: /* goal_def_list: goal_def_list goal_def  */
-#line 2037 "src/input/grammar/parser.yy"
+#line 2038 "src/input/grammar/parser.yy"
                                 {
                                 if((yyvsp[0].otype)){
                                 ContainerGoal * lc = (ContainerGoal *) gcontainer.back();
@@ -4555,26 +4556,26 @@ yyreduce:
 
                                 }
                                 }
-#line 4559 "src/input/grammar/generated/parser.cpp"
+#line 4560 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 204: /* atomic_formula_term_effect: literal_effect  */
-#line 2047 "src/input/grammar/parser.yy"
+#line 2048 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = (LiteralEffect *) (yyvsp[0].otype);}
-#line 4565 "src/input/grammar/generated/parser.cpp"
+#line 4566 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 205: /* atomic_formula_term_effect: LEFTPAR MAINTAIN literal_effect RIGHTPAR  */
-#line 2049 "src/input/grammar/parser.yy"
+#line 2050 "src/input/grammar/parser.yy"
                                 { LiteralEffect * lit = (LiteralEffect *) (yyvsp[-1].otype);
                                 lit->setMaintain(true);
                                 (yyval.otype) = lit;
                                 }
-#line 4574 "src/input/grammar/generated/parser.cpp"
+#line 4575 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 206: /* $@29: %empty  */
-#line 2058 "src/input/grammar/parser.yy"
+#line 2059 "src/input/grammar/parser.yy"
                                 {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 LiteralEffect * lit=0;
@@ -4598,11 +4599,11 @@ yyreduce:
                                 delete nameLit;
                                 contador = 0;
                                 }
-#line 4602 "src/input/grammar/generated/parser.cpp"
+#line 4603 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 207: /* literal_effect: LEFTPAR term_name $@29 term_list RIGHTPAR  */
-#line 2082 "src/input/grammar/parser.yy"
+#line 2083 "src/input/grammar/parser.yy"
                                 {
                                 LiteralEffect * lit= (LiteralEffect *) container;
                                 container = 0;
@@ -4639,11 +4640,11 @@ yyreduce:
                                 }
                                 (yyval.otype) = lit;
                                 }
-#line 4643 "src/input/grammar/generated/parser.cpp"
+#line 4644 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 208: /* $@30: %empty  */
-#line 2121 "src/input/grammar/parser.yy"
+#line 2122 "src/input/grammar/parser.yy"
                                 {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 LiteralGoal * lit=0;
@@ -4667,11 +4668,11 @@ yyreduce:
                                 delete nameLit;
                                 contador = 0;
                                 }
-#line 4671 "src/input/grammar/generated/parser.cpp"
+#line 4672 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 209: /* atomic_formula_term_goal: LEFTPAR term_name $@30 term_list RIGHTPAR  */
-#line 2145 "src/input/grammar/parser.yy"
+#line 2146 "src/input/grammar/parser.yy"
                                 {
                                 LiteralGoal * lit= (LiteralGoal *) container;
                                 container = 0;
@@ -4708,11 +4709,11 @@ yyreduce:
                                 }
                                 (yyval.otype) = lit;
                                 }
-#line 4712 "src/input/grammar/generated/parser.cpp"
+#line 4713 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 212: /* term: term_name  */
-#line 2189 "src/input/grammar/parser.yy"
+#line 2190 "src/input/grammar/parser.yy"
                                 {
                                 string * c = (string *) (yyvsp[0].otype);
                                 if(!container)
@@ -4738,11 +4739,11 @@ yyreduce:
                                 }
                                 delete c;
                                 }
-#line 4742 "src/input/grammar/generated/parser.cpp"
+#line 4743 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 213: /* term: variable  */
-#line 2215 "src/input/grammar/parser.yy"
+#line 2216 "src/input/grammar/parser.yy"
                                 {
                                 if(!container)
                                 *engine->err() << "(mensaje recordatorio) (-- Aqui deber�a haber un container --)" << endl;
@@ -4752,11 +4753,11 @@ yyreduce:
                                         contador = 0;
                                 }
                                 }
-#line 4756 "src/input/grammar/generated/parser.cpp"
+#line 4757 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 214: /* term: variable PDDL_HYPHEN type  */
-#line 2225 "src/input/grammar/parser.yy"
+#line 2226 "src/input/grammar/parser.yy"
                                 {
                                 if(!container)
                                 *engine->err() << "(mensaje recordatorio) (-- Aqui deber�a haber un container --)" << endl;
@@ -4791,11 +4792,11 @@ yyreduce:
                                         yywarning(engine, papi, parerr);
                                 }
                                 }
-#line 4795 "src/input/grammar/generated/parser.cpp"
+#line 4796 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 215: /* term: number  */
-#line 2260 "src/input/grammar/parser.yy"
+#line 2261 "src/input/grammar/parser.yy"
                                 {
                                 if(!container)
                                 *engine->err() << "(mensaje recordatorio) (-- Aqui deber�a haber un container --)" << endl;
@@ -4804,55 +4805,55 @@ yyreduce:
                                 contador = container->getModificableParameters()->size() +1;
                                 }
                                 }
-#line 4808 "src/input/grammar/generated/parser.cpp"
+#line 4809 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 216: /* number: PDDL_NUMBER  */
-#line 2271 "src/input/grammar/parser.yy"
+#line 2272 "src/input/grammar/parser.yy"
                                 {(yyval.type_number)=(yyvsp[0].type_number);}
-#line 4814 "src/input/grammar/generated/parser.cpp"
+#line 4815 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 217: /* number: PDDL_DNUMBER  */
-#line 2273 "src/input/grammar/parser.yy"
+#line 2274 "src/input/grammar/parser.yy"
                                 {(yyval.type_number)=(yyvsp[0].type_number);}
-#line 4820 "src/input/grammar/generated/parser.cpp"
+#line 4821 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 218: /* var: PDDL_VAR  */
-#line 2276 "src/input/grammar/parser.yy"
+#line 2277 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_string) = (yyvsp[0].type_string);
                                 }
-#line 4828 "src/input/grammar/generated/parser.cpp"
+#line 4829 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 219: /* var: PDDL_DURATIONVAR  */
-#line 2280 "src/input/grammar/parser.yy"
+#line 2281 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_string) =(yyvsp[0].type_string);
                                 }
-#line 4836 "src/input/grammar/generated/parser.cpp"
+#line 4837 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 220: /* var: STARTVAR  */
-#line 2284 "src/input/grammar/parser.yy"
+#line 2285 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_string) = (yyvsp[0].type_string);
                                 }
-#line 4844 "src/input/grammar/generated/parser.cpp"
+#line 4845 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 221: /* var: ENDVAR  */
-#line 2288 "src/input/grammar/parser.yy"
+#line 2289 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_string) = (yyvsp[0].type_string);
                                 }
-#line 4852 "src/input/grammar/generated/parser.cpp"
+#line 4853 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 222: /* variable: var  */
-#line 2294 "src/input/grammar/parser.yy"
+#line 2295 "src/input/grammar/parser.yy"
                                 {
                                   // see whether the variable is defined in a specific context
                                   // to give it the same identifier, for example in the literal
@@ -4888,11 +4889,11 @@ yyreduce:
                                   // return the variable
                                   (yyval.termtype) = &id;
                                 }
-#line 4892 "src/input/grammar/generated/parser.cpp"
+#line 4893 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 223: /* f_comp: LEFTPAR binary_comp fluent_exp fluent_exp RIGHTPAR  */
-#line 2332 "src/input/grammar/parser.yy"
+#line 2333 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg = (ComparationGoal *) (yyvsp[-3].otype);
                                 Evaluable * first, * second;
@@ -4902,81 +4903,81 @@ yyreduce:
                                 cg->setSecond(second);
                                 (yyval.otype) = cg;
                                 }
-#line 4906 "src/input/grammar/generated/parser.cpp"
+#line 4907 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 224: /* binary_comp: GREATHER  */
-#line 2344 "src/input/grammar/parser.yy"
+#line 2345 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg =  new ComparationGoal(engine);
                                 cg->setComparator(CGREATHER);
                                 (yyval.otype) = cg;
                                 }
-#line 4916 "src/input/grammar/generated/parser.cpp"
+#line 4917 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 225: /* binary_comp: LESS  */
-#line 2350 "src/input/grammar/parser.yy"
+#line 2351 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg =  new ComparationGoal(engine);
                                 cg->setComparator(CLESS);
                                 (yyval.otype) = cg;
                                 }
-#line 4926 "src/input/grammar/generated/parser.cpp"
+#line 4927 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 226: /* binary_comp: EQUAL  */
-#line 2356 "src/input/grammar/parser.yy"
+#line 2357 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg =  new ComparationGoal(engine);
                                 cg->setComparator(CEQUAL);
                                 (yyval.otype) = cg;
                                 }
-#line 4936 "src/input/grammar/generated/parser.cpp"
+#line 4937 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 227: /* binary_comp: GREATHER_EQUAL  */
-#line 2362 "src/input/grammar/parser.yy"
+#line 2363 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg =  new ComparationGoal(engine);
                                 cg->setComparator(CGREATHER_EQUAL);
                                 (yyval.otype) = cg;
                                 }
-#line 4946 "src/input/grammar/generated/parser.cpp"
+#line 4947 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 228: /* binary_comp: LESS_EQUAL  */
-#line 2368 "src/input/grammar/parser.yy"
+#line 2369 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg =  new ComparationGoal(engine);
                                 cg->setComparator(CLESS_EQUAL);
                                 (yyval.otype) = cg;
                                 }
-#line 4956 "src/input/grammar/generated/parser.cpp"
+#line 4957 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 229: /* binary_comp: DISTINCT  */
-#line 2374 "src/input/grammar/parser.yy"
+#line 2375 "src/input/grammar/parser.yy"
                                 {
                                 ComparationGoal * cg =  new ComparationGoal(engine);
                                 cg->setComparator(CDISTINCT);
                                 (yyval.otype) = cg;
                                 }
-#line 4966 "src/input/grammar/generated/parser.cpp"
+#line 4967 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 230: /* fluent_exp: number  */
-#line 2382 "src/input/grammar/parser.yy"
+#line 2383 "src/input/grammar/parser.yy"
                                 {
                                 FluentNumber * f = new FluentNumber(engine, (yyvsp[0].type_number));
                                 isNumber = true;
                                 (yyval.otype) = f;
                                 }
-#line 4976 "src/input/grammar/generated/parser.cpp"
+#line 4977 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 231: /* fluent_exp: LEFTPAR binary_op fluent_exp fluent_exp RIGHTPAR  */
-#line 2388 "src/input/grammar/parser.yy"
+#line 2389 "src/input/grammar/parser.yy"
                                 { FluentOperator * fo = (FluentOperator *) (yyvsp[-3].otype);
                                 Evaluable * first, * second;
                                 first = (Evaluable *) (yyvsp[-2].otype);
@@ -4994,11 +4995,11 @@ yyreduce:
                                 fo->setSecond(second);
                                 (yyval.otype) = fo;
                                 }
-#line 4998 "src/input/grammar/generated/parser.cpp"
+#line 4999 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 232: /* fluent_exp: LEFTPAR unary_op fluent_exp silly_exp RIGHTPAR  */
-#line 2406 "src/input/grammar/parser.yy"
+#line 2407 "src/input/grammar/parser.yy"
                                 {
                                 FluentOperator * fo = new FluentOperator(engine, (Operation)(yyvsp[-3].type_int));
                                 Evaluable * first, * second;
@@ -5023,19 +5024,19 @@ yyreduce:
                                 }
                                 (yyval.otype) = fo;
                                 }
-#line 5027 "src/input/grammar/generated/parser.cpp"
+#line 5028 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 233: /* fluent_exp: f_head_ref  */
-#line 2431 "src/input/grammar/parser.yy"
+#line 2432 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = (FluentLiteral *) (yyvsp[0].otype);
                                 }
-#line 5035 "src/input/grammar/generated/parser.cpp"
+#line 5036 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 234: /* fluent_exp: variable  */
-#line 2435 "src/input/grammar/parser.yy"
+#line 2436 "src/input/grammar/parser.yy"
                                 {
                                 FluentVar * v = new FluentVar(engine, (yyvsp[0].termtype));
                                 // check that the variable is of type number
@@ -5051,11 +5052,11 @@ yyreduce:
                                 }
                                 (yyval.otype) = v;
                                 }
-#line 5055 "src/input/grammar/generated/parser.cpp"
+#line 5056 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 235: /* fluent_exp: term_name  */
-#line 2451 "src/input/grammar/parser.yy"
+#line 2452 "src/input/grammar/parser.yy"
                                 {
                                 string * c = (string *) (yyvsp[0].otype);
                                 FluentConstant * f;
@@ -5075,77 +5076,77 @@ yyreduce:
                                 delete c;
                                 (yyval.otype) = f;
                                 }
-#line 5079 "src/input/grammar/generated/parser.cpp"
+#line 5080 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 236: /* silly_exp: %empty  */
-#line 2473 "src/input/grammar/parser.yy"
+#line 2474 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=0;}
-#line 5085 "src/input/grammar/generated/parser.cpp"
+#line 5086 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 237: /* silly_exp: fluent_exp  */
-#line 2475 "src/input/grammar/parser.yy"
+#line 2476 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=(yyvsp[0].otype);}
-#line 5091 "src/input/grammar/generated/parser.cpp"
+#line 5092 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 238: /* unary_op: PDDL_HYPHEN  */
-#line 2479 "src/input/grammar/parser.yy"
+#line 2480 "src/input/grammar/parser.yy"
                                 {(yyval.type_int)=(int)OSUBSTRACT;}
-#line 5097 "src/input/grammar/generated/parser.cpp"
+#line 5098 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 239: /* unary_op: ABS  */
-#line 2481 "src/input/grammar/parser.yy"
+#line 2482 "src/input/grammar/parser.yy"
                                 {(yyval.type_int)=(int)UABS;}
-#line 5103 "src/input/grammar/generated/parser.cpp"
+#line 5104 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 240: /* unary_op: SQRT  */
-#line 2483 "src/input/grammar/parser.yy"
+#line 2484 "src/input/grammar/parser.yy"
                                 {(yyval.type_int)=(int)USQRT;}
-#line 5109 "src/input/grammar/generated/parser.cpp"
+#line 5110 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 241: /* binary_op: PLUS  */
-#line 2487 "src/input/grammar/parser.yy"
+#line 2488 "src/input/grammar/parser.yy"
                                 {
                                 FluentOperator * fo = new FluentOperator(engine, OADD);
                                 (yyval.otype) = fo;
                                 }
-#line 5118 "src/input/grammar/generated/parser.cpp"
+#line 5119 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 242: /* binary_op: MULTIPLY  */
-#line 2492 "src/input/grammar/parser.yy"
+#line 2493 "src/input/grammar/parser.yy"
                                 {
                                 FluentOperator * fo = new FluentOperator(engine, OTIMES);
                                 (yyval.otype) = fo;
                                 }
-#line 5127 "src/input/grammar/generated/parser.cpp"
+#line 5128 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 243: /* binary_op: DIVIDE  */
-#line 2497 "src/input/grammar/parser.yy"
+#line 2498 "src/input/grammar/parser.yy"
                                 {
                                 FluentOperator * fo = new FluentOperator(engine, ODIVIDE);
                                 (yyval.otype) = fo;
                                 }
-#line 5136 "src/input/grammar/generated/parser.cpp"
+#line 5137 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 244: /* binary_op: POW  */
-#line 2502 "src/input/grammar/parser.yy"
+#line 2503 "src/input/grammar/parser.yy"
                                 {
                                 FluentOperator * fo = new FluentOperator(engine, OPOW);
                                 (yyval.otype) = fo;
                                 }
-#line 5145 "src/input/grammar/generated/parser.cpp"
+#line 5146 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 245: /* $@31: %empty  */
-#line 2572 "src/input/grammar/parser.yy"
+#line 2573 "src/input/grammar/parser.yy"
                                 {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 Function * lit=0;
@@ -5167,11 +5168,11 @@ yyreduce:
                                 delete nameLit;
                                 contador=0;
                                 }
-#line 5171 "src/input/grammar/generated/parser.cpp"
+#line 5172 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 246: /* f_head: LEFTPAR term_name $@31 term_list RIGHTPAR  */
-#line 2594 "src/input/grammar/parser.yy"
+#line 2595 "src/input/grammar/parser.yy"
                                 {
                                 Function * lit= (Function *) container;
                                 container = 0;
@@ -5212,11 +5213,11 @@ yyreduce:
                                 }
                                 (yyval.otype) = lit;
                                 }
-#line 5216 "src/input/grammar/generated/parser.cpp"
+#line 5217 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 247: /* $@32: %empty  */
-#line 2690 "src/input/grammar/parser.yy"
+#line 2691 "src/input/grammar/parser.yy"
                                 {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 FluentLiteral * lit=0;
@@ -5238,11 +5239,11 @@ yyreduce:
                                 delete nameLit;
                                 contador = 0;
                                 }
-#line 5242 "src/input/grammar/generated/parser.cpp"
+#line 5243 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 248: /* f_head_ref: LEFTPAR term_name $@32 term_list RIGHTPAR  */
-#line 2712 "src/input/grammar/parser.yy"
+#line 2713 "src/input/grammar/parser.yy"
                                 {
                                 FluentLiteral * lit= (FluentLiteral *) container;
                                 container = 0;
@@ -5279,54 +5280,54 @@ yyreduce:
                                 }
                                 (yyval.otype) = lit;
                                 }
-#line 5283 "src/input/grammar/generated/parser.cpp"
+#line 5284 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 249: /* effect_def: %empty  */
-#line 2752 "src/input/grammar/parser.yy"
+#line 2753 "src/input/grammar/parser.yy"
                                 {(yyval.otype) = 0;}
-#line 5289 "src/input/grammar/generated/parser.cpp"
+#line 5290 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 250: /* effect_def: PDDL_EFFECT effect  */
-#line 2754 "src/input/grammar/parser.yy"
+#line 2755 "src/input/grammar/parser.yy"
                                 {(yyval.otype) =(yyvsp[0].otype);}
-#line 5295 "src/input/grammar/generated/parser.cpp"
+#line 5296 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 251: /* effect: LEFTPAR RIGHTPAR  */
-#line 2758 "src/input/grammar/parser.yy"
+#line 2759 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=0;}
-#line 5301 "src/input/grammar/generated/parser.cpp"
+#line 5302 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 252: /* $@33: %empty  */
-#line 2760 "src/input/grammar/parser.yy"
+#line 2761 "src/input/grammar/parser.yy"
                                 {
                                 AndEffect * ae = new AndEffect(engine);
                                 econtainer.push_back(ae);
                                 }
-#line 5310 "src/input/grammar/generated/parser.cpp"
+#line 5311 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 253: /* effect: LEFTPAR PDDL_AND $@33 c_effect_list RIGHTPAR  */
-#line 2765 "src/input/grammar/parser.yy"
+#line 2766 "src/input/grammar/parser.yy"
                                 {
                                 AndEffect * ae = (AndEffect *) econtainer.back();
                                 econtainer.pop_back();
                                 (yyval.otype) = ae;
                                 }
-#line 5320 "src/input/grammar/generated/parser.cpp"
+#line 5321 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 254: /* effect: c_effect  */
-#line 2771 "src/input/grammar/parser.yy"
+#line 2772 "src/input/grammar/parser.yy"
                                 { (yyval.otype)= (yyvsp[0].otype);}
-#line 5326 "src/input/grammar/generated/parser.cpp"
+#line 5327 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 255: /* timed_effect: LEFTPAR time_point p_effect RIGHTPAR  */
-#line 2775 "src/input/grammar/parser.yy"
+#line 2776 "src/input/grammar/parser.yy"
                                 {
                                 Effect * e = (Effect *) (yyvsp[-1].otype);
                                 Evaluable * ti = (Evaluable *) (yyvsp[-2].otype);
@@ -5348,11 +5349,11 @@ yyreduce:
                                     }
                                 (yyval.otype) = e;
                                 }
-#line 5352 "src/input/grammar/generated/parser.cpp"
+#line 5353 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 256: /* @34: %empty  */
-#line 2800 "src/input/grammar/parser.yy"
+#line 2801 "src/input/grammar/parser.yy"
                                 {
                                 // create the forall and put it as
                                 // the element that will contain the variables
@@ -5360,19 +5361,19 @@ yyreduce:
                                 container = fae;
                                 (yyval.otype) = fae;
                                 }
-#line 5364 "src/input/grammar/generated/parser.cpp"
+#line 5365 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 257: /* $@35: %empty  */
-#line 2808 "src/input/grammar/parser.yy"
+#line 2809 "src/input/grammar/parser.yy"
                                 {
                                 container = 0;
                                 }
-#line 5372 "src/input/grammar/generated/parser.cpp"
+#line 5373 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 258: /* c_effect: LEFTPAR PDDL_FORALL @34 LEFTPAR variable_typed_list RIGHTPAR $@35 effect RIGHTPAR  */
-#line 2813 "src/input/grammar/parser.yy"
+#line 2814 "src/input/grammar/parser.yy"
                                 {
                                 ForallEffect * fae = (ForallEffect *) (yyvsp[-6].otype);
                                 Effect * e = (Effect *) (yyvsp[-1].otype);
@@ -5384,11 +5385,11 @@ yyreduce:
                                     }
                                 (yyval.otype) = fae;
                                 }
-#line 5388 "src/input/grammar/generated/parser.cpp"
+#line 5389 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 259: /* c_effect: LEFTPAR PDDL_WHEN goal_def cond_effect RIGHTPAR  */
-#line 2825 "src/input/grammar/parser.yy"
+#line 2826 "src/input/grammar/parser.yy"
                                 {
                                 WhenEffect * we = new WhenEffect(engine, (Goal *)(yyvsp[-2].otype),(Effect *)(yyvsp[-1].otype));
                                     if(!papi->errconditionals && !papi->hasRequirement(":conditional-effects"))
@@ -5398,34 +5399,34 @@ yyreduce:
                                     }
                                 (yyval.otype) = we;
                                 }
-#line 5402 "src/input/grammar/generated/parser.cpp"
+#line 5403 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 260: /* c_effect: p_effect  */
-#line 2835 "src/input/grammar/parser.yy"
+#line 2836 "src/input/grammar/parser.yy"
                                 {(yyval.otype) = (yyvsp[0].otype);}
-#line 5408 "src/input/grammar/generated/parser.cpp"
+#line 5409 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 261: /* c_effect: timed_effect  */
-#line 2837 "src/input/grammar/parser.yy"
+#line 2838 "src/input/grammar/parser.yy"
                                 { (yyval.otype)= (yyvsp[0].otype);}
-#line 5414 "src/input/grammar/generated/parser.cpp"
+#line 5415 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 263: /* c_effect_list: c_effect_list c_effect  */
-#line 2842 "src/input/grammar/parser.yy"
+#line 2843 "src/input/grammar/parser.yy"
                                 {
                                 if((yyvsp[0].otype)){
                                 ContainerEffect * lc = (ContainerEffect *) econtainer.back();
                                 lc->addEffectByRef((Effect *) (yyvsp[0].otype));
                                 }
                                 }
-#line 5425 "src/input/grammar/generated/parser.cpp"
+#line 5426 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 264: /* p_effect: LEFTPAR assign_op f_head_ref fluent_exp RIGHTPAR  */
-#line 2851 "src/input/grammar/parser.yy"
+#line 2852 "src/input/grammar/parser.yy"
                                 {
                                 FluentEffect * fe = new FluentEffect(engine, (FOperation)(yyvsp[-3].type_int),(FluentLiteral *)(yyvsp[-2].otype),(Evaluable *)(yyvsp[-1].otype));
                                     if(!papi->errfluents && !papi->hasRequirement(":fluents"))
@@ -5435,124 +5436,124 @@ yyreduce:
                                     }
                                 (yyval.otype) = fe;
                                 }
-#line 5439 "src/input/grammar/generated/parser.cpp"
+#line 5440 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 265: /* p_effect: LEFTPAR PDDL_NOT atomic_formula_term_effect RIGHTPAR  */
-#line 2861 "src/input/grammar/parser.yy"
+#line 2862 "src/input/grammar/parser.yy"
                                 {
                                 LiteralEffect * le = (LiteralEffect *) (yyvsp[-1].otype);
                                 if(le->getPolarity())
                                         le->setPolarity(false);
                                 (yyval.otype)=le;
                                 }
-#line 5450 "src/input/grammar/generated/parser.cpp"
+#line 5451 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 266: /* p_effect: atomic_formula_term_effect  */
-#line 2868 "src/input/grammar/parser.yy"
+#line 2869 "src/input/grammar/parser.yy"
                                 {(yyval.otype)=(yyvsp[0].otype);}
-#line 5456 "src/input/grammar/generated/parser.cpp"
+#line 5457 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 268: /* p_effect_list: p_effect_list p_effect  */
-#line 2873 "src/input/grammar/parser.yy"
+#line 2874 "src/input/grammar/parser.yy"
                                 {
                                 if((yyvsp[0].otype)){
                                 ContainerEffect * lc = (ContainerEffect *) econtainer.back();
                                 lc->addEffectByRef((Effect *) (yyvsp[0].otype));
                                 }
                                 }
-#line 5467 "src/input/grammar/generated/parser.cpp"
+#line 5468 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 269: /* $@36: %empty  */
-#line 2882 "src/input/grammar/parser.yy"
+#line 2883 "src/input/grammar/parser.yy"
                                 {
                                 AndEffect * ae = new AndEffect(engine);
                                 econtainer.push_back(ae);
                                 }
-#line 5476 "src/input/grammar/generated/parser.cpp"
+#line 5477 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 270: /* cond_effect: LEFTPAR PDDL_AND $@36 p_effect_list RIGHTPAR  */
-#line 2887 "src/input/grammar/parser.yy"
+#line 2888 "src/input/grammar/parser.yy"
                                 {
                                 AndEffect * ae = (AndEffect *) econtainer.back();
                                 econtainer.pop_back();
                                 (yyval.otype) = ae;
                                 }
-#line 5486 "src/input/grammar/generated/parser.cpp"
+#line 5487 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 271: /* cond_effect: p_effect  */
-#line 2893 "src/input/grammar/parser.yy"
+#line 2894 "src/input/grammar/parser.yy"
                                 {(yyval.otype) = (yyvsp[0].otype);}
-#line 5492 "src/input/grammar/generated/parser.cpp"
+#line 5493 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 272: /* assign_op: PDDL_ASSIGN  */
-#line 2897 "src/input/grammar/parser.yy"
+#line 2898 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = (int) FASSIGN;
                                 }
-#line 5500 "src/input/grammar/generated/parser.cpp"
+#line 5501 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 273: /* assign_op: PDDL_SCALE_UP  */
-#line 2901 "src/input/grammar/parser.yy"
+#line 2902 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = (int) FSCALEUP;
                                 }
-#line 5508 "src/input/grammar/generated/parser.cpp"
+#line 5509 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 274: /* assign_op: PDDL_SCALE_DOWN  */
-#line 2905 "src/input/grammar/parser.yy"
+#line 2906 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = (int) FSCALEDOWN;
                                 }
-#line 5516 "src/input/grammar/generated/parser.cpp"
+#line 5517 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 275: /* assign_op: PDDL_INCREASE  */
-#line 2909 "src/input/grammar/parser.yy"
+#line 2910 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = (int) FINCREASE;
                                 }
-#line 5524 "src/input/grammar/generated/parser.cpp"
+#line 5525 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 276: /* assign_op: PDDL_DECREASE  */
-#line 2913 "src/input/grammar/parser.yy"
+#line 2914 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_int) = (int) FDECREASE;
                                 }
-#line 5532 "src/input/grammar/generated/parser.cpp"
+#line 5533 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 285: /* $@37: %empty  */
-#line 2934 "src/input/grammar/parser.yy"
+#line 2935 "src/input/grammar/parser.yy"
                                      {context = new LDictionary;}
-#line 5538 "src/input/grammar/generated/parser.cpp"
+#line 5539 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 286: /* problemBody3: init $@37 goal  */
-#line 2934 "src/input/grammar/parser.yy"
+#line 2935 "src/input/grammar/parser.yy"
                                                                        {delete context; context=0;}
-#line 5544 "src/input/grammar/generated/parser.cpp"
+#line 5545 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 289: /* init_el: literal_name  */
-#line 2956 "src/input/grammar/parser.yy"
+#line 2957 "src/input/grammar/parser.yy"
                                 {
                                 papi->problem->addToInitialState((LiteralEffect *)(yyvsp[0].otype));
                                 }
-#line 5552 "src/input/grammar/generated/parser.cpp"
+#line 5553 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 290: /* init_el: LEFTPAR EQUAL f_head number RIGHTPAR  */
-#line 2960 "src/input/grammar/parser.yy"
+#line 2961 "src/input/grammar/parser.yy"
                                 {
                                 Function * f = (Function *) (yyvsp[-2].otype);
                                 f->setValue((yyvsp[-1].type_number));
@@ -5563,17 +5564,17 @@ yyreduce:
                                         yyerror(engine, papi, "Using a clause that requires `:fluents' and is not declared in requirements clause");
                                     }
                                 }
-#line 5567 "src/input/grammar/generated/parser.cpp"
+#line 5568 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 291: /* $@38: %empty  */
-#line 2970 "src/input/grammar/parser.yy"
+#line 2971 "src/input/grammar/parser.yy"
                                           {isNumber = false;}
-#line 5573 "src/input/grammar/generated/parser.cpp"
+#line 5574 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 292: /* init_el: LEFTPAR $@38 number_time_point literal_name RIGHTPAR  */
-#line 2971 "src/input/grammar/parser.yy"
+#line 2972 "src/input/grammar/parser.yy"
                                 {
                                 /* Check that the expression given by the time specifier
                                 * is a number */
@@ -5594,11 +5595,11 @@ yyreduce:
                                 }
                                 papi->problem->addToInitialState(l);
                                 }
-#line 5598 "src/input/grammar/generated/parser.cpp"
+#line 5599 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 293: /* init_el: LEFTPAR PDDL_BETWEEN number PDDL_AND number optional_repetition literal_name RIGHTPAR  */
-#line 2996 "src/input/grammar/parser.yy"
+#line 2997 "src/input/grammar/parser.yy"
                                 {
                                 LiteralEffect * l = (LiteralEffect *) (yyvsp[-1].otype);
                                 TimeLineLiteralEffect * tl = new TimeLineLiteralEffect(engine, l->getId(),l->getMetaId(),l->getParameters(),l->getPolarity());
@@ -5613,11 +5614,11 @@ yyreduce:
                                 papi->problem->addToInitialState(tl);
                                 (yyval.otype) = 0;
                                 }
-#line 5617 "src/input/grammar/generated/parser.cpp"
+#line 5618 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 294: /* optional_repetition: PDDL_AND_EVERY number  */
-#line 3013 "src/input/grammar/parser.yy"
+#line 3014 "src/input/grammar/parser.yy"
                                 {
                                 if((yyvsp[0].type_number) < 0){
                                         yyerror(engine, papi, "Expecting a positive number.");
@@ -5626,25 +5627,25 @@ yyreduce:
                                 else
                                         (yyval.type_number) = (yyvsp[0].type_number);
                                 }
-#line 5630 "src/input/grammar/generated/parser.cpp"
+#line 5631 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 295: /* optional_repetition: %empty  */
-#line 3022 "src/input/grammar/parser.yy"
+#line 3023 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = 0;
                                 }
-#line 5638 "src/input/grammar/generated/parser.cpp"
+#line 5639 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 298: /* goal: LEFTPAR PDDL_GOAL goal_def RIGHTPAR  */
-#line 3032 "src/input/grammar/parser.yy"
+#line 3033 "src/input/grammar/parser.yy"
                                 { *engine->err() << "Los goal 'planos' de pddl no est�n soportados." << endl;}
-#line 5644 "src/input/grammar/generated/parser.cpp"
+#line 5645 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 299: /* goal: LEFTPAR HTN_TASKSGOAL meta_list HTN_TASKS task_network RIGHTPAR  */
-#line 3038 "src/input/grammar/parser.yy"
+#line 3039 "src/input/grammar/parser.yy"
                                 {
                                 papi->problem->setInitialGoal((TaskNetwork *)(yyvsp[-1].otype));
                                    if(!papi->errhtn && !papi->hasRequirement(":htn-expansion"))
@@ -5674,27 +5675,27 @@ yyreduce:
                                 }
 
                                 }
-#line 5678 "src/input/grammar/generated/parser.cpp"
+#line 5679 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 300: /* literal_name: atomic_formula_name  */
-#line 3070 "src/input/grammar/parser.yy"
+#line 3071 "src/input/grammar/parser.yy"
                                 {(yyval.otype) = (LiteralEffect *) (yyvsp[0].otype);}
-#line 5684 "src/input/grammar/generated/parser.cpp"
+#line 5685 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 301: /* literal_name: LEFTPAR PDDL_NOT atomic_formula_name RIGHTPAR  */
-#line 3072 "src/input/grammar/parser.yy"
+#line 3073 "src/input/grammar/parser.yy"
                                 {
                                 LiteralEffect * lit = (LiteralEffect *) (yyvsp[-1].otype);
                                 lit->setPolarity(false);
                                 (yyval.otype) = lit;
                                 }
-#line 5694 "src/input/grammar/generated/parser.cpp"
+#line 5695 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 302: /* $@39: %empty  */
-#line 3080 "src/input/grammar/parser.yy"
+#line 3081 "src/input/grammar/parser.yy"
                                 {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 LiteralEffect * lit=0;
@@ -5718,11 +5719,11 @@ yyreduce:
                                 delete nameLit;
                                 contador = 0;
                                 }
-#line 5722 "src/input/grammar/generated/parser.cpp"
+#line 5723 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 303: /* atomic_formula_name: LEFTPAR term_name $@39 term_list RIGHTPAR  */
-#line 3104 "src/input/grammar/parser.yy"
+#line 3105 "src/input/grammar/parser.yy"
                                 {
                                 LiteralEffect * lit= (LiteralEffect *) container;
                                 container = 0;
@@ -5757,11 +5758,11 @@ yyreduce:
                                 }
                                 (yyval.otype) = lit;
                                 }
-#line 5761 "src/input/grammar/generated/parser.cpp"
+#line 5762 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 304: /* @40: %empty  */
-#line 3142 "src/input/grammar/parser.yy"
+#line 3143 "src/input/grammar/parser.yy"
                                 {
                                 context = new LDictionary;
                                 string * name = (string *) (yyvsp[0].otype);
@@ -5787,11 +5788,11 @@ yyreduce:
                                 delete name;
                                 (yyval.otype) = priTask;
                                 }
-#line 5791 "src/input/grammar/generated/parser.cpp"
+#line 5792 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 305: /* $@41: %empty  */
-#line 3169 "src/input/grammar/parser.yy"
+#line 3170 "src/input/grammar/parser.yy"
                                 {
                                     container = 0;
                                     // if there is any tag
@@ -5806,21 +5807,21 @@ yyreduce:
                                         delete tv;
                                     }
                                 }
-#line 5810 "src/input/grammar/generated/parser.cpp"
+#line 5811 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 306: /* $@42: %empty  */
-#line 3184 "src/input/grammar/parser.yy"
+#line 3185 "src/input/grammar/parser.yy"
                                 {
                                  if((yyvsp[0].otype)){
                                      ((PrimitiveTask *) (yyvsp[-8].otype))->setTConstraints((vector<TCTR> *) (yyvsp[0].otype));
                                  }
                                 }
-#line 5820 "src/input/grammar/generated/parser.cpp"
+#line 5821 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 307: /* durative_action_def: LEFTPAR PDDL_DURATIVE_ACTION term_name @40 PDDL_PARAMETERS LEFTPAR variable_typed_list RIGHTPAR meta_list $@41 PDDL_DURATION pduration_constraints $@42 PDDL_CONDITION goal_def PDDL_EFFECT effect RIGHTPAR  */
-#line 3192 "src/input/grammar/parser.yy"
+#line 3193 "src/input/grammar/parser.yy"
                                 {
                                  isDurative = false;
                                  PrimitiveTask * priTask= (PrimitiveTask *) (yyvsp[-14].otype);
@@ -5834,81 +5835,81 @@ yyreduce:
                                      yyerror(engine, papi, "Using a clause that requires `:durative-actions' and is not declared in requirements clause");
                                  }
                                 }
-#line 5838 "src/input/grammar/generated/parser.cpp"
+#line 5839 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 308: /* sdur_constraint_list: sdur_constraint  */
-#line 3206 "src/input/grammar/parser.yy"
+#line 3207 "src/input/grammar/parser.yy"
                                 {
                                 vector<pair<int,Evaluable *> > * v = new vector<pair<int,Evaluable *> >;
                                 v->push_back(*((pair<int,Evaluable *> *) (yyvsp[0].otype)));
                                 (yyval.otype)= v;
                                 }
-#line 5848 "src/input/grammar/generated/parser.cpp"
+#line 5849 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 309: /* sdur_constraint_list: sdur_constraint_list sdur_constraint  */
-#line 3212 "src/input/grammar/parser.yy"
+#line 3213 "src/input/grammar/parser.yy"
                                 {
                                 vector<pair<int,Evaluable *> > * v = (vector<pair<int,Evaluable *> > *) (yyvsp[-1].otype);
                                 v->push_back(*((pair<int,Evaluable *> *) (yyvsp[0].otype)));
                                 (yyval.otype)= v;
                                 }
-#line 5858 "src/input/grammar/generated/parser.cpp"
+#line 5859 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 310: /* pduration_constraints: sdur_constraint  */
-#line 3220 "src/input/grammar/parser.yy"
+#line 3221 "src/input/grammar/parser.yy"
                                 {
                                  vector<TCTR> * v = new vector<TCTR>;
                                  TCTR * ele = (TCTR *) (yyvsp[0].otype);
                                  v->push_back(*ele);
                                  (yyval.otype)= v;
                                 }
-#line 5869 "src/input/grammar/generated/parser.cpp"
+#line 5870 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 311: /* pduration_constraints: LEFTPAR PDDL_AND sdur_constraint_list RIGHTPAR  */
-#line 3227 "src/input/grammar/parser.yy"
+#line 3228 "src/input/grammar/parser.yy"
                                 {
                                  vector<TCTR> * v = (vector<TCTR> *) (yyvsp[-1].otype);
                                  (yyval.otype)= v;
                                 }
-#line 5878 "src/input/grammar/generated/parser.cpp"
+#line 5879 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 312: /* pduration_constraints: LEFTPAR RIGHTPAR  */
-#line 3232 "src/input/grammar/parser.yy"
+#line 3233 "src/input/grammar/parser.yy"
                                 {
                                  vector<TCTR> * v = new vector<TCTR>;
                                  (yyval.otype)= v;
                                 }
-#line 5887 "src/input/grammar/generated/parser.cpp"
+#line 5888 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 313: /* time_specifier: time_point  */
-#line 3238 "src/input/grammar/parser.yy"
+#line 3239 "src/input/grammar/parser.yy"
                                 {
                                 TimeInterval * ti = new TimeInterval(engine);
                                 ti->setStart((Evaluable *)(yyvsp[0].otype));
                                 (yyval.otype) = ti;
                                 }
-#line 5897 "src/input/grammar/generated/parser.cpp"
+#line 5898 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 314: /* time_specifier: PDDL_OVERALL  */
-#line 3244 "src/input/grammar/parser.yy"
+#line 3245 "src/input/grammar/parser.yy"
                                 {
                                 TimeInterval * ti = new TimeInterval(engine);
                                 ti->setStart((double)ATSTART);
                                 ti->setEnd((double)ATEND);
                                 (yyval.otype) = ti;
                                 }
-#line 5908 "src/input/grammar/generated/parser.cpp"
+#line 5909 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 315: /* time_specifier: PDDL_BETWEEN time_point PDDL_AND time_point  */
-#line 3251 "src/input/grammar/parser.yy"
+#line 3252 "src/input/grammar/parser.yy"
                                 {
                                 TimeInterval * ti = new TimeInterval(engine);
                                 ti->setStart((Evaluable *)(yyvsp[-2].otype));
@@ -5916,45 +5917,45 @@ yyreduce:
                                 (yyval.otype) = ti;
                                 isNumber = false;
                                 }
-#line 5920 "src/input/grammar/generated/parser.cpp"
+#line 5921 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 316: /* time_point: PDDL_ATSTART  */
-#line 3261 "src/input/grammar/parser.yy"
+#line 3262 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new FluentNumber(engine, (double)ATSTART);
                                 }
-#line 5928 "src/input/grammar/generated/parser.cpp"
+#line 5929 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 317: /* time_point: PDDL_ATEND  */
-#line 3265 "src/input/grammar/parser.yy"
+#line 3266 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.otype) = new FluentNumber(engine, (double)ATEND);
                                 }
-#line 5936 "src/input/grammar/generated/parser.cpp"
+#line 5937 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 318: /* time_point: number_time_point  */
-#line 3269 "src/input/grammar/parser.yy"
+#line 3270 "src/input/grammar/parser.yy"
                                 { (yyval.otype) = (yyvsp[0].otype);}
-#line 5942 "src/input/grammar/generated/parser.cpp"
+#line 5943 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 319: /* $@43: %empty  */
-#line 3272 "src/input/grammar/parser.yy"
+#line 3273 "src/input/grammar/parser.yy"
                                   {AtExpected = true;}
-#line 5948 "src/input/grammar/generated/parser.cpp"
+#line 5949 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 320: /* $@44: %empty  */
-#line 3272 "src/input/grammar/parser.yy"
+#line 3273 "src/input/grammar/parser.yy"
                                                                {AtExpected = false;}
-#line 5954 "src/input/grammar/generated/parser.cpp"
+#line 5955 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 321: /* number_time_point: $@43 PDDL_AT $@44 fluent_exp  */
-#line 3273 "src/input/grammar/parser.yy"
+#line 3274 "src/input/grammar/parser.yy"
                                 {
                                 Evaluable * c = (Evaluable *) (yyvsp[0].otype);
                                 const Type * number = engine->getDomain()->getType("number");
@@ -5964,29 +5965,29 @@ yyreduce:
                                 }
                                 (yyval.otype) = c;
                                 }
-#line 5968 "src/input/grammar/generated/parser.cpp"
+#line 5969 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 322: /* $@45: %empty  */
-#line 3285 "src/input/grammar/parser.yy"
+#line 3286 "src/input/grammar/parser.yy"
                                 {
                                 context = new LDictionary;
                                 }
-#line 5976 "src/input/grammar/generated/parser.cpp"
+#line 5977 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 323: /* derived_def: LEFTPAR PDDL_DERIVED $@45 derived_body RIGHTPAR  */
-#line 3289 "src/input/grammar/parser.yy"
+#line 3290 "src/input/grammar/parser.yy"
                                 {
 
                                 delete context;
                                 context = 0;
                                 }
-#line 5986 "src/input/grammar/generated/parser.cpp"
+#line 5987 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 324: /* derived_body: derived_formula_skeleton goal_def  */
-#line 3297 "src/input/grammar/parser.yy"
+#line 3298 "src/input/grammar/parser.yy"
                                 {
 
                                 if((yyvsp[-1].otype))
@@ -6001,11 +6002,11 @@ yyreduce:
                                         delete (Goal *) (yyvsp[0].otype);
                                 }
                                 }
-#line 6005 "src/input/grammar/generated/parser.cpp"
+#line 6006 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 325: /* derived_body: derived_formula_skeleton code  */
-#line 3312 "src/input/grammar/parser.yy"
+#line 3313 "src/input/grammar/parser.yy"
                                 {
 
                                 if((yyvsp[-1].otype))
@@ -6019,104 +6020,104 @@ yyreduce:
                                         }
                                 }
                                 }
-#line 6023 "src/input/grammar/generated/parser.cpp"
+#line 6024 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 326: /* $@46: %empty  */
-#line 3329 "src/input/grammar/parser.yy"
+#line 3330 "src/input/grammar/parser.yy"
                                    {inDebugContext=true;}
-#line 6029 "src/input/grammar/generated/parser.cpp"
+#line 6030 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 327: /* $@47: %empty  */
-#line 3329 "src/input/grammar/parser.yy"
+#line 3330 "src/input/grammar/parser.yy"
                                                                             {inDebugContext=false;}
-#line 6035 "src/input/grammar/generated/parser.cpp"
+#line 6036 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 328: /* debug_sentence: $@46 DBG_DEBUG command $@47  */
-#line 3330 "src/input/grammar/parser.yy"
+#line 3331 "src/input/grammar/parser.yy"
                         {
                                 YYACCEPT;
                         }
-#line 6043 "src/input/grammar/generated/parser.cpp"
+#line 6044 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 329: /* debug_sentence: error  */
-#line 3334 "src/input/grammar/parser.yy"
+#line 3335 "src/input/grammar/parser.yy"
                         {
                                 YYABORT;
                         }
-#line 6051 "src/input/grammar/generated/parser.cpp"
+#line 6052 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 330: /* command: DBG_QUIT  */
-#line 3340 "src/input/grammar/parser.yy"
+#line 3341 "src/input/grammar/parser.yy"
                             {
                                 exit(EXIT_SUCCESS);
                             }
-#line 6059 "src/input/grammar/generated/parser.cpp"
+#line 6060 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 332: /* command: DBG_CONTINUE  */
-#line 3345 "src/input/grammar/parser.yy"
+#line 3346 "src/input/grammar/parser.yy"
                             {
                                 debugger->cont = true;
                             }
-#line 6067 "src/input/grammar/generated/parser.cpp"
+#line 6068 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 342: /* command: DBG_NEXT  */
-#line 3358 "src/input/grammar/parser.yy"
+#line 3359 "src/input/grammar/parser.yy"
                             {
                                 debugger->next = true;
                             }
-#line 6075 "src/input/grammar/generated/parser.cpp"
+#line 6076 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 343: /* command: DBG_NEXP  */
-#line 3362 "src/input/grammar/parser.yy"
+#line 3363 "src/input/grammar/parser.yy"
                             {
                                 debugger->nexp = true;
                             }
-#line 6083 "src/input/grammar/generated/parser.cpp"
+#line 6084 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 344: /* command: DBG_MEM  */
-#line 3366 "src/input/grammar/parser.yy"
+#line 3367 "src/input/grammar/parser.yy"
                             {
                                 struct mallinfo2 myinfo=mallinfo2();
                                 cerr << "Memory allocated (bytes): " << myinfo.hblkhd << " Memory chunks occupied: " << myinfo.uordblks << endl;
                             }
-#line 6092 "src/input/grammar/generated/parser.cpp"
+#line 6093 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 345: /* command: DBG_SELECT PDDL_DNUMBER  */
-#line 3371 "src/input/grammar/parser.yy"
+#line 3372 "src/input/grammar/parser.yy"
                             {
                                 debugger->select((int)(yyvsp[0].type_number));
                             }
-#line 6100 "src/input/grammar/generated/parser.cpp"
+#line 6101 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 346: /* command: DBG_VERBOSE DBG_ON  */
-#line 3375 "src/input/grammar/parser.yy"
+#line 3376 "src/input/grammar/parser.yy"
                             {
                                 engine->getCurrentPlan()->FLAG_VERBOSE = 1;
                             }
-#line 6108 "src/input/grammar/generated/parser.cpp"
+#line 6109 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 347: /* command: DBG_VERBOSE DBG_OFF  */
-#line 3379 "src/input/grammar/parser.yy"
+#line 3380 "src/input/grammar/parser.yy"
                             {
                                 engine->getCurrentPlan()->FLAG_VERBOSE = 0;
                             }
-#line 6116 "src/input/grammar/generated/parser.cpp"
+#line 6117 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 348: /* help: DBG_HELP  */
-#line 3385 "src/input/grammar/parser.yy"
+#line 3386 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Type `help <command>' to obtain detailed information about a command." << endl;
                                 cerr << "Avaliable commands:" <<endl;
@@ -6126,30 +6127,30 @@ yyreduce:
                                 cerr << "nexp           eval           watch          apply"<<endl;
                                 cerr << "<enter> executes the last command." << endl;
                             }
-#line 6130 "src/input/grammar/generated/parser.cpp"
+#line 6131 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 349: /* help: DBG_HELP DBG_CONTINUE  */
-#line 3395 "src/input/grammar/parser.yy"
+#line 3396 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `continue'. Shortcut: `c'" << endl << endl;
                                 cerr << "Description: Continues the execution until a breakpoint or the end of the program is reached." << endl;
                                 cerr << "See also: `next'" << endl;
                             }
-#line 6140 "src/input/grammar/generated/parser.cpp"
+#line 6141 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 350: /* help: DBG_HELP DBG_QUIT  */
-#line 3401 "src/input/grammar/parser.yy"
+#line 3402 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `quit' or `exit'" << endl << endl;
                                 cerr << "Description: Terminates the program execution." << endl;
                             }
-#line 6149 "src/input/grammar/generated/parser.cpp"
+#line 6150 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 351: /* help: DBG_HELP DBG_PRINT  */
-#line 3406 "src/input/grammar/parser.yy"
+#line 3407 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `print'. Shortcut: `p'" << endl << endl;
                                 cerr << "Description: Prints information about the planning context." << endl;
@@ -6162,11 +6163,11 @@ yyreduce:
                                 cerr << "\t`print predicates':\tPrints all the avaliable predicates defined in the domain." << endl;
                                 cerr << "\t`print <predicate-expression>':\tPrints all the predicates in the current state, or the tasks in current plan, that match the given expression." << endl;
                             }
-#line 6166 "src/input/grammar/generated/parser.cpp"
+#line 6167 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 352: /* help: DBG_HELP DBG_DISPLAY  */
-#line 3419 "src/input/grammar/parser.yy"
+#line 3420 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `display'. Shortcut `d'." << endl << endl;
                                 cerr << "Description: Display information about the current planning context every step until is undisplayed." << endl;
@@ -6179,40 +6180,40 @@ yyreduce:
                                 cerr << "\t`display <predicate-expression>':\tDisplays all the predicates in the current state, or the tasks in current plan, that match the given expression." << endl;
                                 cerr << "See also: `print', `undisplay'" << endl;
                             }
-#line 6183 "src/input/grammar/generated/parser.cpp"
+#line 6184 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 353: /* help: DBG_HELP DBG_UNDISPLAY  */
-#line 3432 "src/input/grammar/parser.yy"
+#line 3433 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `undisplay <number>'." << endl << endl;
                                 cerr << "Description: Deactivates the display of given number." << endl;
                         }
-#line 6192 "src/input/grammar/generated/parser.cpp"
+#line 6193 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 354: /* help: DBG_HELP DBG_NEXT  */
-#line 3437 "src/input/grammar/parser.yy"
+#line 3438 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `next'. ShortCut: `n'" << endl << endl;
                                 cerr << "Description: Advance one more step." << endl;
                                 cerr << "See also: `continue'" << endl;
                         }
-#line 6202 "src/input/grammar/generated/parser.cpp"
+#line 6203 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 355: /* help: DBG_HELP DBG_NEXP  */
-#line 3443 "src/input/grammar/parser.yy"
+#line 3444 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `nexp' (next expansion). ShortCut: `ne'" << endl << endl;
                                 cerr << "Description: Advance until a new task is chosen." << endl;
                                 cerr << "See also: `continue', `next'" << endl;
                         }
-#line 6212 "src/input/grammar/generated/parser.cpp"
+#line 6213 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 356: /* help: DBG_HELP DBG_PLOT  */
-#line 3449 "src/input/grammar/parser.yy"
+#line 3450 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `plot'." << endl << endl;
                                 cerr << "Description: Graphically shows information about the current plan." << endl;
@@ -6222,11 +6223,11 @@ yyreduce:
                                 cerr << "\t`plot causal':\tShows the graph of the causal link structure in the plan." << endl;
                                 cerr << "See also: `set'" << endl;
                         }
-#line 6226 "src/input/grammar/generated/parser.cpp"
+#line 6227 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 357: /* help: DBG_HELP DBG_SET  */
-#line 3459 "src/input/grammar/parser.yy"
+#line 3460 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `set'." << endl << endl;
                                 cerr << "Description: Sets some environment variables." << endl;
@@ -6239,55 +6240,55 @@ yyreduce:
                                 cerr << "\t\t`dotpath: Path to the dot program." << endl;
                                 cerr << "See also: `plot'" << endl;
                         }
-#line 6243 "src/input/grammar/generated/parser.cpp"
+#line 6244 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 358: /* help: DBG_HELP DBG_DESCRIBE  */
-#line 3472 "src/input/grammar/parser.yy"
+#line 3473 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `describe'." << endl << endl;
                                 cerr << "Description: Shows detailed information about a structure defined in the domain." << endl;
                                 cerr << "\t`describe <predicate-expression>':\tPrint the description in the domain relative to the predicate expression. It can be a predicate or a task." << endl;
                                 cerr << "See also: `print', `display'" << endl;
                             }
-#line 6254 "src/input/grammar/generated/parser.cpp"
+#line 6255 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 359: /* help: DBG_HELP DBG_ENABLE  */
-#line 3479 "src/input/grammar/parser.yy"
+#line 3480 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `enable <number>'." << endl << endl;
                                 cerr << "Description: Reactivates a previously disabled breakpoint or watch." << endl;
                                 cerr << "<number> is de id of the breakpoint or watch to enable." << endl;
                                 cerr << "See also: `break', `watch', `disable'." << endl;
                             }
-#line 6265 "src/input/grammar/generated/parser.cpp"
+#line 6266 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 360: /* help: DBG_HELP DBG_DISABLE  */
-#line 3486 "src/input/grammar/parser.yy"
+#line 3487 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `disable <number>'." << endl << endl;
                                 cerr << "Description: Deactivates a breakpoint or watch." << endl;
                                 cerr << "<number> is de id of the breakpoint or watch to disable." << endl;
                                 cerr << "See also: `break', `watch', `enable'." << endl;
                             }
-#line 6276 "src/input/grammar/generated/parser.cpp"
+#line 6277 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 361: /* help: DBG_HELP DBG_WATCH  */
-#line 3493 "src/input/grammar/parser.yy"
+#line 3494 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `watch <precondition>'. Shortcut `s'" << endl << endl;
                                 cerr << "Description: Defines a condition where the debugger will stop." << endl;
                                 cerr << "If ithe watch is enabled, the debugger will stop every time the condition produce one or more valid unifications." << endl;
                                 cerr << "See also: `break', `disable', `enable'." << endl;
                             }
-#line 6287 "src/input/grammar/generated/parser.cpp"
+#line 6288 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 362: /* help: DBG_HELP DBG_BREAKPOINT  */
-#line 3500 "src/input/grammar/parser.yy"
+#line 3501 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `break'. Shortcut `b'" << endl << endl;
                                 cerr << "Description: Manages the stablished breakpoints." << endl;
@@ -6296,51 +6297,51 @@ yyreduce:
                                 cerr << "\t`break <predicate>':\tDefines a new breakpoint. <predcate> can be a task definition or a simple predicate." << endl;
                                 cerr << "See also: `watch', `disable', `enable'." << endl;
                             }
-#line 6300 "src/input/grammar/generated/parser.cpp"
+#line 6301 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 363: /* help: DBG_HELP DBG_EVAL  */
-#line 3509 "src/input/grammar/parser.yy"
+#line 3510 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `eval <precondition>'." << endl << endl;
                                 cerr << "Description: Evaluates the given expression and prints the produced unifications." << endl;
                             }
-#line 6309 "src/input/grammar/generated/parser.cpp"
+#line 6310 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 364: /* help: DBG_HELP DBG_APPLY  */
-#line 3514 "src/input/grammar/parser.yy"
+#line 3515 "src/input/grammar/parser.yy"
                             {
                                 cerr << "Command: `apply <effect>'." << endl << endl;
                                 cerr << "Description: Applies the given effect." << endl;
                                 cerr << "Be cautious with this command is dangerous." << endl;
                                 cerr << "See also: `eval'." << endl;
                             }
-#line 6320 "src/input/grammar/generated/parser.cpp"
+#line 6321 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 365: /* print: DBG_PRINT DBG_STATE  */
-#line 3523 "src/input/grammar/parser.yy"
+#line 3524 "src/input/grammar/parser.yy"
                             {
                                 debugger->printState();
                             }
-#line 6328 "src/input/grammar/generated/parser.cpp"
+#line 6329 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 366: /* $@48: %empty  */
-#line 3526 "src/input/grammar/parser.yy"
+#line 3527 "src/input/grammar/parser.yy"
                                         {inDebugContext=false;context=new LDictionary();}
-#line 6334 "src/input/grammar/generated/parser.cpp"
+#line 6335 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 367: /* $@49: %empty  */
-#line 3526 "src/input/grammar/parser.yy"
+#line 3527 "src/input/grammar/parser.yy"
                                                                                                                    {inDebugContext=true; delete context; context=0;}
-#line 6340 "src/input/grammar/generated/parser.cpp"
+#line 6341 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 368: /* print: DBG_PRINT $@48 simple_formula_term_goal $@49  */
-#line 3527 "src/input/grammar/parser.yy"
+#line 3528 "src/input/grammar/parser.yy"
                             {
                                 LiteralGoal * lg = (LiteralGoal *) (yyvsp[-1].otype);
                                 if((yyvsp[-1].otype)){
@@ -6348,81 +6349,81 @@ yyreduce:
                                 delete lg;
                                 }
                             }
-#line 6352 "src/input/grammar/generated/parser.cpp"
+#line 6353 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 369: /* print: DBG_PRINT DBG_AGENDA  */
-#line 3535 "src/input/grammar/parser.yy"
+#line 3536 "src/input/grammar/parser.yy"
                             {
                                 debugger->printAgenda();
                             }
-#line 6360 "src/input/grammar/generated/parser.cpp"
+#line 6361 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 370: /* print: DBG_PRINT DBG_PLAN  */
-#line 3539 "src/input/grammar/parser.yy"
+#line 3540 "src/input/grammar/parser.yy"
                             {
                                 debugger->printPlan();
                             }
-#line 6368 "src/input/grammar/generated/parser.cpp"
+#line 6369 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 371: /* print: DBG_PRINT DBG_OPTIONS  */
-#line 3543 "src/input/grammar/parser.yy"
+#line 3544 "src/input/grammar/parser.yy"
                             {
                                 debugger->printOptions();
                             }
-#line 6376 "src/input/grammar/generated/parser.cpp"
+#line 6377 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 372: /* print: DBG_PRINT DBG_TERMTABLE  */
-#line 3547 "src/input/grammar/parser.yy"
+#line 3548 "src/input/grammar/parser.yy"
                             {
                                 debugger->printTermtable();
                             }
-#line 6384 "src/input/grammar/generated/parser.cpp"
+#line 6385 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 373: /* print: DBG_PRINT DBG_TASKS  */
-#line 3551 "src/input/grammar/parser.yy"
+#line 3552 "src/input/grammar/parser.yy"
                         {
                                 debugger->printTasks();
                         }
-#line 6392 "src/input/grammar/generated/parser.cpp"
+#line 6393 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 374: /* print: DBG_PRINT DBG_PREDICATES  */
-#line 3555 "src/input/grammar/parser.yy"
+#line 3556 "src/input/grammar/parser.yy"
                         {
                                 debugger->printPredicates();
                         }
-#line 6400 "src/input/grammar/generated/parser.cpp"
+#line 6401 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 375: /* display: DBG_DISPLAY DBG_STATE  */
-#line 3561 "src/input/grammar/parser.yy"
+#line 3562 "src/input/grammar/parser.yy"
                             {
                                 DisplayElement * de = new DisplayElement();
                                 de->name = "state";
                                 debugger->displaySymbol(de);
                             }
-#line 6410 "src/input/grammar/generated/parser.cpp"
+#line 6411 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 376: /* $@50: %empty  */
-#line 3566 "src/input/grammar/parser.yy"
+#line 3567 "src/input/grammar/parser.yy"
                                           {inDebugContext=false;context= new LDictionary();}
-#line 6416 "src/input/grammar/generated/parser.cpp"
+#line 6417 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 377: /* $@51: %empty  */
-#line 3566 "src/input/grammar/parser.yy"
+#line 3567 "src/input/grammar/parser.yy"
                                                                                                                       {inDebugContext=true; delete context; context=0;}
-#line 6422 "src/input/grammar/generated/parser.cpp"
+#line 6423 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 378: /* display: DBG_DISPLAY $@50 simple_formula_term_goal $@51  */
-#line 3567 "src/input/grammar/parser.yy"
+#line 3568 "src/input/grammar/parser.yy"
                             {
                                 DisplayElement * de = new DisplayElement();
                                 if((yyvsp[-1].otype)){
@@ -6432,212 +6433,212 @@ yyreduce:
                                 else
                                 delete de;
                             }
-#line 6436 "src/input/grammar/generated/parser.cpp"
+#line 6437 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 379: /* display: DBG_DISPLAY DBG_AGENDA  */
-#line 3577 "src/input/grammar/parser.yy"
+#line 3578 "src/input/grammar/parser.yy"
                             {
                                 DisplayElement * de = new DisplayElement();
                                 de->name = "agenda";
                                 debugger->displaySymbol(de);
                             }
-#line 6446 "src/input/grammar/generated/parser.cpp"
+#line 6447 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 380: /* display: DBG_DISPLAY DBG_PLAN  */
-#line 3583 "src/input/grammar/parser.yy"
+#line 3584 "src/input/grammar/parser.yy"
                             {
                                 DisplayElement * de = new DisplayElement();
                                 de->name = "plan";
                                 debugger->displaySymbol(de);
                             }
-#line 6456 "src/input/grammar/generated/parser.cpp"
+#line 6457 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 381: /* display: DBG_DISPLAY  */
-#line 3589 "src/input/grammar/parser.yy"
+#line 3590 "src/input/grammar/parser.yy"
                             {
                                 debugger->printDisplays();
                             }
-#line 6464 "src/input/grammar/generated/parser.cpp"
+#line 6465 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 382: /* display: DBG_DISPLAY PDDL_DNUMBER  */
-#line 3593 "src/input/grammar/parser.yy"
+#line 3594 "src/input/grammar/parser.yy"
                             {
                                 debugger->display((int)(yyvsp[0].type_number));
                             }
-#line 6472 "src/input/grammar/generated/parser.cpp"
+#line 6473 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 383: /* display: DBG_DISPLAY DBG_TERMTABLE  */
-#line 3597 "src/input/grammar/parser.yy"
+#line 3598 "src/input/grammar/parser.yy"
                             {
                                 DisplayElement * de = new DisplayElement();
                                 de->name = "termtable";
                                 debugger->displaySymbol(de);
                             }
-#line 6482 "src/input/grammar/generated/parser.cpp"
+#line 6483 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 384: /* plot: DBG_PLOT DBG_PLAN  */
-#line 3605 "src/input/grammar/parser.yy"
+#line 3606 "src/input/grammar/parser.yy"
                             {
                                 debugger->plotPlan();
                             }
-#line 6490 "src/input/grammar/generated/parser.cpp"
+#line 6491 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 385: /* plot: DBG_PLOT DBG_CAUSAL  */
-#line 3609 "src/input/grammar/parser.yy"
+#line 3610 "src/input/grammar/parser.yy"
                             {
                                 debugger->plotCausal();
                             }
-#line 6498 "src/input/grammar/generated/parser.cpp"
+#line 6499 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 386: /* undisplay: DBG_UNDISPLAY PDDL_DNUMBER  */
-#line 3614 "src/input/grammar/parser.yy"
+#line 3615 "src/input/grammar/parser.yy"
                             {
                                 debugger->undisplay((int)(yyvsp[0].type_number));
                             }
-#line 6506 "src/input/grammar/generated/parser.cpp"
+#line 6507 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 387: /* set: DBG_SET DBG_VIEWER  */
-#line 3621 "src/input/grammar/parser.yy"
+#line 3622 "src/input/grammar/parser.yy"
                             {
                                 cerr << debugger->viewerCommand << endl;
                             }
-#line 6514 "src/input/grammar/generated/parser.cpp"
+#line 6515 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 388: /* set: DBG_SET DBG_VIEWER EQUAL DBG_PATH  */
-#line 3625 "src/input/grammar/parser.yy"
+#line 3626 "src/input/grammar/parser.yy"
                             {
                                 debugger->viewerCommand = (yyvsp[0].type_string);
                             }
-#line 6522 "src/input/grammar/generated/parser.cpp"
+#line 6523 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 389: /* set: DBG_SET DBG_TMPDIR  */
-#line 3629 "src/input/grammar/parser.yy"
+#line 3630 "src/input/grammar/parser.yy"
                             {
                                 cerr << debugger->tmpdir << endl;
                             }
-#line 6530 "src/input/grammar/generated/parser.cpp"
+#line 6531 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 390: /* set: DBG_SET DBG_TMPDIR EQUAL DBG_PATH  */
-#line 3633 "src/input/grammar/parser.yy"
+#line 3634 "src/input/grammar/parser.yy"
                             {
                                 debugger->tmpdir = (yyvsp[0].type_string);
                             }
-#line 6538 "src/input/grammar/generated/parser.cpp"
+#line 6539 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 391: /* set: DBG_SET DBG_DOTPATH  */
-#line 3637 "src/input/grammar/parser.yy"
+#line 3638 "src/input/grammar/parser.yy"
                             {
                                 cerr << debugger->dotPath << endl;
                             }
-#line 6546 "src/input/grammar/generated/parser.cpp"
+#line 6547 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 392: /* set: DBG_SET DBG_DOTPATH EQUAL DBG_PATH  */
-#line 3641 "src/input/grammar/parser.yy"
+#line 3642 "src/input/grammar/parser.yy"
                             {
                                 debugger->dotPath = (yyvsp[0].type_string);
                             }
-#line 6554 "src/input/grammar/generated/parser.cpp"
+#line 6555 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 393: /* set: DBG_SET DBG_VERBOSITY  */
-#line 3645 "src/input/grammar/parser.yy"
+#line 3646 "src/input/grammar/parser.yy"
                         {
                                 cerr << engine->getCurrentPlan()->FLAG_VERBOSE << endl;
                         }
-#line 6562 "src/input/grammar/generated/parser.cpp"
+#line 6563 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 394: /* set: DBG_SET DBG_VERBOSITY EQUAL PDDL_DNUMBER  */
-#line 3649 "src/input/grammar/parser.yy"
+#line 3650 "src/input/grammar/parser.yy"
                         {
                                 if((yyvsp[0].type_number) >= 0 && (yyvsp[0].type_number) <= 3)
                                 engine->getCurrentPlan()->FLAG_VERBOSE = (int) (yyvsp[0].type_number);
                         }
-#line 6571 "src/input/grammar/generated/parser.cpp"
+#line 6572 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 395: /* breakpoint: DBG_BREAKPOINT  */
-#line 3656 "src/input/grammar/parser.yy"
+#line 3657 "src/input/grammar/parser.yy"
                             {
                                 debugger->printBreakpoints();
                             }
-#line 6579 "src/input/grammar/generated/parser.cpp"
+#line 6580 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 396: /* $@52: %empty  */
-#line 3659 "src/input/grammar/parser.yy"
+#line 3660 "src/input/grammar/parser.yy"
                                         {inDebugContext=false;context= new LDictionary();}
-#line 6585 "src/input/grammar/generated/parser.cpp"
+#line 6586 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 397: /* $@53: %empty  */
-#line 3659 "src/input/grammar/parser.yy"
+#line 3660 "src/input/grammar/parser.yy"
                                                                                                     {inDebugContext=true;delete context; context=0;}
-#line 6591 "src/input/grammar/generated/parser.cpp"
+#line 6592 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 398: /* breakpoint: DBG_WATCH $@52 goal_def $@53  */
-#line 3660 "src/input/grammar/parser.yy"
+#line 3661 "src/input/grammar/parser.yy"
                             {
                                 DisplayElement * de = new DisplayElement();
                                 de->goal = (Goal *) (yyvsp[-1].otype);
                                 debugger->setBreakpoint(de);
                             }
-#line 6601 "src/input/grammar/generated/parser.cpp"
+#line 6602 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 399: /* breakpoint: DBG_BREAKPOINT PDDL_DNUMBER  */
-#line 3666 "src/input/grammar/parser.yy"
+#line 3667 "src/input/grammar/parser.yy"
                             {
                                 debugger->printBreakpoint((int)(yyvsp[0].type_number));
                             }
-#line 6609 "src/input/grammar/generated/parser.cpp"
+#line 6610 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 400: /* breakpoint: DBG_ENABLE PDDL_DNUMBER  */
-#line 3670 "src/input/grammar/parser.yy"
+#line 3671 "src/input/grammar/parser.yy"
                         {
                                 debugger->enableBreakpoint((int) (yyvsp[0].type_number));
                         }
-#line 6617 "src/input/grammar/generated/parser.cpp"
+#line 6618 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 401: /* breakpoint: DBG_DISABLE PDDL_DNUMBER  */
-#line 3674 "src/input/grammar/parser.yy"
+#line 3675 "src/input/grammar/parser.yy"
                         {
                                 debugger->disableBreakpoint((int) (yyvsp[0].type_number));
                         }
-#line 6625 "src/input/grammar/generated/parser.cpp"
+#line 6626 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 402: /* $@54: %empty  */
-#line 3677 "src/input/grammar/parser.yy"
+#line 3678 "src/input/grammar/parser.yy"
                                              {inDebugContext=false;context= new LDictionary();}
-#line 6631 "src/input/grammar/generated/parser.cpp"
+#line 6632 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 403: /* $@55: %empty  */
-#line 3677 "src/input/grammar/parser.yy"
+#line 3678 "src/input/grammar/parser.yy"
                                                                                                                                    {inDebugContext=true; delete context; context=0;}
-#line 6637 "src/input/grammar/generated/parser.cpp"
+#line 6638 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 404: /* breakpoint: DBG_BREAKPOINT $@54 simple_formula_term_goal met_name $@55  */
-#line 3678 "src/input/grammar/parser.yy"
+#line 3679 "src/input/grammar/parser.yy"
                         {
                                 DisplayElement * de = new DisplayElement();
                                 de->goal = (Goal *) (yyvsp[-2].otype);
@@ -6652,83 +6653,83 @@ yyreduce:
                                 delete de;
                                 }
                         }
-#line 6656 "src/input/grammar/generated/parser.cpp"
+#line 6657 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 405: /* met_name: %empty  */
-#line 3695 "src/input/grammar/parser.yy"
+#line 3696 "src/input/grammar/parser.yy"
                         {
                                 (yyval.otype) = 0;
                         }
-#line 6664 "src/input/grammar/generated/parser.cpp"
+#line 6665 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 406: /* met_name: PDDL_NAME  */
-#line 3699 "src/input/grammar/parser.yy"
+#line 3700 "src/input/grammar/parser.yy"
                         {
                                 (yyval.otype) = new string((yyvsp[0].type_string));
                         }
-#line 6672 "src/input/grammar/generated/parser.cpp"
+#line 6673 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 407: /* $@56: %empty  */
-#line 3703 "src/input/grammar/parser.yy"
+#line 3704 "src/input/grammar/parser.yy"
                                           {inDebugContext=false;context= new LDictionary();}
-#line 6678 "src/input/grammar/generated/parser.cpp"
+#line 6679 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 408: /* $@57: %empty  */
-#line 3703 "src/input/grammar/parser.yy"
+#line 3704 "src/input/grammar/parser.yy"
                                                                                                       {inDebugContext=true;delete context; context=0;}
-#line 6684 "src/input/grammar/generated/parser.cpp"
+#line 6685 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 409: /* eval: DBG_EVAL $@56 goal_def $@57  */
-#line 3704 "src/input/grammar/parser.yy"
+#line 3705 "src/input/grammar/parser.yy"
                             {
                                 debugger->eval((Goal *) (yyvsp[-1].otype));
                                 if((yyvsp[-1].otype))
                                 delete (Goal *) (yyvsp[-1].otype);
                             }
-#line 6694 "src/input/grammar/generated/parser.cpp"
+#line 6695 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 410: /* $@58: %empty  */
-#line 3711 "src/input/grammar/parser.yy"
+#line 3712 "src/input/grammar/parser.yy"
                                             {inDebugContext=false;context= new LDictionary();}
-#line 6700 "src/input/grammar/generated/parser.cpp"
+#line 6701 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 411: /* $@59: %empty  */
-#line 3711 "src/input/grammar/parser.yy"
+#line 3712 "src/input/grammar/parser.yy"
                                                                                                       {inDebugContext=true;delete context; context=0;}
-#line 6706 "src/input/grammar/generated/parser.cpp"
+#line 6707 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 412: /* apply: DBG_APPLY $@58 effect $@59  */
-#line 3712 "src/input/grammar/parser.yy"
+#line 3713 "src/input/grammar/parser.yy"
                             {
                                 debugger->apply((Effect *) (yyvsp[-1].otype));
                                 if((yyvsp[-1].otype))
                                 delete (Effect *) (yyvsp[-1].otype);
                             }
-#line 6716 "src/input/grammar/generated/parser.cpp"
+#line 6717 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 413: /* $@60: %empty  */
-#line 3720 "src/input/grammar/parser.yy"
+#line 3721 "src/input/grammar/parser.yy"
                                          {inDebugContext=false;context = new LDictionary();}
-#line 6722 "src/input/grammar/generated/parser.cpp"
+#line 6723 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 414: /* $@61: %empty  */
-#line 3720 "src/input/grammar/parser.yy"
+#line 3721 "src/input/grammar/parser.yy"
                                                                                                                       {inDebugContext=true; delete context; context=0;}
-#line 6728 "src/input/grammar/generated/parser.cpp"
+#line 6729 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 415: /* describe: DBG_DESCRIBE $@60 simple_formula_term_goal $@61  */
-#line 3721 "src/input/grammar/parser.yy"
+#line 3722 "src/input/grammar/parser.yy"
                             {
 
                                 DisplayElement * de = new DisplayElement();
@@ -6738,11 +6739,11 @@ yyreduce:
                                 }
                                 delete de;
                             }
-#line 6742 "src/input/grammar/generated/parser.cpp"
+#line 6743 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 416: /* $@62: %empty  */
-#line 3733 "src/input/grammar/parser.yy"
+#line 3734 "src/input/grammar/parser.yy"
                         {
                                 string * nameLit = (string *) (yyvsp[0].otype);
                                 LiteralGoal * lit=0;
@@ -6768,11 +6769,11 @@ yyreduce:
                                 delete nameLit;
                                 contador = 0;
                                 }
-#line 6772 "src/input/grammar/generated/parser.cpp"
+#line 6773 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 417: /* simple_formula_term_goal: LEFTPAR term_name $@62 term_list RIGHTPAR  */
-#line 3759 "src/input/grammar/parser.yy"
+#line 3760 "src/input/grammar/parser.yy"
                                 {
                                 LiteralGoal * lit= (LiteralGoal *) container;
                                 container = 0;
@@ -6826,43 +6827,43 @@ yyreduce:
                                 }
                                 (yyval.otype) = lit;
                                 }
-#line 6830 "src/input/grammar/generated/parser.cpp"
+#line 6831 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 423: /* customization_element: LEFTPAR EQUAL TIMEUNIT time_unit RIGHTPAR  */
-#line 3826 "src/input/grammar/parser.yy"
+#line 3827 "src/input/grammar/parser.yy"
                                 {
                                 papi->setFlagTUnit((TimeUnit) (yyvsp[-1].type_number));
                                 }
-#line 6838 "src/input/grammar/generated/parser.cpp"
+#line 6839 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 424: /* customization_element: LEFTPAR EQUAL TIMEFORMAT HTN_TEXT RIGHTPAR  */
-#line 3830 "src/input/grammar/parser.yy"
+#line 3831 "src/input/grammar/parser.yy"
                                 {
                                 papi->setTFormat((yyvsp[-1].type_string));
                                 }
-#line 6846 "src/input/grammar/generated/parser.cpp"
+#line 6847 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 425: /* customization_element: LEFTPAR EQUAL TIMEHORIZON PDDL_DNUMBER RIGHTPAR  */
-#line 3834 "src/input/grammar/parser.yy"
+#line 3835 "src/input/grammar/parser.yy"
                                 {
                                 papi->setMTHorizon((int) rint((yyvsp[-1].type_number)));
                                 }
-#line 6854 "src/input/grammar/generated/parser.cpp"
+#line 6855 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 426: /* customization_element: LEFTPAR EQUAL RELTIMEHORIZON PDDL_DNUMBER RIGHTPAR  */
-#line 3838 "src/input/grammar/parser.yy"
+#line 3839 "src/input/grammar/parser.yy"
                                 {
                                 papi->setRTHorizon((int) rint((yyvsp[-1].type_number)));
                                 }
-#line 6862 "src/input/grammar/generated/parser.cpp"
+#line 6863 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 427: /* customization_element: LEFTPAR EQUAL TIMESTART PDDL_DNUMBER RIGHTPAR  */
-#line 3842 "src/input/grammar/parser.yy"
+#line 3843 "src/input/grammar/parser.yy"
                                 {
                                 if(papi->getTStart() != 0){
                                         snprintf(parerr,256,":time-start redefinition.");
@@ -6870,11 +6871,11 @@ yyreduce:
                                 }
                                 papi->setTStart((time_t) (yyvsp[-1].type_number));
                                 }
-#line 6874 "src/input/grammar/generated/parser.cpp"
+#line 6875 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 428: /* python_init: LEFTPAR PYTHON_INIT code RIGHTPAR  */
-#line 3851 "src/input/grammar/parser.yy"
+#line 3852 "src/input/grammar/parser.yy"
                                 {
 #ifdef PYTHON_FOUND
                                 if(papi->wpython.loadStr((yyvsp[-1].type_string))){
@@ -6884,59 +6885,59 @@ yyreduce:
                                 yyerror(engine, papi, "Parser compiled without Python support. Install python and recompile.");
 #endif
                                 }
-#line 6888 "src/input/grammar/generated/parser.cpp"
+#line 6889 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 429: /* time_unit: THOURS  */
-#line 3862 "src/input/grammar/parser.yy"
+#line 3863 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = TU_HOURS;
                                 }
-#line 6896 "src/input/grammar/generated/parser.cpp"
+#line 6897 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 430: /* time_unit: TMINUTES  */
-#line 3866 "src/input/grammar/parser.yy"
+#line 3867 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = TU_MINUTES;
                                 }
-#line 6904 "src/input/grammar/generated/parser.cpp"
+#line 6905 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 431: /* time_unit: TSECONDS  */
-#line 3870 "src/input/grammar/parser.yy"
+#line 3871 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = TU_SECONDS;
                                 }
-#line 6912 "src/input/grammar/generated/parser.cpp"
+#line 6913 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 432: /* time_unit: TDAYS  */
-#line 3874 "src/input/grammar/parser.yy"
+#line 3875 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = TU_DAYS;
                                 }
-#line 6920 "src/input/grammar/generated/parser.cpp"
+#line 6921 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 433: /* time_unit: TYEARS  */
-#line 3878 "src/input/grammar/parser.yy"
+#line 3879 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = TU_YEARS;
                                 }
-#line 6928 "src/input/grammar/generated/parser.cpp"
+#line 6929 "src/input/grammar/generated/parser.cpp"
     break;
 
   case 434: /* time_unit: TMONTHS  */
-#line 3882 "src/input/grammar/parser.yy"
+#line 3883 "src/input/grammar/parser.yy"
                                 {
                                 (yyval.type_number) = TU_MONTHS;
                                 }
-#line 6936 "src/input/grammar/generated/parser.cpp"
+#line 6937 "src/input/grammar/generated/parser.cpp"
     break;
 
 
-#line 6940 "src/input/grammar/generated/parser.cpp"
+#line 6941 "src/input/grammar/generated/parser.cpp"
 
       default: break;
     }
@@ -7160,5 +7161,5 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 3886 "src/input/grammar/parser.yy"
+#line 3887 "src/input/grammar/parser.yy"
 

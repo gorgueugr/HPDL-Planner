@@ -43,6 +43,7 @@
     #include "core/lang/effects/timeLineLitEffect.hh"
     #include "core/planner/plan.hh"
     #include "core/lang/textTag.hh"
+    #include "input/hpdl/texttag.hh"
 
     #define yytrue true
     #define yyfalse false

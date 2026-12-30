@@ -1077,9 +1077,13 @@ t_layout() {
     done
     for f in main.cpp input/papi.hh input/papi.cpp input/modelloader.hh input/modelloader.cpp \
              input/grammar/parser.yy input/grammar/lexer.ll \
+             input/hpdl/debugparser.hh input/hpdl/debugparser.cpp \
+             input/hpdl/texttag.hh input/hpdl/texttag.cpp \
              output/planwriter.hh output/planwriter.cpp output/planwriters.hh \
              output/xmlwriter.hh output/xmlwriter.cpp \
              core/lang/textTag.hh core/lang/textTag.cpp \
+             core/common/timeunits.hh core/common/timeunits.cpp \
+             core/engine/axiomevaluator.hh core/debug/commandparser.hh \
              core/planner/search/searchstrategy.hh core/planner/search/searchstrategy.cpp \
              core/planner/search/dfssearch.hh core/planner/search/dfssearch.cpp \
              core/planner/search/frontier.hh core/planner/search/frontier.cpp \
