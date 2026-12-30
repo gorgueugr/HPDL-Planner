@@ -10,7 +10,6 @@ extern bool PRINT_OBJECTTYPE;
 extern bool PRINT_DEFINEDTYPES;
 extern bool PRINT_NUMBERTYPE;
 
-extern string str2XML(string s);
 
 
 Term * VariableSymbol::clone(void) const

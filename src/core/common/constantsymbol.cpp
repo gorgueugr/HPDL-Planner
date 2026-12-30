@@ -9,7 +9,6 @@ extern bool PRINT_DEFINEDTYPES;
 extern bool PRINT_CONSTANTTYPE;
 extern bool PRINT_NUMBERTYPE;
 
-extern string str2XML(string s);
 
 void ConstantSymbol::print(ostream * os, int indent) const
 {

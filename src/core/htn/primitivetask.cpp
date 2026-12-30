@@ -14,8 +14,6 @@
 
 //Variable to control the printing
 
-extern string str2XML(string s);
-extern vector<pair<time_t,time_t> > * schedule;
 
 
     PrimitiveTask::PrimitiveTask(Engine * e, int id, int mid)

@@ -94,16 +94,14 @@ Debugger::Debugger(Engine * e) : SessionObject(e) {
 Debugger::~Debugger()
 {
     dictionary.clear();
-    while(displayList.size() >= 0)
+    while(!displayList.empty())
     {
-        delete displayList[0];
-        displayList[0] = 0;
+        delete displayList.front();
         displayList.erase(displayList.begin());
     }
-    while(breakpointList.size() >= 0)
+    while(!breakpointList.empty())
     {
-        delete breakpointList[0];
-        breakpointList[0] = 0;
+        delete breakpointList.front();
         breakpointList.erase(breakpointList.begin());
     }
 }

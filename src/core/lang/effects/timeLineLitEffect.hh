@@ -5,7 +5,6 @@
 #include "core/lang/effects/literaleffect.hh"
 
 using namespace std;
-extern int MAX_THORIZON;
 typedef vector<pair<int,int> > VIntervals;
 typedef VIntervals::iterator VIite;
 typedef VIntervals::const_iterator VIcite;

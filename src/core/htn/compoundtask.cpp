@@ -5,14 +5,6 @@
 #include "core/common/constants.hh"
 #include "core/lang/textTag.hh"
 
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 template<class T>
 struct CloneVM
 {

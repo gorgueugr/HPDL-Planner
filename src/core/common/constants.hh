@@ -119,7 +119,6 @@ struct EQPAIRSECOND{
 
 // Save the whole search space. (Keep a list of closed nodes)
 extern bool FLAG_DEBUG;
-extern int FLAG_VERBOSE;
 class Debugger;
 extern Debugger * debugger;
 
