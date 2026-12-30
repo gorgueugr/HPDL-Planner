@@ -59,8 +59,9 @@ public:
 
     /**
     @brief True if the task this header refers to is an inline primitive task
-    (the `:inline` of the HPDL frontend or the action the HDDL frontend
-    synthesises for an empty method network): it does nothing in the plan.
+    (the inline marker of the HPDL frontend or the filler action the HDDL
+    frontend synthesises for an empty method network): it does nothing in
+    the plan.
     */
     bool isInlineTask() const;
 

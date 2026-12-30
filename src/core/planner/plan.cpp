@@ -16,6 +16,7 @@
 #include "core/lang/effects/timeLineLitEffect.hh"
 #include "core/undo/undoARLiteralState.hh"
 #include "output/xmlwriter.hh"
+#include "core/planner/treeprinter.hh"
 #include "core/planner/search/dfssearch.hh"
 #include "core/planner/search/frontier.hh"
 #include "core/planner/search/heuristic.hh"
@@ -377,55 +378,24 @@ bool Plan::solve(void) {
                 }
             }
         }
-        // For the Decomposition Tree
-        for (int i=0; i<stack_copy.size(); i++) {
-            int mpos = stack_copy.at(i)->mpos;
-            int explored_size = stack_copy.at(i)->explored.size();
-
-            // There are still garbage tasks at the end, it can be checked with explored
-            if (explored_size > 0) {
-                if (FLAG_TREE) {
-                    *errStream() << "\n===" << endl;
-
-                    *errStream() 
-                        << "Tarea:"
-                        << printed[stack_copy.at(i)->explored.at(explored_size-1).first]
-                        << endl;
-                }
-                    
-                // If it is not a primitive
-                if (FLAG_TREE) {
-                    if (mpos != -1) {    
-                        *errStream() << endl;
-                        stack_copy.at(i)->methods->at(mpos)->print(errStream());
-                    }
-                }
-            }
-        }        
-
+        // For the Decomposition Tree: the text is the TreePrinter port
+        // (core/planner/treeprinter.hh; output/planwriter has the TreePlanWriter)
         if (FLAG_TREE) {
-            *errStream() << "\n===" << endl;
-            for (int i=0; i<stack_copy.size(); i++) {
-                int mpos = stack_copy.at(i)->mpos;
-                int explored_size = stack_copy.at(i)->explored.size();
+            TreePrinter * treeprinter = engine ? engine->getTreePrinter() : 0;
+            if (treeprinter) {
+                for (int i=0; i<(int)stack_copy.size(); i++) {
+                    int mpos = stack_copy.at(i)->mpos;
+                    int explored_size = stack_copy.at(i)->explored.size();
 
-                // There are still garbage tasks at the end, it can be checked with explored
-                if (explored_size > 0) {
-                    // If there are unifications (>=)
-                    if (stack_copy.at(i)->unif >= 0) {
-                        Unifier * uf = stack_copy.at(i)->utable->getUnifierAt(stack_copy.at(i)->unif);
-                        vSubstitutions substitutions = uf->substitutions;
-                        
-                        if (substitutions.size() > 0) {
-                            uf->printUnifications(errStream());
-                        }
+                    // There are still garbage tasks at the end, it can be checked with explored
+                    if (explored_size > 0) {
+                        const Method * method = mpos != -1 ? stack_copy.at(i)->methods->at(mpos) : 0;
+                        treeprinter->printNode(errStream(),
+                            printed[stack_copy.at(i)->explored.at(explored_size-1).first], method);
                     }
                 }
+                treeprinter->printExpansion(errStream(), stack_copy, printed, tasknetwork);
             }
-            *errStream() << "===" << endl;
-        
-            tasknetwork->printDebug(errStream(), printed);
-            *errStream() << "###" << endl;
         }
 
         c1.Stop();

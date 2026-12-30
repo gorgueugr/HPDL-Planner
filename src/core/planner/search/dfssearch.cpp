@@ -26,6 +26,7 @@
 #include "core/common/termTable.hh"
 #include "core/common/constants.hh"
 #include "core/common/clock.hh"
+#include "core/planner/treeprinter.hh"
 
 using namespace std;
 
@@ -49,11 +50,9 @@ bool DepthFirstSearch::search(Plan * plan)
     // Root task IDs, in the order the decomposition tree expands them (a
     // linearization of the ordering of the initial task network)
     if (FLAG_TREE) {
-        *plan->errStream() << "Root:";
-        const vector<int> & roots = plan->getRootOrder();
-        for (size_t j = 0; j != roots.size(); j++) {
-            *plan->errStream() << roots[j] << "-";
-        }
+        TreePrinter * treeprinter = plan->getEngine() ? plan->getEngine()->getTreePrinter() : 0;
+        if (treeprinter)
+            treeprinter->printRoot(plan->errStream(), plan->getRootOrder());
     }
 
     stack_copy = stack;

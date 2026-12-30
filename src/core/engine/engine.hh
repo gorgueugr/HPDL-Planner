@@ -12,6 +12,7 @@ class TermTable;
 class Plan;
 class PAPI;
 class AxiomEvaluator;
+class TreePrinter;
 
 /**
  * Planner session.
@@ -43,6 +44,10 @@ class Engine {
         /** Optional port for the Python axioms/functions (0 = none). */
         AxiomEvaluator * getAxiomEvaluator(void) const { return evaluator; }
         void setAxiomEvaluator(AxiomEvaluator * e) { evaluator = e; }
+
+        /** Optional port for the `-t` decomposition tree format (0 = silent). */
+        TreePrinter * getTreePrinter(void) const { return tree_printer; }
+        void setTreePrinter(TreePrinter * p) { tree_printer = p; }
         bool hasErrors(void) const;
 
         /** Error stream of this session. */
@@ -74,6 +79,7 @@ class Engine {
 
         PAPI * api;
         AxiomEvaluator * evaluator;
+        TreePrinter * tree_printer;
         Domain * domain;
         Problem * problem;
         TermTable * termtable;

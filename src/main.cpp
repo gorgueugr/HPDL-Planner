@@ -299,6 +299,10 @@ int main(int argc, char *argv[]){
         session->parse(domainf.c_str(),problemf.c_str(),fast);
         if(session->hasErrors())
             errors = true;
+        if(FLAG_TREE){
+            // the -t tree trace is rendered by the presentation adapter
+            session->setTreePrinter(new TreePlanWriter());
+        }
         if(FLAG_DEBUG){
             // initialize the built-in debugger
             debugger = new Debugger(session);

@@ -6,8 +6,12 @@
 // PlanStatistics lives in core (core/planner/planstatistics.hh): it is the
 // second half of the PlanWriter input and Plan::getStatistics returns it.
 #include "core/planner/planstatistics.hh"
+#include "core/planner/treeprinter.hh"
 
 class Plan;
+class Method;
+class StackNode;
+class TaskNetwork;
 
 /**
  * Output port: renders a solved plan (plus its statistics) on a stream.
@@ -65,5 +69,17 @@ class JsonPlanWriter : public PlanWriter {
         virtual const char * name(void) const { return "json"; }
 };
 
+
+/**
+ * Adapter of the TreePrinter port: the `-t` decomposition tree trace (see
+ * core/planner/treeprinter.hh and output/treewriter.cpp).
+ */
+class TreePlanWriter : public TreePrinter {
+    public:
+        virtual void printRoot(std::ostream * os, const std::vector<int> & roots) const;
+        virtual void printNode(std::ostream * os, int printedId, const Method * method) const;
+        virtual void printExpansion(std::ostream * os, const std::vector<StackNode *> & stack,
+                                    const std::vector<int> & printed, const TaskNetwork * tasknetwork) const;
+};
 
 #endif

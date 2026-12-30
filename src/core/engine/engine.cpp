@@ -12,7 +12,7 @@
 using namespace std;
 
 Engine::Engine(void)
-    : api(0), evaluator(0), domain(0), problem(0), termtable(0), plan(0), current(0),
+    : api(0), evaluator(0), tree_printer(0), domain(0), problem(0), termtable(0), plan(0), current(0),
       err_stream(&cerr), next_id(0)
 {
     // The term table and the model belong to the session; the parsing
