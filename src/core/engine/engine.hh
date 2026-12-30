@@ -13,6 +13,7 @@ class Plan;
 class PAPI;
 class AxiomEvaluator;
 class TreePrinter;
+class ModelParserPort;
 
 /**
  * Planner session.
@@ -22,8 +23,9 @@ class TreePrinter;
  *  - the error stream of the session;
  *  - the planner state (the Plan) and its identifier counter;
  *
- * parse() delegates to the parsing adapter (PAPI) and adopts the model
- * it creates. PAPI lends those pointers: the Engine frees them.
+ * parse() delegates to the parsing adapter (the ModelParserPort installed by
+ * main.cpp, implemented by PAPI in input/) and adopts the model it creates.
+ * The adapter lends those pointers: the Engine frees them.
  *
  * Every model object knows the session it belongs to (SessionObject).
  * The grammar and the core receive the Engine explicitly; there is no
@@ -39,7 +41,11 @@ class Engine {
         Domain * getDomain(void) const;
         Problem * getProblem(void) const;
         TermTable * getTermTable(void) const;
-        PAPI * getAPI(void) const { return api; }
+        PAPI * getAPI(void) const;
+
+        /** Installs the parsing adapter (the session owns it). */
+        void setParser(ModelParserPort * p);
+        ModelParserPort * getParser(void) const { return parser; }
 
         /** Optional port for the Python axioms/functions (0 = none). */
         AxiomEvaluator * getAxiomEvaluator(void) const { return evaluator; }
@@ -77,7 +83,7 @@ class Engine {
 
         void adopt(void);
 
-        PAPI * api;
+        ModelParserPort * parser;
         AxiomEvaluator * evaluator;
         TreePrinter * tree_printer;
         Domain * domain;

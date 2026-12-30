@@ -286,6 +286,9 @@ int main(int argc, char *argv[]){
     Engine * session = 0;
     try{
         session = new Engine();
+        // The parsing adapter (input facade) works on the session term table.
+        PAPI * papi = new PAPI(session->getTermTable());
+        session->setParser(papi);
         session->setErrorStream(&cerr);
         // this index keeps a counter of identifiers that are being assigned to
         // variables, literals, functions and constants.

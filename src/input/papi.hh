@@ -14,6 +14,7 @@
 #include "core/unify/unify.hh"
 #include "core/common/timeunits.hh"
 #include "core/engine/axiomevaluator.hh"
+#include "core/engine/modelparser.hh"
 #include "bindings/python/pythonWrapper.hh"
 #include "input/hddl/hddl.hh"
 #include "input/modelloader.hh"
@@ -37,7 +38,7 @@ ofstream * openwfile(const char * fileName);
  * It is a base class from which all the necessary information
  * can be extracted.
 **/
-class PAPI: public AxiomEvaluator {
+class PAPI: public AxiomEvaluator, public ModelParserPort {
     public:
     /**
     * The class constructor.
@@ -85,7 +86,7 @@ class PAPI: public AxiomEvaluator {
 
     // Session the error stream belongs to (0 = no session)
     Engine * engine;
-    void setEngine(Engine * e) {engine = e; wpython.setEngine(e);}
+    virtual void setEngine(Engine * e) {engine = e; wpython.setEngine(e);}
     // true if the PAPI owns the model and must free it in its destructor
     bool ownsModel;
 
@@ -136,6 +137,14 @@ class PAPI: public AxiomEvaluator {
     * hddl::looksLike. See input/modelloader.hh.
     **/
     ModelLoaderRegistry * loaders;
+
+    // ModelParserPort (core/engine/modelparser.hh): the parsing adapter the
+    // Engine delegates to. The PAPI lends the model pointers to the session.
+    virtual Domain * parsedDomain(void) const {return domain;}
+    virtual Problem * parsedProblem(void) const {return problem;}
+    virtual TermTable * parsedTermTable(void) const {return termtable;}
+    virtual bool hasErrors(void) const {return errors;}
+    virtual PAPI * api(void) {return this;}
 
     // AxiomEvaluator port (core/engine/axiomevaluator.hh): the python
     // axioms/functions are evaluated by the embedded interpreter (wpython).
