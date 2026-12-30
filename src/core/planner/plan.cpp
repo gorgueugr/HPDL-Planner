@@ -1845,14 +1845,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1868,14 +1868,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1899,14 +1899,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1922,14 +1922,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1978,14 +1978,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -2001,14 +2001,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -2032,14 +2032,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -2055,14 +2055,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(

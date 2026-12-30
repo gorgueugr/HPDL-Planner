@@ -3,25 +3,11 @@
 
 #include <ostream>
 #include <string>
+// PlanStatistics lives in core (core/planner/planstatistics.hh): it is the
+// second half of the PlanWriter input and Plan::getStatistics returns it.
+#include "core/planner/planstatistics.hh"
 
 class Plan;
-
-/**
- * Snapshot of the statistics the planner collects for a solved plan.
- *
- * The struct is the second half of the PlanWriter input: it carries what the
- * planner knows about the search, already extracted from Plan so that a writer
- * does not need to reach into planner internals.
- */
-struct PlanStatistics {
-    int primitives;
-    int inlines;
-    long long planning_ticks;
-    int nodes;
-    int expansions;
-    int inferences;
-    double planning_time_seconds;
-};
 
 /**
  * Output port: renders a solved plan (plus its statistics) on a stream.

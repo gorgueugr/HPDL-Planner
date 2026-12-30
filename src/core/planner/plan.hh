@@ -11,7 +11,7 @@
 #include "core/planner/stacknode.hh"
 #include "core/common/clock.hh"
 #include "core/common/timeunits.hh"
-#include "output/planwriter.hh"
+#include "core/planner/planstatistics.hh"
 
 using namespace std;
 using namespace Pocima;
@@ -228,7 +228,8 @@ class Plan : public SessionObject {
 
     /**
      * Returns the statistics of the last search in the form consumed by
-     * the PlanWriter port (see output/planwriter.hh).
+     * the PlanWriter port (see output/planwriter.hh; the struct lives in
+     * core/planner/planstatistics.hh).
      */
     PlanStatistics getStatistics(void) const;
 
