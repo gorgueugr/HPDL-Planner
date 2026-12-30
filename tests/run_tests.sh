@@ -648,6 +648,82 @@ t_lack_hddl_narrow_sort() {
     local got; got="$(plan -d "$FIX_HDDL/narrow-sort-hddl.hddl" -p "$FIX_HDDL/narrow-sort-hddl-noplan.hddl")"
     lack "hddl: tipo del parametro del metodo mas estrecho impide el plan" "$got" ":action "
 }
+t_plan_hddl_method_param_shadow() {
+    # A method parameter whose name matches a declared task parameter is a
+    # method local unless the :task head passes a constant at that position
+    # (colouring's next_line shape). The two-parameter fixture collides with
+    # two declared names at different positions.
+    local got
+    got="$(plan -d "$FIX_HDDL/method-param-shadow-hddl.hddl" -p "$FIX_HDDL/method-param-shadow-hddl-problem.hddl")"
+    eq "hddl: parametro del metodo que oculta el nombre de un parametro de la tarea es local, con plan" \
+       "$got" "$(cat "$EXP/method-param-shadow-hddl.plan")"
+    got="$(plan -d "$FIX_HDDL/method-param-two-hddl.hddl" -p "$FIX_HDDL/method-param-two-hddl-problem.hddl")"
+    eq "hddl: dos parametros del metodo que ocultan nombres de la tarea, con plan" \
+       "$got" "$(cat "$EXP/method-param-two-hddl.plan")"
+}
+t_lack_hddl_method_param_shadow() {
+    local got
+    got="$(plan -d "$FIX_HDDL/method-param-shadow-hddl.hddl" -p "$FIX_HDDL/method-param-shadow-hddl-noplan.hddl")"
+    lack "hddl: parametro del metodo local sin precondicion no da plan" "$got" ":action "
+    got="$(plan -d "$FIX_HDDL/method-param-two-hddl.hddl" -p "$FIX_HDDL/method-param-two-hddl-noplan.hddl")"
+    lack "hddl: dos parametros locales sin precondicion no dan plan" "$got" ":action "
+}
+t_plan_hddl_htn_params() {
+    # The :htn :parameters without :constraints (satellite's p02 shape): the
+    # synthetic root method declares them as type-guarded locals, so the
+    # network variables are bound instead of failing with unbound vars.
+    local got
+    got="$(plan -d "$FIX_HDDL/htn-params-hddl.hddl" -p "$FIX_HDDL/htn-params-hddl-problem.hddl")"
+    eq "hddl: :htn :parameters sin :constraints se ligan como locales del metodo raiz, con plan" \
+       "$got" "$(cat "$EXP/htn-params-hddl.plan")"
+}
+t_lack_hddl_htn_params() {
+    # No object of type mode: the type guard of ?mode1 has no fact to match.
+    local got
+    got="$(plan -d "$FIX_HDDL/htn-params-hddl.hddl" -p "$FIX_HDDL/htn-params-hddl-noplan.hddl")"
+    lack "hddl: :htn :parameters sin objeto de su tipo no da plan" "$got" ":action "
+}
+t_plan_hddl_types_multi() {
+    # Multiple inheritance in :types (repeated declarations and an (either ...)
+    # list) and the narrower method sort (um-translog's valuable unload shape):
+    # the guard fact uses the full type hierarchy and the task variable is
+    # specialized so the subtask unifies with the Armored action parameter.
+    local got
+    got="$(plan -d "$FIX_HDDL/types-multi-hddl.hddl" -p "$FIX_HDDL/types-multi-hddl-problem.hddl")"
+    eq "hddl: herencia multiple en :types y tipo mas estrecho del metodo, con plan" \
+       "$got" "$(cat "$EXP/types-multi-hddl.plan")"
+}
+t_lack_hddl_types_multi() {
+    local got
+    got="$(plan -d "$FIX_HDDL/types-multi-hddl.hddl" -p "$FIX_HDDL/types-multi-hddl-noplan.hddl")"
+    lack "hddl: objeto que no es del subtipo no da plan" "$got" ":action "
+}
+t_plan_hddl_htn_goal() {
+    # Both :htn and :goal: the :goal is an inline check task in parallel with
+    # the :htn network (the same encoding as the HPDL translation), no longer
+    # ignored with a warning. The :goal with :htn :constraints is added at the
+    # outer level next to the synthetic root task.
+    local out got
+    out="$(run -d "$FIX_HDDL/htn-goal-hddl.hddl" -p "$FIX_HDDL/htn-goal-hddl-problem.hddl")"
+    lack "hddl: :htn y :goal ya no avisa de ignorar el :goal" "$out" "se ignora"
+    got="$(plan -d "$FIX_HDDL/htn-goal-hddl.hddl" -p "$FIX_HDDL/htn-goal-hddl-problem.hddl")"
+    eq "hddl: :htn con :goal se planifica y el :goal se comprueba" \
+       "$got" "$(cat "$EXP/htn-goal-hddl.plan")"
+    eq "hddl: :htn con :goal coincide con su gemelo HPDL" "$got" \
+       "$(plan -d "$FIX_HPDL/htn-goal.hpdl" -p "$FIX_HPDL/htn-goal-problem.hpdl")"
+    got="$(plan -d "$FIX_HDDL/htn-constraints-hddl.hddl" -p "$FIX_HDDL/htn-goal-constraints-hddl-problem.hddl")"
+    eq "hddl: :htn :constraints y :goal juntos, el :goal se anade al nivel raiz" \
+       "$got" "$(cat "$EXP/htn-goal-constraints.plan")"
+}
+t_lack_hddl_htn_goal() {
+    # The :htn network is satisfiable but the :goal is not reached: the inline
+    # check fails and there is no plan (the base binary planned (a o1)).
+    local got
+    got="$(plan -d "$FIX_HDDL/htn-goal-hddl.hddl" -p "$FIX_HDDL/htn-goal-hddl-noplan.hddl")"
+    lack "hddl: :goal no alcanzado por el :htn impide el plan" "$got" ":action "
+    got="$(plan -d "$FIX_HDDL/htn-constraints-hddl.hddl" -p "$FIX_HDDL/htn-goal-constraints-hddl-noplan.hddl")"
+    lack "hddl: :goal negado que la accion falsifica impide el plan" "$got" ":action "
+}
 # A durative action whose :condition is (over all ...) used to die with SIGSEGV
 # (rc 139) while parsing the domain, before any planning: TimeInterval was built
 # without the engine and setStart(double) dereferenced a null engine. The first
@@ -1072,6 +1148,10 @@ plan_hddl_when_effect hddl_when_effect_without_requirement plan_hddl_forall_effe
 hddl_method_effect_warns hddl_unknown_fields_warn hddl_both_subtasks_error
 hddl_inline_tree
 plan_hddl_head_const lack_hddl_head_const plan_hddl_narrow_sort lack_hddl_narrow_sort
+plan_hddl_method_param_shadow lack_hddl_method_param_shadow
+plan_hddl_htn_params lack_hddl_htn_params
+plan_hddl_types_multi lack_hddl_types_multi
+plan_hddl_htn_goal lack_hddl_htn_goal
 plan_iteracion plan_over_all plan_over_all_and ciclo_sin_avance parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
 salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl format_output format_output_repeat format_output_order
 panda_valida search_dfs_por_defecto search_desconocida includes_resueltos gramatica_sincronizada

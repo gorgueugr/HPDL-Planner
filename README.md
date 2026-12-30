@@ -142,14 +142,14 @@ fills `Domain`/`Problem`; nothing in the core changes.
 | HDDL | Internal structure |
 |---|---|
 | `(:task t :parameters (...))` + `(:method ...)` at the root | `CompoundTask` + its `Method`s |
-| `:task (t ?a ?b)` of a method | the arguments are mapped to the task's parameters |
+| `:task (t ?a ?b)` of a method | the arguments are mapped to the task's parameters; a method parameter named like a declared task parameter is a method local unless the `:task` head carries a constant at that position |
 | `:ordered-subtasks` | sequential network (`TaskNetwork::link` in a chain) |
 | `:subtasks` + `:ordering` | partial-order network (`link` for each `<`) |
 | `:subtasks` with no ordering | parallel network |
 | `:ordering ()` or `:ordering (and)` with no relations | empty order (no link, no warning; the HDDL 2.1 corpus writes `:ordering ( ) :constraints ( )`); a malformed `:ordering` still warns |
-| `(:htn :tasks ...)` in the problem | goal task network |
-| `(:goal ...)` in the problem | compiled task network (see below) |
-| object typing | real engine types, not flattened |
+| `(:htn :tasks ...)` in the problem | goal task network; its `:parameters` are locals of the synthetic root task `hddl_root` (with `:constraints` as its precondition, or just their type guards when there are no `:constraints`) |
+| `(:goal ...)` in the problem | compiled task network (see below); with `:htn` also present it is an inline check task in parallel with the `:htn` network |
+| object typing | real engine types, not flattened; `:types` keeps every parent of a type (several declarations per subtype and `(either ...)` lists) |
 | method with no subtasks (`:ordered-subtasks (and)`) | empty action `noop-empty` (inline; the `-t` tree prints it as `:inline`) |
 | `:when cond effect` in an action's `:effect` | the engine's `WhenEffect` (the condition is a goal in the action scope, the body another effect) |
 | `:forall (?v - T) effect` in an action's `:effect` | the engine's `ForallEffect` (the quantified variables with their types) |
@@ -274,8 +274,11 @@ cannot be compiled is left as a normal condition).
 
 The compilation needs the action preconditions, so it is **only available with domains
 read in HDDL**; with an HPDL domain an error is emitted explaining that there the goal
-is written with `(:tasks-goal ...)`. `:htn` and `:goal` together keeps the current
-behaviour: the `:htn` is planned and a warning notes that the `:goal` is ignored.
+is written with `(:tasks-goal ...)`. When the problem has both `:htn` and `:goal`, the
+`:htn` network is kept and the `:goal` is added in parallel as an inline check task
+(precondition = the goal formula, no effect), sibling of the `:htn` tasks or of the
+synthetic root task (the same encoding the HPDL translation uses): the check must hold
+at the end and no warning is printed.
 
 ```bash
 # domain and problem in classic PDDL/HDDL: only :goal, no :htn

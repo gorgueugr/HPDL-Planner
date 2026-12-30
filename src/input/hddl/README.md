@@ -47,21 +47,35 @@ uses**. Typing is native (no flattened `type_member_*` predicates needed).
 - A constant in the `:task` head, `(:task (t c))`, adds `(same ?atParam c)` to the
   method precondition and binds the matching method parameter to the task parameter;
   a method parameter whose sort is narrower than the task parameter's adds a
-  `(type_member_<sort> ?atParam)` guard at the start of the precondition.
+  `(type_member_<sort> ?atParam)` guard at the start of the precondition and the
+  task parameter variable is specialized to that narrower sort, so the subtasks
+  unify with its actions. The `.hddl` `:types` section keeps every parent of a
+  type (several declarations for the same subtype and `(either ...)` lists), and
+  the `type_member_<T>` facts follow the full domain hierarchy. The declared-name
+  fallback for a method parameter only applies when the `:task` head
+  carries a constant at that position; otherwise a method parameter named like a
+  declared task parameter is a method local (as in colouring's `next_line`).
 - `(:htn :tasks ...)` → the problem's goal task network. Its `:constraints C`
   hold when the initial network is chosen; they are encoded as the precondition
   of the only method of a synthetic root compound task `hddl_root` whose
   subtasks are the `:htn` network, and the goal network is the single task
   `(hddl_root)`. The `:htn :parameters` are the locals of that method (type
   guards included), so `C` and the network resolve their variables in the same
-  scope.
+  scope; the synthetic root is built the same way when the `:htn` has
+  `:parameters` and no `:constraints` (the method precondition is just the type
+  guards of those parameters).
 - `(:goal ...)` → compiled by regression into a task network: `__goal_<k>_<pred>` for
   ground positive atoms, `__goal_or_<k>` (one method per disjunct) for `or`,
   `__goal_exists_<k>` (typed parameters, variable achievers `__goal_v<k>_<pred>` for the
   witness) for `exists`, and `__goal_chk_<k>` check tasks (precondition only, empty
   network) for `not` and object equality. Plain positive goals keep the parallel
   network; a goal with checks is chained achievers-then-checks. Requires the domain to
-  have been read as HDDL (it needs action preconditions).
+  have been read as HDDL (it needs action preconditions). When the problem has both
+  `:htn` and `:goal`, the `:htn` network is kept and the goal is added to the goal
+  network at the outer level, in parallel with the network tasks (or with the synthetic
+  root task), as an inline primitive task whose precondition is the goal formula and
+  with no effect, the same encoding the HPDL translation uses; the ignore warning is
+  gone and the goal has to hold at the end.
 - Numeric fluents as the HPDL grammar builds them: `(:functions ...)` → `PyDefFunction`
   with typed parameters (value type `number` by default, `- T` or `- (either ...)`
   honoured, duplicate name+arity is `Conflicting function definition`), numeric
