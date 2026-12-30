@@ -45,7 +45,7 @@ class FluentEffect: public Effect, public TimeStamped
 	virtual bool apply(State *sta, VUndo * u, Unifier * uf);
 	virtual bool provides(const Literal *) const;
 
-	virtual void print(ostream * out, int indent=0) const;
+	virtual void print(ostream * out, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 	virtual void toxml(XmlWriter * writer) const;
 	virtual Expression * clone(void) const {return new FluentEffect(engine, this);};
 

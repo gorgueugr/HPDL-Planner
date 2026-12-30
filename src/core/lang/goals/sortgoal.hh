@@ -6,9 +6,6 @@
 #include "core/unify/unifier.hh"
 
 //Variable to control the printing
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
 
 enum SortType {SASC,SDESC};
 #define DEFAULT_CRITERIA SDESC
@@ -174,28 +171,22 @@ class SortGoal: public Goal, public ParameterContainer
 	    setParameter(pos,newval);
 	};
 
-	virtual void print(ostream* out, int ind) const
+	virtual void print(ostream* out, int ind, const PrintOptions & opts = PrintOptions()) const
 	{
-	    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-
 	    string s(ind,' ');
 	    *out << s << "(:sortby" << endl;
 
-	    //Save the old values
-	    PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	    PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	    PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-	    //Set the new values
-	    PRINT_NUMBERTYPE = false;
-	    PRINT_OBJECTTYPE = false;
-	    PRINT_DEFINEDTYPES = false;
+	    // the criteria print plain: no types
+	    PrintOptions sub = opts;
+	    sub.numberType = false;
+	    sub.objectType = false;
+	    sub.definedTypes = false;
 
 	    int c = 0;
 	    assert(criteria.size() == parameters.size());
 	    criteriacit i, e = criteria.end();
 	    for(i=criteria.begin();i!=e;i++,c++){
-		engine->getTermTable()->print(parameters[c],out,ind+NINDENT);
+		engine->getTermTable()->print(parameters[c],out,ind+NINDENT,sub);
 
 		if((*i) == SASC)
 		    *out << " :asc" << endl;
@@ -203,12 +194,7 @@ class SortGoal: public Goal, public ParameterContainer
 		    *out << " :desc" << endl;
 	    }
 
-	    //Restore the previous values
-	    PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	    PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	    PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-
-	    goal->print(out,ind+NINDENT);
+	    goal->print(out,ind+NINDENT,opts);
 	    *out << endl << s <<  ")";
 	};
 

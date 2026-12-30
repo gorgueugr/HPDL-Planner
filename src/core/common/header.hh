@@ -26,11 +26,11 @@ class Header :public ParameterContainer
 
         virtual ~Header(void) {};
 
-        virtual void headerPrint(ostream * os) const
+        virtual void headerPrint(ostream * os, const PrintOptions & opts = PrintOptions()) const
         {
             //*os << "(" << getName() << " [" << getId() << "]";
             *os << "(" << getName();
-            for_each(parameters.begin(),parameters.end(),PrintKey(os, engine));
+            for_each(parameters.begin(),parameters.end(),PrintKey(os, engine, opts));
             *os << ")";
         };
 

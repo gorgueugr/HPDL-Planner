@@ -6,7 +6,6 @@
 #include "core/common/constants.hh"
 
 // Variable to control printing
-extern bool PRINT_NUMBERTYPE;
 
 int LIMIT_GARBAGE=100;
 
@@ -51,19 +50,19 @@ void TermTable::print(ostream * out ) const
     }
 }
 
-void TermTable::print(const pkey &key, ostream * out, int nindent ) const
+void TermTable::print(const pkey &key, ostream * out, int nindent, const PrintOptions & opts) const
 {   
     if(nindent > 0)
 	*out << string(nindent, ' ');
     if(key.first == -1) {
-	if(PRINT_NUMBERTYPE) 
+	if(opts.numberType)
 	    *out << key.second << " - number ";
 	else
 	    *out << key.second << " ";
     }else if(key.first >= 0)
-        constants[key.first]->print(out);
+        constants[key.first]->print(out, 0, opts);
     else
-        variables[-2 -key.first]->print(out);
+        variables[-2 -key.first]->print(out, 0, opts);
 }
 
 pkey TermTable::addVariable(VariableSymbol * v) {

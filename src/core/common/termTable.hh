@@ -73,7 +73,7 @@ class TermTable
 
         void print(ostream * out ) const;
 
-        void print(const pkey &key, ostream * out, int nindent=0 ) const;
+        void print(const pkey &key, ostream * out, int nindent=0, const PrintOptions & opts = PrintOptions()) const;
 
 	/**
 	 * Launches the garbage collector against the term table.

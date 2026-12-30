@@ -82,7 +82,7 @@ class PyDefFunction: public Literal
       /**
        * Prints a description of the object to an output stream.
        */
-      virtual void printL(ostream * os, int indent=0) const;
+      virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
       virtual void vcprint(ostream * os, int indent=0) const {printL(os,indent);};
 

@@ -41,11 +41,11 @@ class TimeLineLiteralEffect : public LiteralEffect
         @param indent the number of spaces to leave before the string.
         @param os An output stream, standard output by default.
         */
-        virtual void print(ostream * os, int indent=0) const;
+        virtual void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
         virtual void vcprint(ostream * os, int indent=0) const {print(os,indent);};
 
-        virtual void printL(ostream * os, int indent=0) const {this->print(os,indent);};
+        virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const {this->print(os,indent,opts);};
 
         virtual void toxmlL(XmlWriter * writer) const {this->toxml(writer);};
 

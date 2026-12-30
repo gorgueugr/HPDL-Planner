@@ -23,7 +23,7 @@ PyDefFunction::~PyDefFunction(void)
 };
 
 
-void PyDefFunction::printL(ostream * os, int indent) const 
+void PyDefFunction::printL(ostream * os, int indent, const PrintOptions & opts) const 
 {
     string s(indent,' '); 
     *os << s << "(= ";

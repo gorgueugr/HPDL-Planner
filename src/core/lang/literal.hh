@@ -51,7 +51,7 @@ class Literal: public Header
 	  @brief Prints the content of the object.
 	  @param os An output stream.
 	  */
-	virtual void printL(ostream * os, int indent=0) const;
+	virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
 	/**
 	 * Returns the description of the literal in an xml document.

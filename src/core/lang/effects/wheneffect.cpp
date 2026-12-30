@@ -29,17 +29,17 @@ Expression * WhenEffect::clone(void) const
   return new WhenEffect(engine, this);
 }
 
-void WhenEffect::print(ostream * os, int nindent) const
+void WhenEffect::print(ostream * os, int nindent, const PrintOptions & opts) const
 {
   string sind(nindent,' ');
 
   *os << sind << "(when " << endl;
   if(goal)
-      goal->print(os,nindent + NINDENT);
+      goal->print(os,nindent + NINDENT, opts);
   else
       *os << sind << "    ()";
   *os << endl;
-  effect->print(os,nindent + NINDENT);
+  effect->print(os,nindent + NINDENT, opts);
   *os << endl << sind << ")";
 };
 

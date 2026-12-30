@@ -111,7 +111,7 @@ class Function: public LiteralEffect
        * @param os The stream where we will write
        * @param indent a number of spaces left before printing
        */
-      virtual void printL(ostream * os, int indent=0) const;
+      virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
       /**
        * Makes a clone of this class.

@@ -28,7 +28,7 @@ class Expression : public Unifiable
 	 * @param out The stream to write to.
 	 * @param indent, the number of spaces to leave as indentation before printing.
 	 **/
-	virtual void print(ostream * out, int indent=0) const {};
+	virtual void print(ostream * out, int indent=0, const PrintOptions & opts = PrintOptions()) const {};
 
 	/**
 	 * Returns a string description of the object.

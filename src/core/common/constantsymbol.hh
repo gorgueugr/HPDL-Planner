@@ -28,7 +28,7 @@ class ConstantSymbol: public Term
           @brief Prints a description of the content of the constant.
           @param ostream Output stream to write to. cout by default.
          */
-        virtual void print(ostream * os, int indent = 0) const;
+        virtual void print(ostream * os, int indent = 0, const PrintOptions & opts = PrintOptions()) const;
 
         virtual void toxml(XmlWriter * writer) const;
 

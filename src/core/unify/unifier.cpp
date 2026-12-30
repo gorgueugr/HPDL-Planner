@@ -153,7 +153,7 @@ struct PrintTSub{
     };
 };
 
-void Unifier::print(ostream * os, int indent) const
+void Unifier::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     for_each(substitutions.begin(),substitutions.end(),PrintSub(os,indent,engine));
     *os << substitutions.size() << " variable subtition(s)." << endl;

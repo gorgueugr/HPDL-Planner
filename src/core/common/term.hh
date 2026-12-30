@@ -179,7 +179,7 @@ class Term : public virtual SessionObject
 
 	inline void setId(int i) {id = i;};
 
-	virtual void print(ostream * out, int indent=0) const = 0;
+	virtual void print(ostream * out, int indent=0, const PrintOptions & opts = PrintOptions()) const = 0;
 
 	virtual const char * toString(void) const {static string s; ostringstream os; print(&os,0); s = os.str(); return s.c_str();};
 

@@ -6,11 +6,6 @@
 #include "core/common/constants.hh"
 #include "core/unify/unify.hh"
 
-//Variable to control the printing
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 FluentEffect::FluentEffect(Engine * e, FOperation o, FluentLiteral * fhead, Evaluable * fexp) 
     : SessionObject(e), Effect(e), TimeStamped() 
 {
@@ -129,11 +124,10 @@ bool FluentEffect::provides(const Literal * l) const
     return false;
 };
 
-void FluentEffect::print(ostream * out, int indent) const
+void FluentEffect::print(ostream * out, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
     bool printed = false;
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
 
     *out << s;
     if(isTimed()){
@@ -150,32 +144,23 @@ void FluentEffect::print(ostream * out, int indent) const
 	}
 	if(!printed){
 	    *out << "at ";
-	    time->printEvaluable(out,0);
+	    time->printEvaluable(out,0,opts);
 	    *out << " ";
 	}
     }
     
 	*out  << "(" << printOperation();
     
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = false;
-	PRINT_OBJECTTYPE = false;
-	PRINT_DEFINEDTYPES = false;
-		
-	f->printEvaluable(out,indent + NINDENT);
-    exp->printEvaluable(out,indent + NINDENT);
+	// The fluents print plain: no types
+	PrintOptions sub = opts;
+	sub.numberType = false;
+	sub.objectType = false;
+	sub.definedTypes = false;
+
+	f->printEvaluable(out,indent + NINDENT, sub);
+    exp->printEvaluable(out,indent + NINDENT, sub);
     *out << s << ")";
-	
-	//Restore the previous values
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	
+
 	
 	if(isTimed()){
 		*out << ")";

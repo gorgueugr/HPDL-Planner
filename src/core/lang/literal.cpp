@@ -25,14 +25,14 @@ Literal::Literal(Engine * e, const Literal * other)
     producer = other->producer;
 };
 
-void Literal::printL(ostream * os, int indent) const
+void Literal::printL(ostream * os, int indent, const PrintOptions & opts) const
 {
 	string s(indent,' ');
 	*os << s;
 	if (producer)
 	    *os << "[" << producer->getName() << "] ";
 
-	headerPrint(os);
+	headerPrint(os, opts);
 }
 
 void Literal::toxmlL(XmlWriter * writer) const

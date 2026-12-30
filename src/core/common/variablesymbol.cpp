@@ -5,19 +5,12 @@
 #include "core/domain/domain.hh"
 #include "core/common/constants.hh"
 
-// Variable to control printing
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-extern bool PRINT_NUMBERTYPE;
-
-
-
 Term * VariableSymbol::clone(void) const
 {
     return new VariableSymbol(engine, this);
 };
 
-void VariableSymbol::print(ostream * os, int indent) const
+void VariableSymbol::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     typecit b, e;
     string s(indent,' ');
@@ -31,25 +24,25 @@ void VariableSymbol::print(ostream * os, int indent) const
 
     e=types.end();
     for(b=types.begin();b!=e;b++) {
-	if(!PRINT_NUMBERTYPE && (strcmp("number",(*b)->getName())==0))
+	if(!opts.numberType && (strcmp("number",(*b)->getName())==0))
 	    PRINT = false;
     }
 
     if(siz == 1){
-	if(PRINT_DEFINEDTYPES && PRINT){
+	if(opts.definedTypes && PRINT){
 	    *os << " -";
 	    for_each(types.begin(), types.end(), Print2<Type>(os,1));
 	}
     }
     else if(siz > 1){
-	if(PRINT_DEFINEDTYPES && PRINT){
+	if(opts.definedTypes && PRINT){
 	    *os << " - (either";
 	    for_each(types.begin(), types.end(), Print2<Type>(os,1));
 	    *os << ")";
 	}
     }
     else
-	if(PRINT_OBJECTTYPE)
+	if(opts.objectType)
 	    *os << " - object";
 
 };

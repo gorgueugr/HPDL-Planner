@@ -28,7 +28,7 @@ class FluentConstant :public Evaluable
         inline int getId(void) const {return value.first;};
 
         virtual Evaluable * cloneEvaluable(void) const {return new FluentConstant(engine, this);};
-	virtual void printEvaluable(ostream * os,int indent=0) const {string s(indent,' '); *os << s << engine->getTermTable()->getTerm(value.first)->getName();};
+	virtual void printEvaluable(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const {string s(indent,' '); *os << s << engine->getTermTable()->getTerm(value.first)->getName();};
 	virtual void toxmlEvaluable(XmlWriter * writer) const {
 	    writer->startTag("fluent")
 		->addAttrib("value",engine->getTermTable()->getTerm(value.first)->getName())

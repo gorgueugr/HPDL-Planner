@@ -32,11 +32,6 @@
 
 using namespace std;
 
-// Variable to control the printing (defined in core/domain/domain.cpp)
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 /**
  * Name of the presentation metatag: a `TextTag` whose value is the template
  * the presentation prints for the element instead of the generic rendering.
@@ -62,7 +57,7 @@ bool TaskHeader::isInlineTask() const
     return false;
 }
 
-void TaskHeader::print(ostream * os,int indent) const
+void TaskHeader::print(ostream * os,int indent, const PrintOptions & opts) const
 {
 	string s(indent,' ');
 
@@ -76,7 +71,7 @@ void TaskHeader::print(ostream * os,int indent) const
 	}
 
 	*os << s << "(" << getName();
-	for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
+	for_each(parameters.begin(),parameters.end(), PrintKey(os, engine, opts));
 	* os << ")" << endl;
 };
 
@@ -94,8 +89,7 @@ void TaskHeader::printHead(ostream * os) const {
 // PrimitiveTask
 // -----------------------------------------------------------------------------
 
-void PrimitiveTask::print(ostream * os, int indent) const {
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
+void PrimitiveTask::print(ostream * os, int indent, const PrintOptions & opts) const {
     string s(indent,' ');
 
     if(getInline()){
@@ -105,14 +99,14 @@ void PrimitiveTask::print(ostream * os, int indent) const {
             *os << s << "(:inline";
         if(precondition){
             *os << endl;
-            Print<Goal>(os,indent+NINDENT)(precondition);
+            Print<Goal>(os,indent+NINDENT, opts)(precondition);
         }
         else
             *os << " ()";
 
         if(effect){
             *os << endl;
-            Print<Effect>(os,indent+NINDENT)(effect);
+            Print<Effect>(os,indent+NINDENT, opts)(effect);
             *os << s << ") " << endl;
         }
         else{
@@ -123,42 +117,30 @@ void PrimitiveTask::print(ostream * os, int indent) const {
         }
     }
     else {
-        //Save the old values
-        PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-        PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-        PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-        //Set the new values
-        PRINT_NUMBERTYPE = true;
-        PRINT_OBJECTTYPE = true;
-        PRINT_DEFINEDTYPES = true;
+        // The parameters print with their types
+        PrintOptions typed = opts;
+        typed.numberType = true;
+        typed.objectType = true;
+        typed.definedTypes = true;
 
         if(isDurative())
             *os << s << "(:durative-action " << getName();
         else
             *os << s << "(:action " << getName();
         *os <<  endl << s << " :parameters (";
-        for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
+        for_each(parameters.begin(),parameters.end(), PrintKey(os, engine, typed));
         *os << ")";
-        //Restore the previous values
-        PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-        PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-        PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
 
         if(isDurative()){
             *os << endl << s <<  " :duration";
-            for_each(tconstraints->begin(),tconstraints->end(),PrintCT(os,1));
+            for_each(tconstraints->begin(),tconstraints->end(),PrintCT(os,1,opts));
         }
 
-        //Save the old values
-        PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-        PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-        PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-        //Set the new values
-        PRINT_NUMBERTYPE = false;
-        PRINT_OBJECTTYPE = false;
-        PRINT_DEFINEDTYPES = false;
+        // The precondition and the effect print plain: no types
+        PrintOptions plain = opts;
+        plain.numberType = false;
+        plain.objectType = false;
+        plain.definedTypes = false;
 
         if(isDurative())
             *os << endl << s << " :condition";
@@ -166,7 +148,7 @@ void PrimitiveTask::print(ostream * os, int indent) const {
             *os << endl << s << " :precondition";
         if(precondition){
             *os << endl;
-            Print<Goal>(os,indent+NINDENT)(precondition);
+            Print<Goal>(os,indent+NINDENT, plain)(precondition);
         }
         else
             *os << " ()" << endl;
@@ -174,7 +156,7 @@ void PrimitiveTask::print(ostream * os, int indent) const {
         *os << s << " :effect";
         if(effect){
             *os << endl;
-            Print<Effect>(os,indent+NINDENT)(effect);
+            Print<Effect>(os,indent+NINDENT, plain)(effect);
             *os << s << ")" << endl;
         }
         else{
@@ -183,11 +165,6 @@ void PrimitiveTask::print(ostream * os, int indent) const {
             else
                 *os << " ())" << endl;
         }
-
-        //Restore the previous values
-        PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-        PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-        PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
     }
 }
 
@@ -594,38 +571,25 @@ void PrimitiveTask::prettyPrint(ostream * os, pair<unsigned int,unsigned int> tp
 // CompoundTask
 // -----------------------------------------------------------------------------
 
-void CompoundTask::print(ostream * os, int indent) const
+void CompoundTask::print(ostream * os, int indent, const PrintOptions & opts) const
 {
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
 	string s(indent,' ');
 
 	*os << s << "(:task " << getName() << endl;
-	
-	
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = true;
-	PRINT_OBJECTTYPE = true;
-	PRINT_DEFINEDTYPES = true;
-	
+
+	// The parameters print with their types
+	PrintOptions typed = opts;
+	typed.numberType = true;
+	typed.objectType = true;
+	typed.definedTypes = true;
+
 	*os << s << "   :parameters (";
-	for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
+	for_each(parameters.begin(),parameters.end(), PrintKey(os, engine, typed));
 	*os << ")" << endl;
 
-	//Restore the previous values
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	
-
-	
 	if(isFirst())
 		*os << "(!" << endl;
-	for_each(methods.begin(),methods.end(),Print<Method>(os,indent + NINDENT));
+	for_each(methods.begin(),methods.end(),Print<Method>(os,indent + NINDENT, opts));
 	*os << s << ")" << endl;
 	if(isFirst())
 		*os << ")" << endl;
@@ -697,38 +661,26 @@ void CompoundTask::prettyPrint(ostream * os) const
 // Method
 // -----------------------------------------------------------------------------
 
-void Method::print(ostream * os, int indent) const
+void Method::print(ostream * os, int indent, const PrintOptions & opts) const
 {
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
     string s(indent,' ');
 
     *os << s << "(" <<  ":method " << getName() << endl;
-	
-	
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;	
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = true;
-	PRINT_OBJECTTYPE = true;
-	PRINT_DEFINEDTYPES = true;	
-		
+
+	// The precondition prints with its types
+	PrintOptions typed = opts;
+	typed.numberType = true;
+	typed.objectType = true;
+	typed.definedTypes = true;
+
 	*os << s << ":precondition" << endl;
     if(precondition)
-		Print<Goal>(os,indent+6)(precondition);
+		Print<Goal>(os,indent+6, typed)(precondition);
 	else
     	*os << s << "( )" << endl;
-	
-	//Restore the previous values
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;	
-	
 
     if(tasknetwork)
-	tasknetwork->print(os,indent);
+	tasknetwork->print(os,indent, opts);
 	    
 	*os << s << ")";
 }
@@ -737,10 +689,9 @@ void Method::print(ostream * os, int indent) const
 // TaskNetwork
 // -----------------------------------------------------------------------------
 
-void TaskNetwork::print(ostream * out, int nindent) {
+void TaskNetwork::print(ostream * out, int nindent, const PrintOptions & opts) {
 
     int i;
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
 
 
     //We initialise the global variables needed for the printing
@@ -758,22 +709,13 @@ void TaskNetwork::print(ostream * out, int nindent) {
 
     string stabs(nindent, ' ');
 
-    //Save the old values
-    PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-    PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-    PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-    //Set the new values
-    PRINT_NUMBERTYPE = false;
+    // the tasks print without the number type marker
+    PrintOptions sub = opts;
+    sub.numberType = false;
 
     *out << stabs << ":tasks (" << endl;
-    print(out, 0, nindent + NINDENT);
+    print(out, 0, nindent + NINDENT, sub);
     *out << stabs << ")" << endl;
-
-    //Restore the previous values
-    PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-    PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-    PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
 
     delete writed;
 }
@@ -861,7 +803,7 @@ void TaskNetwork::printArc(ostream *out, int origin, int destiny, int nindent) {
 
 }
 
-void TaskNetwork::print(ostream * out, int tid, int nindent) {
+void TaskNetwork::print(ostream * out, int tid, int nindent, const PrintOptions & opts) {
 
     intvit e, i;
 
@@ -875,7 +817,7 @@ void TaskNetwork::print(ostream * out, int tid, int nindent) {
             if (!v->empty())
                 *out << "(";
             if (!v->empty())
-                for_each(v->begin(), v->end(), PrintCT(out, 1));
+                for_each(v->begin(), v->end(), PrintCT(out, 1, opts));
 
             //Base case: we print the task
             if (tid > 0) {
@@ -885,7 +827,7 @@ void TaskNetwork::print(ostream * out, int tid, int nindent) {
                     *out << "(bt) " << endl;
             }
             if (tid != 0) {
-                tasklist[tid - 1]->print(out, nindent); // We subtract one since the node 0 we receive is a fictitious root
+                tasklist[tid - 1]->print(out, nindent, opts); // We subtract one since the node 0 we receive is a fictitious root
             }
             if (!v->empty())
                 *out << ")";
@@ -900,7 +842,7 @@ void TaskNetwork::print(ostream * out, int tid, int nindent) {
                 if ((*i) != 0) {
                     //We print the arc going from the father to the child (from 'tid' to 'i')
                     //We print the child 'i'
-                    print(out, *i, nindent);
+                    print(out, *i, nindent, opts);
                 }
             }
 

@@ -5,12 +5,12 @@
 #include "core/unify/unify.hh"
 #include "core/engine/axiomevaluator.hh"
 
-void FluentLiteral::printEvaluable(ostream * os, int indent) const
+void FluentLiteral::printEvaluable(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
 
     *os << s;
-    headerPrint(os);
+    headerPrint(os, opts);
 }
 
 void FluentLiteral::toxmlEvaluable(XmlWriter * writer) const {

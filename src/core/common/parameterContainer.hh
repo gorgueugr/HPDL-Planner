@@ -14,9 +14,6 @@ typedef std::vector<pkey> KeyList;
 typedef KeyList::const_iterator keylistcit;
 typedef KeyList::iterator keylistit;
 
-//Variable to control the printing
-
-extern bool PRINT_NUMBERTYPE;
 
 // Definition of generic functions.
 // In this way the algorithms are centralized and accessible from
@@ -24,22 +21,23 @@ extern bool PRINT_NUMBERTYPE;
 // of code duplicated in many places. In this way the correction
 // of a bug is done on all the objects simultaneously. 
 struct PrintKey {
-    PrintKey(ostream * os, Engine * e) {this->os=os; this->engine=e;};
+    PrintKey(ostream * os, Engine * e, const PrintOptions & o = PrintOptions()) {this->os=os; this->engine=e; this->opts = o;};
     void operator()(pkey k) const
     {
         *os << " ";
         if(k.first == -1) {
-            if(PRINT_NUMBERTYPE) 
+            if(opts.numberType)
                 *os << k.second << " - number ";
             else
                 *os << k.second << " ";
         }else if(k.first >= 0)
-            engine->getTermTable()->constants[k.first]->print(os);
+            engine->getTermTable()->constants[k.first]->print(os, 0, opts);
         else
-            engine->getTermTable()->variables[-2 -k.first]->print(os);
+            engine->getTermTable()->variables[-2 -k.first]->print(os, 0, opts);
     };
     ostream * os;
     Engine * engine;
+    PrintOptions opts;
 };
 
 struct ToXMLKey

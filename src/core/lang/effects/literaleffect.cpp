@@ -9,9 +9,6 @@
 #include "core/planner/plan.hh"
 #include "core/unify/unify.hh"
 
-//Variable to control printing
-extern bool PRINTING_FUNCTIONS;
-
 LiteralEffect::LiteralEffect(Engine * e, int id, int mid, bool p)
     : SessionObject(e), Effect(e), Literal(e, id,mid), TimeStamped()
 {
@@ -43,9 +40,9 @@ Literal * LiteralEffect::cloneL(void) const
     return new LiteralEffect(engine, this);
 };
 
-void LiteralEffect::print(ostream * os, int indent) const
+void LiteralEffect::print(ostream * os, int indent, const PrintOptions & opts) const
 {
-    if(!PRINTING_FUNCTIONS) {
+    if(!opts.functions) {
 	string s(indent,' ');
 	bool printed = false;
 
@@ -64,13 +61,13 @@ void LiteralEffect::print(ostream * os, int indent) const
 	    }
 	    if(!printed){
 		*os << "at ";
-		time->printEvaluable(os,0);
+		time->printEvaluable(os,0,opts);
 		*os << " ";
 	    }
 	}
 	if(!polarity)
 	    *os << "(not ";
-	headerPrint(os);
+	headerPrint(os, opts);
 	if(!getPolarity())
 	    *os << ")";
 	if(isTimed())

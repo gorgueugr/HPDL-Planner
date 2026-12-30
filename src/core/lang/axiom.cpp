@@ -1,9 +1,5 @@
 #include "core/lang/axiom.hh"
 
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 Axiom::Axiom(Engine * e, const Axiom * other) 
     : SessionObject(e), Header(e, other) 
 {
@@ -15,34 +11,21 @@ Axiom::Axiom(Engine * e, const Axiom * other)
 	code = other->code;
 };
 
-void Axiom::print(ostream * os, int indent) const
+void Axiom::print(ostream * os, int indent, const PrintOptions & opts) const
 {
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-	
 	string s(indent,' ');
 
 	*os << s << "(:derived ";
-	headerPrint(os);
+	headerPrint(os, opts);
 	*os << endl;
 	if(goal) {
-    
-		//Save the old values
-		PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-		PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-		PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-		
-		//Set the new values
-		PRINT_NUMBERTYPE = false;
-		PRINT_OBJECTTYPE = false;
-		PRINT_DEFINEDTYPES = false;
-		
-		goal->print(os,indent+NINDENT);
-		
-		//Restore the previous values
-		PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-		PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-		PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	
+		// The goal prints plain: no types
+		PrintOptions sub = opts;
+		sub.numberType = false;
+		sub.objectType = false;
+		sub.definedTypes = false;
+
+		goal->print(os,indent+NINDENT, sub);
 	}else if(code)
 	    *os << s << "   {python}" << endl;
 	else

@@ -62,7 +62,7 @@ class WhenEffect : public Effect
 	  @param indent the number of spaces to leave before the string.
 	  @param os An output stream, standard output by default.
 	  */
-	virtual void print(ostream * os, int nindent=0) const;
+	virtual void print(ostream * os, int nindent=0, const PrintOptions & opts = PrintOptions()) const;
 
 	virtual void toxml(XmlWriter * writer) const;
 

@@ -38,7 +38,7 @@ public:
     @brief Prints the content of the object.
     @param os An output stream, standard output by default.
     */
-    virtual void print(ostream * os, int indent = 0) const;
+    virtual void print(ostream * os, int indent = 0, const PrintOptions & opts = PrintOptions()) const;
 
     virtual void vcprint(ostream * os, int indent = 0) const {
         print(os, indent);

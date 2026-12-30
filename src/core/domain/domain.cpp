@@ -5,14 +5,6 @@
 #include "core/unify/unify.hh"
 #include "core/common/constants.hh"
 
-//Global variables to control the printing
-bool PRINTING_FUNCTIONS = false;
-bool PRINTING_CONSTANTSLIST = false;
-bool PRINT_NUMBERTYPE = false;
-bool PRINT_OBJECTTYPE = false;
-bool PRINT_DEFINEDTYPES = false;
-bool PRINT_CONSTANTTYPE = false;
-
 Domain::~Domain()
 {
     for_each(metainfo.begin(),metainfo.end(),Delete<Meta>());

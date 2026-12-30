@@ -59,7 +59,7 @@ class FluentNumber :public Evaluable
 	 * @param os The output stream.
 	 * @param indent Number of spaces to be used at the beginning of each line
 	 */
-	virtual void printEvaluable(ostream * os,int indent=0) const {string s(indent,' '); *os << s << value.second;};
+	virtual void printEvaluable(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const {string s(indent,' '); *os << s << value.second;};
 
 	/**
 	 * Prints in xml the information about the class.

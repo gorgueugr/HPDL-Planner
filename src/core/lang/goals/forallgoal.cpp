@@ -5,9 +5,6 @@
 #include "core/common/constants.hh"
 
 //Variables to control the printing
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
 
 
 ForallGoal::ForallGoal(Engine * e, Goal *g, bool pol)
@@ -44,40 +41,29 @@ Expression * ForallGoal::clone(void) const
  return new ForallGoal(engine, this);
 }
 
-void ForallGoal::print(ostream * os, int indent) const
+void ForallGoal::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-
     *os << s;
     if(isTimed()){
         *os << "(";
-        time->print(os,0);
+        time->print(os,0,opts);
         *os << " ";
     }
 
-    //Save the old values
-    PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-    PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-    PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-    //Set the new values
-    PRINT_NUMBERTYPE = true;
-    PRINT_OBJECTTYPE = true;
-    PRINT_DEFINEDTYPES = true;
+    // The parameters print with their types; the goal prints plain
+    PrintOptions sub = opts;
+    sub.numberType = true;
+    sub.objectType = true;
+    sub.definedTypes = true;
 
     if(!getPolarity())
         *os << "(not ";
     *os << "(forall (";
-    for_each(parameters.begin(),parameters.end(),PrintKey(os, engine));
+    for_each(parameters.begin(),parameters.end(),PrintKey(os, engine, sub));
     *os << ") " << endl;
 
-    //Restore the previous values
-    PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-    PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-    PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-
-    goal->print(os,indent + NINDENT);
+    goal->print(os,indent + NINDENT, opts);
     *os << s << ")";
     if(!getPolarity())
         *os << ")";

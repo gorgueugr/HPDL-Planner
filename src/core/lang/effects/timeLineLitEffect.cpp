@@ -45,7 +45,7 @@ Literal * TimeLineLiteralEffect::cloneL(void) const
     return new TimeLineLiteralEffect(engine, this);
 }
 
-void TimeLineLiteralEffect::print(ostream * os, int indent) const
+void TimeLineLiteralEffect::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
 
@@ -58,7 +58,7 @@ void TimeLineLiteralEffect::print(ostream * os, int indent) const
     }
     if(!polarity)
 	*os << "(not ";
-    headerPrint(os);
+    headerPrint(os, opts);
     if(!getPolarity())
 	*os << ")";
     if(isTimed())

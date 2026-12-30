@@ -35,19 +35,19 @@ Expression *LiteralGoal::clone(void) const
     return new LiteralGoal(engine, this);
 }
 
-void LiteralGoal::print(ostream * os, int indent) const
+void LiteralGoal::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
 
     *os << s;
     if(isTimed()){
         *os << "(";
-        time->print(os,0);
+        time->print(os,0,opts);
         *os << " ";
     }
     if(!polarity)
         *os << "(not ";
-    headerPrint(os);
+    headerPrint(os, opts);
     if(!getPolarity())
         *os << ")";
     if(isTimed())
