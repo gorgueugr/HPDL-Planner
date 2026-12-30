@@ -740,6 +740,74 @@ t_plan_over_all_and() {
     eq "over all: (and (at start ...) (over all ...)) da su plan" \
        "$got" "$(cat "$EXP/over-all-and.plan")"
 }
+t_tree_numbering() {
+    # The `-t` output is read by tools that take the task ids from the tree:
+    # pddldomains `translate plan --from siadex` numbers the children of a
+    # method in the order its network is written and checks them against the
+    # `Lista de tareas`, and takes the root tasks of the plan from the `Root:`
+    # line (pandaPIparser checks that order against the HDDL :ordering). Both
+    # have to enumerate the tasks in the order the tree prints them (the
+    # ordering order), not the declaration order.
+    local out got
+    out="$(run -t --seed 1 -d "$FIX_HDDL/print-root-order-hddl.hddl" -p "$FIX_HDDL/print-root-order-hddl-problem.hddl")"
+    has "hddl: la linea Root respeta el :ordering" "$out" "Root:1-0-"
+    got="$(plan --seed 1 -d "$FIX_HDDL/print-root-order-hddl.hddl" -p "$FIX_HDDL/print-root-order-hddl-problem.hddl")"
+    eq "hddl: las raices ordenadas dan su plan" "$got" "$(cat "$EXP/print-root-order.plan")"
+    out="$(run -t --seed 1 -d "$FIX_HDDL/print-method-order-hddl.hddl" -p "$FIX_HDDL/print-method-order-hddl-problem.hddl")"
+    has "hddl: la lista de tareas numera las subtareas en el orden de la red" \
+        "$out" "[1] <i> :unexpanded (b)"
+    has "hddl: la lista de tareas sigue el orden de la red" \
+        "$out" "[2] <i> :unexpanded (a)"
+    lack "hddl: la lista de tareas ya no usa el orden de declaracion" \
+        "$out" "[1] <i> :unexpanded (a)"
+    got="$(plan --seed 1 -d "$FIX_HDDL/print-method-order-hddl.hddl" -p "$FIX_HDDL/print-method-order-hddl-problem.hddl")"
+    eq "hddl: el metodo con :ordering invertido da su plan" "$got" "$(cat "$EXP/print-method-order.plan")"
+}
+t_plan_dup_agenda() {
+    # A parallel method network that converges on the continuation of its
+    # parent method used to push the already expanded action node of the first
+    # branch to the agenda (TaskNetwork::before() lost ordering constraints
+    # whose predecessor had a larger node index, so the continuation ran while
+    # another parallel task was pending). Selecting that node threw
+    # `Runtime error: Triying to expand an expanded task!`. Both frontends
+    # must plan the three actions in an order that respects the method.
+    local hddl hpdl out
+    hddl="$(plan -d "$FIX_HDDL/dup-agenda-hddl.hddl" -p "$FIX_HDDL/dup-agenda-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/dup-agenda.hpdl" -p "$FIX_HPDL/dup-agenda-problem.hpdl")"
+    out="$(run -d "$FIX_HDDL/dup-agenda-hddl.hddl" -p "$FIX_HDDL/dup-agenda-hddl-problem.hddl")"
+    lack "hddl: la red paralela convergente no expande una tarea ya expandida" \
+       "$out" "Triying to expand an expanded task!"
+    eq "hddl: red paralela convergente da su plan" "$hddl" \
+       "$(cat "$EXP/dup-agenda.plan")"
+    eq "hddl: red paralela convergente coincide con su gemelo HPDL" "$hddl" "$hpdl"
+}
+t_plan_undo_readd() {
+    # Undoing an action whose add-effect re-added a literal that was already
+    # true (unconditional adds: what the HDDL frontend emits, and legal in
+    # HPDL too) used to delete the fact from the state: the second method of
+    # `top`, which requires it, no longer unified and the problem ended with
+    # `Empty stack`. Both frontends must plan m-good and agree.
+    local hddl hpdl
+    hddl="$(plan -d "$FIX_HDDL/undo-readd-hddl.hddl" -p "$FIX_HDDL/undo-readd-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/undo-readd.hpdl" -p "$FIX_HPDL/undo-readd-problem.hpdl")"
+    eq "hddl: deshacer un add de un literal ya cierto conserva el hecho" \
+       "$hddl" "$(cat "$EXP/undo-readd.plan")"
+    eq "hddl: deshacer un add coincide con su gemelo HPDL" "$hddl" "$hpdl"
+}
+t_plan_method_no_subtasks() {
+    # A method without subtasks (no :subtasks/:ordered-subtasks field at all,
+    # the pattern of CleanShakerNull in barman-bdi) is an empty network: the
+    # native frontend fills it with the inline action like the HPDL grammar
+    # does for `:tasks ()`. Without the filler the replaced task vanished and
+    # the continuation was never unlocked: the plan came out empty (0 actions,
+    # no error).
+    local hddl hpdl
+    hddl="$(plan -d "$FIX_HDDL/method-no-subtasks-hddl.hddl" -p "$FIX_HDDL/method-no-subtasks-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/method-no-subtasks.hpdl" -p "$FIX_HPDL/method-no-subtasks-problem.hpdl")"
+    eq "hddl: metodo sin subtareas no corta el plan" \
+       "$hddl" "$(cat "$EXP/method-no-subtasks.plan")"
+    eq "hddl: metodo sin subtareas coincide con su gemelo HPDL" "$hddl" "$hpdl"
+}
 t_plan_iteracion() {
     # Legitimate recursion: the task repeats with the same arguments but the
     # state advances between iterations (a1, a2, fin). The cycle pruning must not
@@ -1156,7 +1224,7 @@ plan_iteracion plan_over_all plan_over_all_and ciclo_sin_avance parse_hddl plan_
 salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl format_output format_output_repeat format_output_order
 panda_valida search_dfs_por_defecto search_desconocida includes_resueltos gramatica_sincronizada
 sin_python2 layout sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
-sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto"
+sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto plan_undo_readd plan_method_no_subtasks plan_dup_agenda tree_numbering"
 
 if [ "$ONLY" = "all" ]; then
     echo "== HPDL-Planner: bateria de tests =="
