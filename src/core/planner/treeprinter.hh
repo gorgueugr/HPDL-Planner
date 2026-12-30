@@ -13,9 +13,9 @@ class TaskNetwork;
  *
  * The planner emits the tree while it searches (Plan::expand and the search
  * loop call this port). The text of the trace -- the `Root:` line, the task
- * numbers, the method of each expanded node, the unifications, the
- * `Lista de tareas` and the `###` separators read by tools/format_output.py
- * -- is a presentation concern: output/planwriter implements it
+ * numbers, the method of each expanded node, the unifications, the task
+ * list block and the `###` separators read by tools/format_output.py --
+ * is a presentation concern: output/planwriter implements it
  * (TreePlanWriter). With no printer installed nothing is written for `-t`.
  */
 class TreePrinter {
