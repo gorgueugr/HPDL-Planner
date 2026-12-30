@@ -7,7 +7,6 @@ using namespace std;
 #include <assert.h>
 #include "core/common/evaluable.hh"
 #include "core/domain/domain.hh"
-#include "input/papi.hh"
 
 /**
  * This class represents a simple number, which

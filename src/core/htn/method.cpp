@@ -4,6 +4,7 @@
 #include <sstream>
 #include "core/domain/domain.hh"
 #include "core/common/constants.hh"
+#include "input/papi.hh"
 
 //Variable to control the printing
 

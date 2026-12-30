@@ -3,6 +3,8 @@
 #include "bindings/python/pyDefFunction.hh"
 #include "core/domain/domain.hh"
 #include "core/common/constantsymbol.hh"
+#include "core/unify/unify.hh"
+#include "input/papi.hh"
 
 void FluentLiteral::printEvaluable(ostream * os, int indent) const
 {

@@ -12,6 +12,7 @@
 #include <assert.h>
 #include <vector>
 #include "core/unify/unify.hh"
+#include "core/common/timeunits.hh"
 #include "bindings/python/pythonWrapper.hh"
 #include "input/hddl/hddl.hh"
 #include "input/modelloader.hh"
@@ -25,13 +26,8 @@ using namespace std;
 ifstream * openfile(const char * fileName);
 ofstream * openwfile(const char * fileName);
 
-// Time unit handling
-enum TimeUnit {TU_SECONDS=0, TU_MINUTES, TU_HOURS, TU_DAYS, TU_MONTHS, TU_YEARS, TU_UNDEFINED};
-
-/**
- * Converts a time unit into a string.
- **/
-string TimeUnit2String(const TimeUnit t);
+// Time unit handling: TimeUnit, TU_Transform and TimeUnit2String live in
+// core/common/timeunits.hh (model types, included above).
 
 /**
  * Structure that stores the planner and parser API.

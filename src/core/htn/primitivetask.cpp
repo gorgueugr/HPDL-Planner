@@ -10,9 +10,8 @@
 #include "core/planner/plan.hh"
 #include "core/planner/causalTable.hh"
 #include "core/lang/textTag.hh"
+#include "core/common/timeunits.hh"
 #include "core/unify/unifier.hh"
-
-extern int TU_Transform[6];
 
 //Variable to control the printing
 

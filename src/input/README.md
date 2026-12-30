@@ -11,7 +11,7 @@ adapter, not a change in the core.
 
 | File | Type | Meaning |
 |---|---|---|
-| `papi.hh/.cpp` | `PAPI` | Facade: `parse`, temporal configuration (`TimeUnit`, `getTFormat`, horizons), Python wrapper (`wpython`), `ModelLoaderRegistry loaders`; owns the model when not lent to an `Engine`. |
+| `papi.hh/.cpp` | `PAPI` | Facade: `parse`, temporal configuration (`getTFormat`, horizons; `TimeUnit` lives in `core/common/timeunits.hh`), Python wrapper (`wpython`), `ModelLoaderRegistry loaders`; owns the model when not lent to an `Engine`. |
 | `modelloader.hh/.cpp` | `ModelLoader`, `HddlLoader`, `HpdlLoader`, `ModelLoaderRegistry` | The port (`name`, `accepts(text)`, `loadDomain`, `loadProblem`) and the ordered registry: first adapter whose `accepts` returns true wins; `HpdlLoader` accepts everything as the historic fallback. |
 
 ## Subfolders

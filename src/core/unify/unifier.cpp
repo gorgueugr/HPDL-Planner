@@ -1,5 +1,4 @@
 #include "core/unify/unifier.hh"
-#include "input/papi.hh"
 #include "core/common/termTable.hh"
 #include "core/common/variablesymbol.hh"
 #include "core/lang/effects/literaleffect.hh"

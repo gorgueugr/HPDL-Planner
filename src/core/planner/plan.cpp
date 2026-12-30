@@ -10,6 +10,8 @@
 #include "core/domain/domain.hh"
 #include "core/planner/causalTable.hh"
 #include "core/lang/function.hh"
+#include "core/unify/unify.hh"
+#include "input/papi.hh"
 #include "core/debug/debugger.hh"
 #include "core/lang/effects/timeLineLitEffect.hh"
 #include "core/undo/undoARLiteralState.hh"
@@ -25,7 +27,6 @@
 
 using namespace std;
 
-extern int TU_Transform[6];
 
 // URBG for std::shuffle backed by rand(): srand(seed) in main.cpp keeps
 // controlling the method order of :random compound tasks.

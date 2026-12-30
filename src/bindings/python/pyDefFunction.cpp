@@ -1,4 +1,5 @@
 #include "bindings/python/pyDefFunction.hh"
+#include "input/papi.hh"
 
 PyDefFunction::PyDefFunction(Engine * e, int id, int mid) 
     : SessionObject(e), Literal(e, id,mid) 

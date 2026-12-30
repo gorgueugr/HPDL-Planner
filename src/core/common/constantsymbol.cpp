@@ -1,7 +1,7 @@
 #include "core/common/constants.hh"
 #include <iostream>
 #include "core/common/constantsymbol.hh"
-#include "input/papi.hh"
+#include "core/common/termTable.hh"
 
 //Variable to control the printing
 extern bool PRINTING_CONSTANTSLIST;

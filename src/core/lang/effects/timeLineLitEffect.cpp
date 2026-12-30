@@ -4,7 +4,6 @@
 #include "core/planner/state.hh"
 #include "core/undo/undoARLiteralState.hh"
 #include "core/domain/problem.hh"
-#include "input/papi.hh"
 
 #ifdef USE_AC3
 #include "core/constraints/tcnm-ac3.hh"

@@ -4,6 +4,7 @@
 #include "core/lang/effects/literaleffect.hh"
 #include "core/lang/fluentNumber.hh"
 #include "core/common/constants.hh"
+#include "core/unify/unify.hh"
 
 //Variable to control the printing
 extern bool PRINT_NUMBERTYPE;

@@ -2,7 +2,7 @@
 #include "core/htn/primitivetask.hh"
 #include "core/htn/compoundtask.hh"
 #include "core/common/termTable.hh"
-#include "input/hpdl/MyLexer.hh"
+#include "core/unify/unify.hh"
 #include "core/common/constants.hh"
 
 //Global variables to control the printing

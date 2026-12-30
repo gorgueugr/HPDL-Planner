@@ -3,11 +3,11 @@
 #include "core/planner/state.hh"
 #include "core/undo/undoARLiteralState.hh"
 #include "core/domain/problem.hh"
-#include "input/papi.hh"
 #include "core/lang/fluentNumber.hh"
 #include "core/domain/domain.hh"
 #include "core/common/constants.hh"
 #include "core/planner/plan.hh"
+#include "core/unify/unify.hh"
 
 //Variable to control printing
 extern bool PRINTING_FUNCTIONS;

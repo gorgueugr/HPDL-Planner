@@ -9,6 +9,7 @@
 #include "core/lang/axiom.hh"
 #include "output/xmlwriter.hh"
 #include "core/common/meta.hh"
+#include "core/common/timeunits.hh"
 
 typedef std::unordered_multimap<int, Task *> TaskTable;
 typedef std::unordered_multimap<int, Literal *> LiteralTable;

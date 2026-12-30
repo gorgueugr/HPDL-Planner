@@ -4,7 +4,6 @@
 #include "core/planner/state.hh"
 #include "core/common/constants.hh"
 #include "core/domain/domain.hh"
-#include "input/papi.hh"
 #include "core/domain/problem.hh"
 #include "core/lang/effects/literaleffect.hh"
 

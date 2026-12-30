@@ -1,6 +1,5 @@
 #include "core/lang/goals/implyGoal.hh"
 #include "core/domain/problem.hh"
-#include "input/papi.hh"
 
 ImplyGoal::ImplyGoal(Engine * e, const ImplyGoal * o) 
     : SessionObject(e), Goal(e, o) 

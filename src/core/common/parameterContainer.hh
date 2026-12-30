@@ -6,7 +6,6 @@
 #include <string>
 #include "core/common/variablesymbol.hh"
 #include "core/common/constantsymbol.hh"
-#include "input/papi.hh"
 #include "core/undo/undoChangeValue.hh"
 #include "output/xmlwriter.hh"
 

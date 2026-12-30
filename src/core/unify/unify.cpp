@@ -1,6 +1,5 @@
 #include "core/unify/unify.hh"
 #include "core/unify/unifier.hh"
-#include "input/papi.hh"
 #include "core/common/variablesymbol.hh"
 #include "core/common/constantsymbol.hh"
 #include "core/domain/domain.hh"

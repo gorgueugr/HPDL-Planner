@@ -1,6 +1,5 @@
 #include "core/lang/goals/comparationGoal.hh"
 #include "core/lang/function.hh"
-#include "input/papi.hh"
 #include "core/domain/problem.hh"
 #include "core/lang/fluentLiteral.hh"
 #include <sstream>

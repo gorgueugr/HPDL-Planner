@@ -1,4 +1,5 @@
 #include "core/lang/axiom.hh"
+#include "input/papi.hh"
 
 extern bool PRINT_NUMBERTYPE;
 extern bool PRINT_OBJECTTYPE;

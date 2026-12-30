@@ -2,7 +2,6 @@
 #include <iostream>
 #include <sstream>
 #include "core/unify/unifier.hh"
-#include "input/papi.hh"
 #include "core/domain/domain.hh"
 #include "core/common/constants.hh"
 

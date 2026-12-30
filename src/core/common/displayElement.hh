@@ -4,7 +4,6 @@
 #include <vector>
 #include "core/common/term.hh"
 #include "core/common/termTable.hh"
-#include "input/papi.hh"
 #include "core/lang/goals/goal.hh"
 
 using namespace std;

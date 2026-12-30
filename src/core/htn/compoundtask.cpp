@@ -4,6 +4,7 @@
 #include "core/planner/plan.hh"
 #include "core/common/constants.hh"
 #include "core/lang/textTag.hh"
+#include "input/papi.hh"
 
 extern bool PRINT_NUMBERTYPE;
 extern bool PRINT_OBJECTTYPE;

@@ -10,9 +10,6 @@ char ver_str[] = ""
 "\nSiadex Planner\nOscar García, Luis Castillo, Juan Fdez-Olivares\n\n"
 "Parsing process: Ignacio Vellido\n";
 
-// Array for doing temporal transformations.
-int TU_Transform[6] = {1,60,3600,86400,31536000,60};
-
 extern int yyparse(Engine * engine, PAPI * papi);
 
 // the object that contains the lexer (used by the generated grammar)
@@ -296,25 +293,5 @@ void PAPI::setTStart(time_t t){
     problem->FLAG_TIME_START = t;
     else
     domain->FLAG_TIME_START = t;
-};
-
-string TimeUnit2String(const TimeUnit t){
-    switch(t){
-    case TU_MINUTES:
-        return "minutes";
-    case TU_HOURS:
-        return "hours";
-    case TU_SECONDS:
-        return "seconds";
-    case TU_YEARS:
-        return "years";
-    case TU_MONTHS:
-        return "months";
-    case TU_DAYS:
-        return "days";
-    case TU_UNDEFINED:
-        return "minutes";
-    }
-    return "";
 };
 
