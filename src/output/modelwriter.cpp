@@ -13,6 +13,7 @@
  * presentation prints for the task) is a presentation convention looked up
  * here, see PRETTYPRINT_TAG.
  */
+#include <math.h>
 #include "core/common/constants.hh"
 #include "core/common/timeunits.hh"
 #include "core/htn/primitivetask.hh"
