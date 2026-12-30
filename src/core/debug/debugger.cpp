@@ -5,9 +5,9 @@
 #include "core/htn/task.hh"
 #include "core/domain/domain.hh"
 #include "core/domain/problem.hh"
-#include "input/papi.hh"
 #include "core/undo/undoChangeValue.hh"
 #include "core/planner/causalTable.hh"
+#include "core/unify/unify.hh"
 
 /* own line reader (no history, no auto-completion) */
 #include <stdio.h>
@@ -26,8 +26,6 @@ static char * simple_read_line(const char * prompt)
 
 bool FLAG_DEBUG=false;
 Debugger * debugger = 0;
-class Engine;
-extern int yyparse(Engine * engine, class PAPI * papi);
 
 vector<string> autocompletion;
 
@@ -90,13 +88,11 @@ Debugger::Debugger(Engine * e) : SessionObject(e) {
     dotPath = "/usr/bin/dot";
     debugger = this;
     setFReadLine(simple_read_line);
+    command_parser = 0;
 }
 
 Debugger::~Debugger()
 {
-    if(lexer)
-        delete lexer;
-    lexer=0;
     dictionary.clear();
     while(displayList.size() >= 0)
     {
@@ -131,18 +127,17 @@ int Debugger::prompt(Plan * plan)
         this->plan = plan;
         while(!cont && !next && !nexp)
         {
-            if(!lexer)
-                lexer = new MyLexer(0, 0, engine);
-            lexer->switch_streams(preprocessLine(),errStream());
-            yyparse(engine, engine->getAPI());
+            string command = preprocessLine();
+            if(!command_parser)
+                break;
+            command_parser->parseCommand(command, this, engine);
         }
 
     }
     return option;
 }
 
-istream * Debugger::preprocessLine(void){
-    istringstream * out = new istringstream();
+string Debugger::preprocessLine(void){
 
     for(int i=0; i < (int) displayList.size() && enabledDisplays[i]; i++)
     {
@@ -161,8 +156,7 @@ istream * Debugger::preprocessLine(void){
         free(cad);
         cad = 0;
     }
-    out->str(read);
-    return out;
+    return read;
 }
 
 void Debugger::printState(void) const

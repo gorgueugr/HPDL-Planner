@@ -14,6 +14,7 @@
 #include "core/common/termTable.hh"
 #include "bindings/python/pythonWrapper.hh"
 #include "input/papi.hh"
+#include "input/hpdl/debugparser.hh"
 #include "core/domain/problem.hh"
 #include "core/planner/selector.hh"
 #include "core/planner/plan.hh"
@@ -296,6 +297,8 @@ int main(int argc, char *argv[]){
         if(FLAG_DEBUG){
             // initialize the built-in debugger
             debugger = new Debugger(session);
+            // the debugger commands are HPDL syntax: the frontend interprets them
+            debugger->setCommandParser(new HpdlDebugCommandParser());
             if(verbosity == 0)
                 verbosity = 2;
         }
