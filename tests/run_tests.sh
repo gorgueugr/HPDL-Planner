@@ -263,6 +263,63 @@ t_plan_numeric_arith_hddl() {
     got="$(plan -d "$FIX_HDDL/numeric-arith-hddl.hddl" -p "$FIX_HDDL/numeric-arith-hddl-noplan.hddl")"
     lack "hddl: expresion numerica insatisfacible no da plan" "$got" ":action "
 }
+# --------------------------------------------------------------------------
+# Durative actions and timed initial literals (HDDL 2.1)
+# --------------------------------------------------------------------------
+t_plan_durative_hddl() {
+    # :durative-action with :duration (= ?duration 5), a timed condition
+    # (and (at start ...) (over all ...)) and timed effects (at start ...) /
+    # (at end ...): the frontend builds the same PrimitiveTask, duration
+    # constraints, TimeInterval and timed effects as the HPDL grammar, and the
+    # domain becomes temporal (Domain::isTimed via :durative-actions). The plan
+    # carries start/end timestamps and matches the HPDL twin.
+    local hddl hpdl got
+    hddl="$(plan -d "$FIX_HDDL/durative-hddl.hddl" -p "$FIX_HDDL/durative-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/durative.hpdl" -p "$FIX_HPDL/durative-problem.hpdl")"
+    eq "hddl: accion durativa con marcas de tiempo, plan" "$hddl" \
+       "$(cat "$EXP/durative.plan")"
+    eq "hddl: accion durativa coincide con su gemelo HPDL" "$hddl" "$hpdl"
+    got="$(plan -d "$FIX_HDDL/durative-hddl.hddl" -p "$FIX_HDDL/durative-hddl-noplan.hddl")"
+    lack "hddl: (over all ...) insatisfacible no da plan" "$got" ":action "
+    got="$(plan -d "$FIX_HPDL/durative.hpdl" -p "$FIX_HPDL/durative-noplan.hpdl")"
+    lack "hpdl: (over all ...) insatisfacible no da plan" "$got" ":action "
+}
+t_plan_durative_numeric_hddl() {
+    # :duration (= ?duration (f ?x)): the duration expression is a fluent_exp
+    # (FluentLiteral) evaluated by the engine when the action is scheduled.
+    local hddl hpdl
+    hddl="$(plan -d "$FIX_HDDL/durative-numeric-hddl.hddl" -p "$FIX_HDDL/durative-numeric-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/durative-numeric.hpdl" -p "$FIX_HPDL/durative-numeric-problem.hpdl")"
+    eq "hddl: duracion numerica (= ?duration (f ?x)), plan" "$hddl" \
+       "$(cat "$EXP/durative-numeric.plan")"
+    eq "hddl: duracion numerica coincide con su gemelo HPDL" "$hddl" "$hpdl"
+}
+t_plan_timed_initial_hddl() {
+    # (:init (at 5 (p o1))): the timed initial literal is the grammar's timed
+    # init_el (literal with setTime(FluentNumber(5))), and the domain becomes
+    # temporal: the plan can only start at t=5. The predicate `at` of the
+    # corpus ((at package-0 city-loc-1)) is still read as a predicate.
+    local hddl hpdl got
+    hddl="$(plan -d "$FIX_HDDL/timed-initial-hddl.hddl" -p "$FIX_HDDL/timed-initial-hddl-problem.hddl")"
+    hpdl="$(plan -d "$FIX_HPDL/timed-initial.hpdl" -p "$FIX_HPDL/timed-initial-problem.hpdl")"
+    eq "hddl: literal inicial temporal (at 5 ...), plan desde t=5" "$hddl" \
+       "$(cat "$EXP/timed-initial-hddl.plan")"
+    eq "hddl: literal inicial temporal coincide con su gemelo HPDL (between)" "$hddl" "$hpdl"
+    got="$(plan -d "$FIX_HDDL/timed-initial-hddl.hddl" -p "$FIX_HDDL/timed-initial-hddl-noplan.hddl")"
+    lack "hddl: sin el literal inicial temporal no hay plan" "$got" ":action "
+    got="$(plan -d "$FIX_HPDL/timed-initial.hpdl" -p "$FIX_HPDL/timed-initial-noplan.hpdl")"
+    lack "hpdl: sin el literal inicial temporal no hay plan" "$got" ":action "
+    got="$(plan -d "$FIX_HDDL/timed-initial-hddl.hddl" -p "$FIX_HDDL/timed-initial-late-hddl-problem.hddl")"
+    lack "hddl: literal inicial temporal negado no da plan" "$got" ":action "
+}
+t_hddl_durative_section_read() {
+    # :durative-action is a section the frontend reads: it must not warn
+    # `seccion del dominio no soportada, se omite`.
+    local out
+    out="$(run -d "$FIX_HDDL/durative-hddl.hddl" -p "$FIX_HDDL/durative-hddl-problem.hddl")"
+    lack "hddl: :durative-action ya no avisa como seccion no soportada" "$out" \
+         "seccion del dominio no soportada, se omite: (:durative-action"
+}
 t_plan_hddl_constraints() {
     # The method :constraints are a conjunct of the method precondition; on
     # (t o1 o2) the constraint (not (= ?x ?y)) holds and the plan exists.
@@ -347,6 +404,27 @@ t_hddl_ordering_problem_single() {
     eq "hddl: :ordering del :htn (< s2 s1) sin and ordena las tareas" \
        "$prefix" "$(cat "$EXP/ordering-hddl.plan")"
     lack "hddl: :ordering del :htn bloquea el plan invertido" "$blocked" ":action "
+}
+t_hddl_ordering_empty_no_warn() {
+    # An empty :ordering — `()` in a method or in the problem's :htn (the HDDL
+    # 2.1 corpus writes `:ordering ( ) :constraints ( )`), or `(and)` with no
+    # relations — is an empty order: no link, and no `:ordering con forma
+    # desconocida` warning. The plan is the one of the unordered network. A
+    # malformed :ordering still warns (covered separately by
+    # hddl_ordering_bad_shape_warns).
+    local out got
+    out="$(run -d "$FIX_HDDL/ordering-empty-hddl.hddl" -p "$FIX_HDDL/ordering-empty-hddl-problem.hddl")"
+    lack "hddl: :ordering () en el metodo y en el :htn no avisa" "$out" \
+         ":ordering con forma desconocida"
+    got="$(plan -d "$FIX_HDDL/ordering-empty-hddl.hddl" -p "$FIX_HDDL/ordering-empty-hddl-problem.hddl")"
+    eq "hddl: :ordering () da el plan de la red sin ordenar" "$got" \
+       "$(cat "$EXP/ordering-hddl.plan")"
+    out="$(run -d "$FIX_HDDL/ordering-empty-hddl.hddl" -p "$FIX_HDDL/ordering-empty-hddl-and-problem.hddl")"
+    lack "hddl: :ordering (and) sin relaciones no avisa" "$out" \
+         ":ordering con forma desconocida"
+    got="$(plan -d "$FIX_HDDL/ordering-empty-hddl.hddl" -p "$FIX_HDDL/ordering-empty-hddl-and-problem.hddl")"
+    eq "hddl: :ordering (and) sin relaciones da el mismo plan" "$got" \
+       "$(cat "$EXP/ordering-hddl.plan")"
 }
 t_hddl_ordering_bad_shape_warns() {
     # An ordering child that is not a relation, and an :ordering value that is
@@ -982,12 +1060,13 @@ plan_hddl plan_hddl_const plan_goal_hddl plan_hddl_constraints lack_hddl_constra
 plan_goal_or lack_goal_or plan_goal_exists lack_goal_exists
 plan_goal_check lack_goal_check goal_unsupported_error
 plan_numeric_hddl plan_numeric_arith_hddl
+plan_durative_hddl plan_durative_numeric_hddl plan_timed_initial_hddl hddl_durative_section_read
 plan_derived_hddl hddl_derived_undeclared plan_derived_numeric_hddl
 hddl_unknown_domain_section_warns
 plan_hddl_constraint_typeof lack_hddl_constraint_typeof plan_hddl_ordering_angle lack_hddl_ordering_angle
 hddl_ordering_forms plan_hddl_ordering_single_angle lack_hddl_ordering_single_angle
 plan_hddl_ordering_single_prefix lack_hddl_ordering_single_prefix hddl_ordering_problem_single
-hddl_ordering_bad_shape_warns hddl_constraint_boolean hddl_htn_constraints hddl_constraint_unsupported_warns
+hddl_ordering_empty_no_warn hddl_ordering_bad_shape_warns hddl_constraint_boolean hddl_htn_constraints hddl_constraint_unsupported_warns
 boolean_negation_engine
 plan_hddl_when_effect hddl_when_effect_without_requirement plan_hddl_forall_effect hddl_nested_effects
 hddl_method_effect_warns hddl_unknown_fields_warn hddl_both_subtasks_error
