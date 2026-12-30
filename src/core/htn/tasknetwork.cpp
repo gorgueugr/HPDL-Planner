@@ -615,74 +615,6 @@ void TaskNetwork::undoReplace(int oldsize,
 }
 ;
 
-void TaskNetwork::print(ostream * out, int nindent) {
-
-    int i;
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-
-
-    //We initialise the global variables needed for the printing
-    writed = new bool[succ.size()];
-    for (i = 0; i < (int) succ.size(); i++)
-        writed[i] = false;
-
-    rightKey = new bool[succ.size() + 1];
-    for (i = 0; i < (int) succ.size() + 1; i++)
-        rightKey[i] = false;
-
-    leftKey = new bool[succ.size() + 1];
-    for (i = 0; i < (int) succ.size() + 1; i++)
-        leftKey[i] = false;
-
-    string stabs(nindent, ' ');
-
-    //Save the old values
-    PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-    PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-    PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-    //Set the new values
-    PRINT_NUMBERTYPE = false;
-
-    *out << stabs << ":tasks (" << endl;
-    print(out, 0, nindent + NINDENT);
-    *out << stabs << ")" << endl;
-
-    //Restore the previous values
-    PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-    PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-    PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-
-    delete writed;
-}
-
-void TaskNetwork::printDebug(ostream * out) const {
-
-    vector<int> identity(tasklist.size());
-    for (size_t j = 0; j < identity.size(); j++)
-        identity[j] = (int) j;
-    printDebug(out, identity);
-}
-
-void TaskNetwork::printDebug(ostream * out, const vector<int> & printedIds) const {
-
-    *out << "Lista de tareas: " << endl;
-    int n = (int) printedIds.size();
-    vector<int> inverse(n);
-    for (int j = 0; j < n; j++) {
-        if (printedIds[j] >= 0 && printedIds[j] < n)
-            inverse[printedIds[j]] = j;
-    }
-    for (int j = 0; j != n; j++) {
-        int t = inverse[j];
-        *out << "[" << j << "] ";
-        if (invalid[t])
-            *out << "<i> ";
-        tasklist[t]->printHead(out);
-    }
-
-}
-
 void TaskNetwork::collectPrintOrder(vector<int> & order, vector<char> & seen, int tid) const {
     if (tid < 0 || tid >= (int) succ.size())
         return;
@@ -779,110 +711,6 @@ bool TaskNetwork::allFathersPrinted(int tid) const {
     return r;
 }
 
-void TaskNetwork::printArc(ostream *out, int origin, int destiny, int nindent) {
-
-    int i;
-    vector<int> convergence_nodes;
-    string stabs(nindent, ' ');
-
-    // ///// RIGHT PARENTHESES (To close parallel branches)///////
-    if (pred[destiny]->size() > 1)
-        *out << ")";
-
-    // //////////////////////// RIGHT BRACKET //////////////////////////////////////
-    //If the destination task has more than one father  we close the parallel branch
-    // with a parenthesis
-    if (pred[destiny]->size() > 1) {
-        //If all the fathers have already been written we close the parallel
-        //branches with a bracket
-        if (allFathersPrinted(destiny)) {
-            *out << endl << stabs << "]" << endl << stabs;
-            rightKey[destiny] = true;
-        }
-    }
-
-    // ///// LEFT PARENTHESES (To open parallel branches)///////
-    int numParalel = 0;
-    int numOpenedParalel = 0;
-    if (succ[origin]->size() > 1) {
-        // We look for the convergence nodes
-        convergence_nodes = getConvergenceNodes(destiny, succ.size());
-        for (i = 0; i < (int) convergence_nodes.size(); i++) {
-            //If it is the first child of the parallel branch a bracket is printed
-            numParalel++;
-            if (!leftKey[convergence_nodes[i]]) {
-                numOpenedParalel++;
-            }
-        }
-    }
-    if (numOpenedParalel < numParalel)
-        *out << endl << stabs << "(";
-
-    // ///////////////////// LEFT BRACKET ///////////////////////////////////////
-    //If the task contains convergent successors we open the parenthesis
-    //for all those convergent successors for which a bracket has not
-    //been opened.
-    if (succ[origin]->size() > 1) {
-        // We look for the convergence nodes
-        for (i = 0; i < (int) convergence_nodes.size(); i++) {
-            //If it is the first child of the parallel branch a bracket is printed
-            if (!leftKey[convergence_nodes[i]]) {
-                *out << endl << stabs << "[ (";
-                leftKey[convergence_nodes[i]] = true;
-            }
-        }
-    }
-
-}
-
-void TaskNetwork::print(ostream * out, int tid, int nindent) {
-
-    intvit e, i;
-
-    const vector<TCTR> * v;
-
-    if (tid < (int) succ.size()) { // If we have not reached the end
-
-        //We print the node if all its fathers have been printed or if it is the root node
-        if ((!writed[tid] && allFathersPrinted(tid)) || tid == 0) {
-            v = getTConstraints(tid - 1);
-            if (!v->empty())
-                *out << "(";
-            if (!v->empty())
-                for_each(v->begin(), v->end(), PrintCT(out, 1));
-
-            //Base case: we print the task
-            if (tid > 0) {
-                if (inmediate[tid - 1])
-                    *out << "!";
-                if (backtracking[tid - 1])
-                    *out << "(bt) " << endl;
-            }
-            if (tid != 0) {
-                tasklist[tid - 1]->print(out, nindent); // We subtract one since the node 0 we receive is a fictitious root
-            }
-            if (!v->empty())
-                *out << ")";
-
-            writed[tid] = true; // We mark the node we have just printed as printed
-
-
-            //We print the arcs and the children
-            e = succ[tid]->end();
-            for (i = succ[tid]->begin(); i != e; i++) {
-                printArc(out, tid, *i, nindent);
-                if ((*i) != 0) {
-                    //We print the arc going from the father to the child (from 'tid' to 'i')
-                    //We print the child 'i'
-                    print(out, *i, nindent);
-                }
-            }
-
-        }
-    }
-
-}
-
 
 void TaskNetwork::toxml(XmlWriter * writer, bool primitives, bool compound,
         bool inlines) const {
@@ -905,45 +733,6 @@ void TaskNetwork::toxml(XmlWriter * writer, bool primitives, bool compound,
 
     // close of the tasks tag
     writer->endTag();
-}
-
-void TaskNetwork::printAgenda(ostream * out, int nindent, const vector<pair<
-        int, bool> > * agenda) const {
-    string stabs(nindent, ' ');
-    vector<pair<int, bool> >::const_iterator i, e;
-    bool printed;
-
-    *out << "Succesors:" << endl;
-    printTable(out, &(succ));
-
-    *out << "Task list: " << endl;
-    for (int j = 0; j != (int) tasklist.size(); j++) {
-        *out << "[" << j+1 << "] ";
-        printed = false;
-        if (invalid[j]) {
-            *out << "(closed)     ";
-            printed = true;
-        } else {
-            e = agenda->end();
-            for (i = agenda->begin(); i != e && !printed; i++) {
-                if ((*i).first == j) {
-                    printed = true;
-                    *out << "(agenda)";
-                    if ((*i).second)
-                        *out << "(bt) ";
-                    else
-                        *out << "     ";
-                }
-            }
-        }
-
-        if (!printed) {
-            *out << "(pending)    ";
-        }
-
-        tasklist[j]->printHead(out);
-    }
-
 }
 
 
@@ -990,17 +779,6 @@ void TaskNetwork::renameVars(Unifier * u, VUndo * undo) {
     for (k = tasklist.begin(); k != e; k++)
         (*k)->renameVars(u, undo);
     for_each(tconstraints.begin(), tconstraints.end(), RVCT(u, undo));
-}
-
-void TaskNetwork::printTable(ostream * out, const vector<vector<int> *> * v) {
-    int c = 0;
-    for (intvvcit i = v->begin(); i != v->end(); i++, c++) {
-        *out << "[" << c << "] ";
-        for (intvcit j = (*i)->begin(); j != (*i)->end(); j++) {
-            *out << (*j) << " ";
-        }
-        *out << endl;
-    }
 }
 
 struct NotWellDefined {

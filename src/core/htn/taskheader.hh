@@ -64,16 +64,7 @@ public:
     */
     bool isInlineTask() const;
 
-    virtual void printHead(ostream * os) const {
-        if (isInlineTask()) {
-            // the line an inline primitive prints (PrimitiveTask::printHead)
-            *os << ":action (:inline)" << endl;
-            return;
-        }
-        *os << ":unexpanded ";
-        print(os);
-    }
-    ;
+    virtual void printHead(ostream * os) const;
 
     virtual pkey getTermId(const char * name) const;
 

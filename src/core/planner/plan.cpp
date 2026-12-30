@@ -2735,69 +2735,6 @@ void Plan::restoreTCN(StackNode * context) {
 }
 ;
 
-// -----------------------------------------------------------------------------
-template<class T, class TN>
-struct SPrintPlan {
-    SPrintPlan(ostream * os, const TN * tn, vector<pair<int, int> > * sched,
-            vector<pair<time_t, time_t> > * schedt) {
-        this->os = os;
-        this->tn = tn;
-        this->sched = sched;
-        this->schedt = schedt;
-    }
-    ;
-
-    void operator()(long t) const {
-        const T * e = tn->getTask(t);
-        if (e->isPrimitiveTask() && !((PrimitiveTask *) e)->getInline()) {
-            if (sched) {
-                pair<unsigned int, unsigned int> tpoints =
-                    ((PrimitiveTask *) e)->getTPoints();
-                ((PrimitiveTask *) e)->prettyPrint(os, tpoints, sched);
-            } else if (schedt) {
-                pair<unsigned int, unsigned int> tpoints =
-                    ((PrimitiveTask *) e)->getTPoints();
-                ((PrimitiveTask *) e)->prettyPrint(os, tpoints, schedt);
-            } else
-                ((PrimitiveTask *) e)->prettyPrintNoDur(os);
-            *os << endl;
-        }
-    }
-    ;
-
-    ostream * os;
-    const TN * tn;
-    vector<pair<int, int> > * sched;
-    vector<pair<time_t, time_t> > * schedt;
-};
-
-void Plan::printPlan(ostream * os) {
-    if (hasPlan()) {
-        if (domain->isTimed()) {
-            if (!problem->FLAG_TIME_START || problem->FLAG_TIME_UNIT
-                    == TU_UNDEFINED) {
-                vector<pair<int, int> > v;
-#ifdef __tcnm3
-                stp->ResetSchedule();
-#endif
-                stp->Schedule(v);
-                for_each(plan.begin(), plan.end(),
-                        SPrintPlan<Task, TaskNetwork> (os, tasknetwork, &v, 0));
-            } else {
-                if (!schedule)
-                    calculateSchedule();
-                for_each(plan.begin(), plan.end(),
-                        SPrintPlan<Task, TaskNetwork> (os, tasknetwork, 0,
-                            schedule));
-            }
-        } else {
-            for_each(plan.begin(), plan.end(), SPrintPlan<Task, TaskNetwork> (
-                        os, tasknetwork, 0, 0));
-        }
-    }
-}
-;
-
 // ----------------------------------------------------------------------------
 
 

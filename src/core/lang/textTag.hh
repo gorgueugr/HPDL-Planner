@@ -10,19 +10,12 @@ class Engine;
 using namespace std;
 
 /**
- * Name of the presentation metatag: a `TextTag` whose value is the template
- * the presentation layer (output/planwriter) prints for the element, instead
- * of the generic HPDL rendering. It is model annotation data, not syntax of
- * any input language: the frontends only store whatever tags the domain
- * declares in `:metatags`.
- **/
-#define PRETTYPRINT_TAG "prettyprint"
-
-/**
  * This class implements a meta-property that contains a text string.
  * The text is already in the `$n` substitution form the presentation layer
  * expands; the HPDL `?variable` interpretation is done by the frontend
- * (input/hpdl/texttag.hh, processTextTag).
+ * (input/hpdl/texttag.hh, processTextTag). The name of the tag the
+ * presentation layer looks up (the template to print for a task) lives in
+ * the output writer (output/modelwriter.cpp).
  **/
 class TextTag : public Tag{
     public:
