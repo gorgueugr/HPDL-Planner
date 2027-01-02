@@ -14,7 +14,7 @@
 #include "core/lang/effects/timeLineLitEffect.hh"
 #include "core/undo/undoARLiteralState.hh"
 #include "output/xmlwriter.hh"
-#include "core/planner/search/dfssearch.hh"
+#include "core/planner/search/dfs/dfssearch.hh"
 #include "core/planner/search/frontier.hh"
 #include "core/planner/search/heuristic.hh"
 #include "core/planner/search/searchconfig.hh"

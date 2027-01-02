@@ -1,0 +1,4 @@
+(define (problem bfs-shallow-problem)
+  (:domain bfs-shallow)
+  (:init (ready))
+  (:tasks-goal :tasks (do-it)))

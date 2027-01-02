@@ -16,7 +16,9 @@ class Plan;
  * or unification to try) is not part of this port: that is the Selector.
  *
  * Adapters:
- *  - DepthFirstSearch : the historical SIADEX search (default, dfssearch.hh)
+ *  - DepthFirstSearch : the historical SIADEX search (default, dfs/dfssearch.hh)
+ *  - BreadthFirstSearch : shallowest plan first (bfs/bfssearch.hh)
+ *  - IterativeDeepeningSearch : depth-limited DFS passes, deepest bound grows (ids/idssearch.hh)
  */
 class SearchStrategy {
     public:

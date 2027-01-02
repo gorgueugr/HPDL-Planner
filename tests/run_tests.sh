@@ -1035,7 +1035,48 @@ t_search_desconocida() {
         ok "search: nombre desconocido no escribe fichero de plan"
     fi
     out="$({ "$BIN" --search list 2>&1; } | tr -d '\r')"
-    has "search: --search list lista las estrategias" "$out" "Available search strategies: dfs"
+    has "search: --search list lista las estrategias" "$out" "Available search strategies: dfs bfs ids"
+}
+# BFS (--search bfs): it returns the shallowest plan. The blocks fixture must
+# give the same plan as DFS; the bfs-shallow fixture has two methods, the
+# first one (chosen by DFS) takes two actions and the second one a single
+# action, so DFS returns (step1 step2) and BFS returns (short).
+t_search_bfs() {
+    local got
+    got="$(plan --seed 1 --search bfs -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: --search bfs da el plan de blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 1 --search bfs -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: --search bfs devuelve el plan mas superficial" "$got" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    got="$(plan --seed 1 --search dfs -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: dfs explora primero el metodo largo" "$got" \
+       "$(cat "$EXP/bfs-shallow-dfs.plan")"
+}
+# IDS (--search ids): iterative deepening DFS, also shallowest-first and with
+# DFS memory. It must return the short method on bfs-shallow, the same blocks
+# plan, honour --depth_limit as the deepest bound (limit 1 cannot expand past
+# the root) and terminate with no plan on an unsolvable tree (ciclo).
+t_search_ids() {
+    local got
+    got="$(plan --seed 1 --search ids -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: --search ids da el plan de blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 1 --search ids -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: --search ids devuelve el plan mas superficial" "$got" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    got="$(plan --seed 1 --search ids --depth_limit 1 \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: ids respeta --depth_limit como cota maxima" "$got" ""
+    got="$(plan --seed 1 --search ids -d "$FIX_HPDL/ciclo.hpdl" \
+        -p "$FIX_HPDL/ciclo-problem.hpdl")"
+    eq "search: ids termina sin plan en un arbol sin solucion" "$got" ""
 }
 
 # --------------------------------------------------------------------------
@@ -1067,7 +1108,8 @@ t_sin_python2() {
 t_layout() {
     local missing="" d
     # the core (hexagon): everything the engine needs, without I/O
-    for d in common lang lang/goals lang/effects htn domain planner planner/search constraints unify undo \
+    for d in common lang lang/goals lang/effects htn domain planner planner/search \
+             planner/search/dfs planner/search/bfs planner/search/ids constraints unify undo \
              engine debug; do
         [ -d "$ROOT/src/core/$d" ] || missing="$missing src/core/$d"
     done
@@ -1081,7 +1123,11 @@ t_layout() {
              output/xmlwriter.hh output/xmlwriter.cpp \
              core/lang/textTag.hh core/lang/textTag.cpp \
              core/planner/search/searchstrategy.hh core/planner/search/searchstrategy.cpp \
-             core/planner/search/dfssearch.hh core/planner/search/dfssearch.cpp \
+             core/planner/search/dfs/dfssearch.hh core/planner/search/dfs/dfssearch.cpp \
+             core/planner/search/dfs/dfspass.hh core/planner/search/dfs/dfspass.cpp \
+             core/planner/search/bfs/bfssearch.hh core/planner/search/bfs/bfssearch.cpp \
+             core/planner/search/ids/idssearch.hh core/planner/search/ids/idssearch.cpp \
+             core/planner/search/agendaprep.hh core/planner/search/agendaprep.cpp \
              core/planner/search/frontier.hh core/planner/search/frontier.cpp \
              core/planner/search/heuristic.hh core/planner/search/heuristic.cpp \
              core/planner/search/searchconfig.hh core/planner/search/planaccess.hh \
@@ -1222,7 +1268,7 @@ plan_hddl_types_multi lack_hddl_types_multi
 plan_hddl_htn_goal lack_hddl_htn_goal
 plan_iteracion plan_over_all plan_over_all_and ciclo_sin_avance parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
 salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl format_output format_output_repeat format_output_order
-panda_valida search_dfs_por_defecto search_desconocida includes_resueltos gramatica_sincronizada
+panda_valida search_dfs_por_defecto search_desconocida search_bfs search_ids includes_resueltos gramatica_sincronizada
 sin_python2 layout sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
 sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto plan_undo_readd plan_method_no_subtasks plan_dup_agenda tree_numbering"
 

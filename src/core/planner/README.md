@@ -17,19 +17,19 @@ policy at the four backtracking points. The search algorithm is plugged in from
 | `causal.hh/.cpp` | `Causal` | A causal link between a producer effect and a consumer literal (`Protection`). |
 | `causalTable.hh/.cpp` | `CausalTable` | Double hash table of causal links per task (produced/consumed). |
 | `selector.hh/.cpp` | `Selector` | Branching policy: `selectFromAgenda`, `selectTask`, `selectMethod`, `selectUnification` (default returns constants; subclass to change). |
-| `search/` | ports | Search algorithm (`SearchStrategy` + `DepthFirstSearch`), `Frontier`, `Heuristic`, `SearchConfig`, `PlanSearchAccess`. |
+| `search/` | ports | Search ports (`SearchStrategy`, `Frontier`, `Heuristic`, `SearchConfig`, `PlanSearchAccess`, `prepareAgenda`) and one folder per algorithm: `dfs/` (`DepthFirstSearch`), `bfs/` (`BreadthFirstSearch`), `ids/` (`IterativeDeepeningSearch`). |
 
 ## Key points
 
 - `Plan` is owned by `Engine::createPlan()` and is the sole friend of
   `PlanSearchAccess`, which exposes the few internals the DFS adapter needs
   (`stack`, `stack_copy`, `tasknetwork`, `domain`, `stp`, `nodeCounter`,
-  `expand`, `startTime`).
+  `expand`, `startTime`, and `restart` for replaying a BFS path from the root).
 - `Plan` owns the injected strategy/frontier/heuristic (setter deletes the
   previous, destructor frees, `0` releases); `setSelector` is **non-owning** —
   do not confuse the two ownership rules.
 - `Selector` is **not** the search algorithm: it is the branching policy inside
-  one context. New algorithms go in `search/`.
+  one context. New algorithms go in `search/<name>/`.
 - `FLAG_*` fields on `Plan` are the historical CLI limits
   (`FLAG_EXPANSIONS_LIMIT`, `FLAG_DEPTH_LIMIT`, `FLAG_TLIMIT`, `FLAG_VERBOSE`,
   `FLAG_TREE`); `SearchConfig` is the value-object seam that copies them.
@@ -38,7 +38,7 @@ policy at the four backtracking points. The search algorithm is plugged in from
 
 ## Adding here
 
-- New search algorithm → `search/` (see its README).
+- New search algorithm → a folder for it in `search/` (see its README).
 - New branching policy → subclass `Selector` and hand it to `Plan`.
 - New planner-state metric → collect it in `Plan` and expose it through
   `PlanStatistics` (`src/output/planwriter.hh`).

@@ -52,6 +52,18 @@ class PlanSearchAccess {
 
         /** Search start clock used by FLAG_TLIMIT (Plan::TSTART). */
         static clock_t startTime(Plan * plan);
+
+        /**
+         * Rewinds the search to the initial plan state: every active context
+         * is undone (deepest first) and released, and the state, task network,
+         * temporal network and root context are rebuilt from the problem, as
+         * Plan::init()/solve() do before the strategy starts. Counters and
+         * timers are kept so limits and statistics cover the whole search.
+         *
+         * A stateful strategy with an open list (BreadthFirstSearch) uses it
+         * to replay a frontier path from the root.
+         */
+        static void restart(Plan * plan);
 };
 
 #endif

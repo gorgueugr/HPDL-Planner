@@ -138,7 +138,7 @@ if(HPDL_BUILD_TESTS)
     rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
     salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl
     format_output format_output_repeat
-    format_output_order panda_valida search_dfs_por_defecto search_desconocida
+    format_output_order panda_valida search_dfs_por_defecto search_desconocida search_bfs search_ids
     includes_resueltos gramatica_sincronizada sin_python2 layout
     sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
     sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto plan_undo_readd plan_method_no_subtasks plan_dup_agenda tree_numbering)
