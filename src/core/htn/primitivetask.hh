@@ -11,10 +11,6 @@
 
 using namespace std;
 
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 class State;
 
 enum TComparator {EQ_DUR,LEQ_DUR,GEQ_DUR,LESS_DUR,GRE_DUR,EQ_START,LEQ_START,GEQ_START,LESS_START,GRE_START,EQ_END,LEQ_END,GEQ_END,GRE_END,LESS_END};
@@ -55,7 +51,7 @@ class PrimitiveTask: public Task
         @brief Prints the object content to the standard output.
         @param os an output stream, the standard output by default.
         */
-        virtual void print(ostream * os, int intent=0) const;
+        virtual void print(ostream * os, int intent=0, const PrintOptions & opts = PrintOptions()) const;
 
         virtual void vcprint(ostream * os, int indent=0) const {print(os,indent);};
 
@@ -211,108 +207,97 @@ struct DeleteVCT
 
 struct PrintCT
 {
-    PrintCT(ostream * os, int ind) :s(ind,' ') {this->os = os;};
+    PrintCT(ostream * os, int ind, const PrintOptions & o = PrintOptions()) :s(ind,' ') {this->os = os; this->opts = o;};
     void operator()(const TCTR & e)
     {
-
-        bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-
-        //We save the old values
-        PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-        PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-        PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-
-        //We set the new values
-        PRINT_NUMBERTYPE = false;
-        PRINT_OBJECTTYPE = false;
-        PRINT_DEFINEDTYPES = false;
+        // the duration/start/end expressions print plain (as they always did)
+        PrintOptions sub = opts;
+        sub.numberType = false;
+        sub.objectType = false;
+        sub.definedTypes = false;
 
         switch (e.first){
         case LEQ_DUR:
                 *os << s << "(<= ?duration ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case LESS_DUR:
                 *os << s << "(< ?duration ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case GRE_DUR:
                 *os << s << "(> ?duration ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case EQ_DUR:
                 *os << s << "(= ?duration ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case GEQ_DUR:
                 *os << s << "(>= ?duration ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case LEQ_START:
                 *os << s << "(<= ?start ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case LESS_START:
                 *os << s << "(< ?start ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case GRE_START:
                 *os << s << "(> ?start ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case EQ_START:
                 *os << s << "(= ?start";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case GEQ_START:
                 *os << s << "(>= ?start ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case LEQ_END:
                 *os << s << "(<= ?end ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case EQ_END:
                 *os << s << "(= ?end ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case GEQ_END:
                 *os << s << "(>= ?end ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case GRE_END:
                 *os << s << "(> ?end ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         case LESS_END:
                 *os << s << "(< ?end ";
-                e.second->printEvaluable(os,0);
+                e.second->printEvaluable(os,0,sub);
                 *os << ")" << endl;
                 break;
         }
 
-        //We restore the previous values
-        PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-        PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-        PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-
         };
     ostream * os;
     string s;
+    PrintOptions opts;
 };
 
 struct RVCT

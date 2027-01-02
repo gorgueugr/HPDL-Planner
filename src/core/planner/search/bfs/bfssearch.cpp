@@ -26,6 +26,7 @@
 #include "core/planner/search/heuristic.hh"
 #include "core/planner/search/statefingerprint.hh"
 #include "core/planner/plan.hh"
+#include "core/planner/treeprinter.hh"
 #include "core/planner/stacknode.hh"
 #include "core/domain/domain.hh"
 #include "core/htn/tasknetwork.hh"
@@ -62,11 +63,10 @@ bool BreadthFirstSearch::search(Plan * plan)
 
     // Root task IDs, in the order the decomposition tree expands them
     if (FLAG_TREE) {
-        *plan->errStream() << "Root:";
-        const vector<int> & roots = plan->getRootOrder();
-        for (size_t j = 0; j != roots.size(); j++) {
-            *plan->errStream() << roots[j] << "-";
-        }
+        TreePrinter * treeprinter = plan->getEngine()
+            ? plan->getEngine()->getTreePrinter() : 0;
+        if (treeprinter)
+            treeprinter->printRoot(plan->errStream(), plan->getRootOrder());
     }
 
     // True when a search limit is reached; the same messages as the DFS loop.

@@ -6,8 +6,8 @@
 #include <iostream>
 #include <unordered_map>
 #include <ctype.h>
-#include "input/hpdl/MyLexer.hh"
 #include "core/common/constants.hh"
+#include "core/debug/commandparser.hh"
 #include "core/common/displayElement.hh"
 #include "core/planner/state.hh"
 #include "core/htn/tasknetwork.hh"
@@ -121,6 +121,12 @@ class Debugger: public Selector, public SessionObject
 	void setFReadLine(char * (* fptr) (const char *)){read_line = fptr;};
 
 	/**
+	 * Installs the interpreter of the commands typed at the prompt (the
+	 * syntax of the commands is a port; see core/debug/commandparser.hh).
+	 */
+	void setCommandParser(DebugCommandParser * p){command_parser = p;};
+
+	/**
 	 * Sets the list of options that the user can select from the console.
 	 */
 	inline void setOptions(const vector<string> * tmp) {options = tmp;};
@@ -149,7 +155,10 @@ class Debugger: public Selector, public SessionObject
         /*
             Management of the user input
         */
-        istream * preprocessLine(void);
+        string preprocessLine(void);
+
+        /** Port that parses the command typed by the user (0 = no prompt). */
+        DebugCommandParser * command_parser;
 
         vector<DisplayElement *> displayList;
         vector<DisplayElement *> breakpointList;

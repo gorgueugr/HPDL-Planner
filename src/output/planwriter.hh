@@ -3,38 +3,15 @@
 
 #include <ostream>
 #include <string>
+// PlanStatistics lives in core (core/planner/planstatistics.hh): it is the
+// second half of the PlanWriter input and Plan::getStatistics returns it.
+#include "core/planner/planstatistics.hh"
+#include "core/planner/treeprinter.hh"
 
 class Plan;
-
-/**
- * Snapshot of the statistics the planner collects for a solved plan.
- *
- * The struct is the second half of the PlanWriter input: it carries what the
- * planner knows about the search, already extracted from Plan so that a writer
- * does not need to reach into planner internals.
- */
-struct PlanStatistics {
-    int primitives;
-    int inlines;
-    long long planning_ticks;
-    int nodes;
-    int expansions;
-    int inferences;
-    double planning_time_seconds;
-    int iterations;
-    int generated;
-    int expanded;
-    int frontier_peak;
-    int closed;
-    int pruned;
-};
-
-/** Default-initialised so writers can rely on every field. */
-inline PlanStatistics emptyPlanStatistics(void)
-{
-    PlanStatistics s = {};
-    return s;
-}
+class Method;
+class StackNode;
+class TaskNetwork;
 
 /**
  * Output port: renders a solved plan (plus its statistics) on a stream.
@@ -92,5 +69,17 @@ class JsonPlanWriter : public PlanWriter {
         virtual const char * name(void) const { return "json"; }
 };
 
+
+/**
+ * Adapter of the TreePrinter port: the `-t` decomposition tree trace (see
+ * core/planner/treeprinter.hh and output/treewriter.cpp).
+ */
+class TreePlanWriter : public TreePrinter {
+    public:
+        virtual void printRoot(std::ostream * os, const std::vector<int> & roots) const;
+        virtual void printNode(std::ostream * os, int printedId, const Method * method) const;
+        virtual void printExpansion(std::ostream * os, const std::vector<StackNode *> & stack,
+                                    const std::vector<int> & printed, const TaskNetwork * tasknetwork) const;
+};
 
 #endif

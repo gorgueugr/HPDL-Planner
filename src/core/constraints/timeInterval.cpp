@@ -44,7 +44,7 @@ TimeInterval * TimeInterval::clone(void) const {
     return new TimeInterval(engine, this);
 };
 
-void TimeInterval::print(ostream * os, int nindent) const{
+void TimeInterval::print(ostream * os, int nindent, const PrintOptions & opts) const{
     string s(nindent,' ');
 
     if(!start && !end){
@@ -63,7 +63,7 @@ void TimeInterval::print(ostream * os, int nindent) const{
 	    }
 	}
 	*os << s << "at ";
-	start->printEvaluable(os,0);
+	start->printEvaluable(os,0,opts);
 	return;
     }
     
@@ -76,8 +76,8 @@ void TimeInterval::print(ostream * os, int nindent) const{
     if(!start)
 	*os << " at start";
     else
-	start->printEvaluable(os,1);
-    end->printEvaluable(os,1);
+	start->printEvaluable(os,1,opts);
+    end->printEvaluable(os,1,opts);
 };
 
 void TimeInterval::toxml(XmlWriter * writer) const{

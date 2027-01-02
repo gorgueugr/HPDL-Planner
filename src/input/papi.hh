@@ -12,6 +12,9 @@
 #include <assert.h>
 #include <vector>
 #include "core/unify/unify.hh"
+#include "core/common/timeunits.hh"
+#include "core/engine/axiomevaluator.hh"
+#include "core/engine/modelparser.hh"
 #include "bindings/python/pythonWrapper.hh"
 #include "input/hddl/hddl.hh"
 #include "input/modelloader.hh"
@@ -25,13 +28,8 @@ using namespace std;
 ifstream * openfile(const char * fileName);
 ofstream * openwfile(const char * fileName);
 
-// Time unit handling
-enum TimeUnit {TU_SECONDS=0, TU_MINUTES, TU_HOURS, TU_DAYS, TU_MONTHS, TU_YEARS, TU_UNDEFINED};
-
-/**
- * Converts a time unit into a string.
- **/
-string TimeUnit2String(const TimeUnit t);
+// Time unit handling: TimeUnit, TU_Transform and TimeUnit2String live in
+// core/common/timeunits.hh (model types, included above).
 
 /**
  * Structure that stores the planner and parser API.
@@ -40,7 +38,7 @@ string TimeUnit2String(const TimeUnit t);
  * It is a base class from which all the necessary information
  * can be extracted.
 **/
-class PAPI {
+class PAPI: public AxiomEvaluator, public ModelParserPort {
     public:
     /**
     * The class constructor.
@@ -88,15 +86,13 @@ class PAPI {
 
     // Session the error stream belongs to (0 = no session)
     Engine * engine;
-    void setEngine(Engine * e) {engine = e; wpython.setEngine(e);}
+    virtual void setEngine(Engine * e) {engine = e; wpython.setEngine(e);}
     // true if the PAPI owns the model and must free it in its destructor
     bool ownsModel;
 
-    // structure to keep the files from which
-    // we have read the information
-    vector<string> files;
     // identifier of the currently open file
-    // -1 means none
+    // -1 means none. The names live in the session (Engine::recordSource)
+    // so the core can name a source without knowing the parser facade.
     int fileid;
 
     // class that contains the python interpreter
@@ -142,8 +138,57 @@ class PAPI {
     **/
     ModelLoaderRegistry * loaders;
 
-    /** Records a file as the current origin (fileid = files.size()). */
+    // ModelParserPort (core/engine/modelparser.hh): the parsing adapter the
+    // Engine delegates to. The PAPI lends the model pointers to the session.
+    virtual Domain * parsedDomain(void) const {return domain;}
+    virtual Problem * parsedProblem(void) const {return problem;}
+    virtual TermTable * parsedTermTable(void) const {return termtable;}
+    virtual bool hasErrors(void) const {return errors;}
+    virtual PAPI * api(void) {return this;}
+
+    // AxiomEvaluator port (core/engine/axiomevaluator.hh): the python
+    // axioms/functions are evaluated by the embedded interpreter (wpython).
+    virtual void * compile(const Header * func, const char * code);
+    virtual void release(void * handle);
+    virtual bool exec(void * handle, const Header * func, const Unifier * context,
+                      UnifierTable * ut, double * res) const;
+    virtual void execQueue(void);
+
+    // --- Frontend parse state: PDDL/HPDL requirements and parser diagnostics ---
+    // (they used to live in Domain; only the frontends use them. Domain keeps
+    // only isTimed(), which addRequirement sets for :durative-actions.)
+
+    /**
+     * Adds a requirement to the list. :durative-actions (implied by
+     * :timed-initial-literals) marks the loaded domain as timed.
+     */
+    void addRequirement(const char * requirement);
+
+    /** Whether the requirement holds (including the PDDL implications: :adl => ...). */
+    bool hasRequirement(const char * requirement) const;
+
+    /** flag vars for avoid to show repeat error msg */
+    bool errtyping;
+    bool errfluents;
+    bool errdisjunctive;
+    bool errexistential;
+    bool erruniversal;
+    bool errnegative;
+    bool errconditionals;
+    bool errmetatags;
+    bool errhtn;
+    bool errder;
+    bool errdurative;
+
+    // flag to avoid defining the domain twice
+    bool loaded;
+
+    /** Records a file as the current origin (fileid = id of the new entry). */
     void recordFile(const std::string & name);
+
+    /** Name of a recorded source file ("" if unknown) and how many there are. */
+    std::string fileName(int id) const;
+    int fileCount(void) const;
 
     /** Error stream of the session (cerr if the PAPI has no session). */
     ostream * errStream(void);
@@ -202,6 +247,12 @@ class PAPI {
     int n_problem_warnings;
     int n_domain_errors;
     int n_domain_warnings;
+
+    // requirements declared by the domain being parsed
+    vector<string> requirements;
+
+    // fallback registry when the PAPI has no session
+    std::vector<std::string> ownFiles;
 
     // HDDL translation (see input/hddl/hddl.hh)
     bool hddlInput;

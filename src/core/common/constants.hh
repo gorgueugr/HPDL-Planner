@@ -12,6 +12,7 @@
 #include <cctype>
 #include <cstdint>   // INT32_MAX (fluentVar.hh)
 #include <climits>   // INT_MAX   (undoChangeValue.cpp)
+#include "core/common/printoptions.hh"
 #include "core/engine/sessionobject.hh"
 #include "core/engine/engine.hh"
 
@@ -119,7 +120,6 @@ struct EQPAIRSECOND{
 
 // Save the whole search space. (Keep a list of closed nodes)
 extern bool FLAG_DEBUG;
-extern int FLAG_VERBOSE;
 class Debugger;
 extern Debugger * debugger;
 
@@ -191,15 +191,15 @@ struct AddV2 {
 
 template<class T>
 struct Print {
-    Print(ostream * os) {this->os = os; indent=0;};
-    Print(ostream * os, int nindent) {this->os = os;indent=nindent;};
+    Print(ostream * os, const PrintOptions & o = PrintOptions()) {this->os = os; indent=0; opts=o;};
+    Print(ostream * os, int nindent, const PrintOptions & o = PrintOptions()) {this->os = os;indent=nindent; opts=o;};
     void operator()(const T * e) const {
-        e->print(os,indent);
+        e->print(os,indent,opts);
         *os << endl;
     };
 
     void operator()(const pair<int,T *> &e) const {
-        e.second->print(os,indent);
+        e.second->print(os,indent,opts);
         *os << endl;
     };
 
@@ -212,19 +212,20 @@ struct Print {
 
     ostream * os;
     int indent;
+    PrintOptions opts;
 };
 
 template<class T>
 struct PrintL {
-    PrintL(ostream * os) {this->os = os; indent=0;};
-    PrintL(ostream * os, int nindent) {this->os = os;indent=nindent;};
+    PrintL(ostream * os, const PrintOptions & o = PrintOptions()) {this->os = os; indent=0; opts=o;};
+    PrintL(ostream * os, int nindent, const PrintOptions & o = PrintOptions()) {this->os = os;indent=nindent; opts=o;};
     void operator()(const T * e) const {
-        e->printL(os,indent);
+        e->printL(os,indent,opts);
         *os << endl;
     };
 
     void operator()(const pair<int,T *> &e) const {
-        e.second->printL(os,indent);
+        e.second->printL(os,indent,opts);
         *os << endl;
     };
 
@@ -237,6 +238,7 @@ struct PrintL {
 
     ostream * os;
     int indent;
+    PrintOptions opts;
 };
 
 

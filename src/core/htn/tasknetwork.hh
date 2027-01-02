@@ -191,11 +191,11 @@ public:
   /**
     @brief prints the adjacency matrix
   */
-  void print(ostream * os, int indent=0);
+  void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions());
 
   void print(ostream * out, int tid, int nindent) const;
 
-  void print(ostream * out, int tid, int nindent);
+  void print(ostream * out, int tid, int nindent, const PrintOptions & opts = PrintOptions());
 
 
   bool hasThisSuccesor(int id_root, int s) const;

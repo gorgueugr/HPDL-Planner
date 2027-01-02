@@ -45,42 +45,6 @@ Method::~Method(void)
 }
 
 
-void Method::print(ostream * os, int indent) const
-{
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-    string s(indent,' ');
-
-    *os << s << "(" <<  ":method " << getName() << endl;
-	
-	
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;	
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = true;
-	PRINT_OBJECTTYPE = true;
-	PRINT_DEFINEDTYPES = true;	
-		
-	*os << s << ":precondition" << endl;
-    if(precondition)
-		Print<Goal>(os,indent+6)(precondition);
-	else
-    	*os << s << "( )" << endl;
-	
-	//Restore the previous values
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;	
-	
-
-    if(tasknetwork)
-	tasknetwork->print(os,indent);
-	    
-	*os << s << ")";
-}
-
 
 void Method::toxml(XmlWriter * writer) const{
     writer->startTag("method")
@@ -162,7 +126,7 @@ bool Method::isReachable(ostream * err) const
     if(precondition) {
         if(!precondition->isReachable(err,true)){
 	    *err << "In action: " << getName() << " defined near or in: ";
-	    *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+	    *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
 	    *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
 	    return false;
 	}

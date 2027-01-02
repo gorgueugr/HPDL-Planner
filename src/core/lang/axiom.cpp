@@ -1,9 +1,5 @@
 #include "core/lang/axiom.hh"
 
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 Axiom::Axiom(Engine * e, const Axiom * other) 
     : SessionObject(e), Header(e, other) 
 {
@@ -15,34 +11,21 @@ Axiom::Axiom(Engine * e, const Axiom * other)
 	code = other->code;
 };
 
-void Axiom::print(ostream * os, int indent) const
+void Axiom::print(ostream * os, int indent, const PrintOptions & opts) const
 {
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-	
 	string s(indent,' ');
 
 	*os << s << "(:derived ";
-	headerPrint(os);
+	headerPrint(os, opts);
 	*os << endl;
 	if(goal) {
-    
-		//Save the old values
-		PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-		PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-		PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-		
-		//Set the new values
-		PRINT_NUMBERTYPE = false;
-		PRINT_OBJECTTYPE = false;
-		PRINT_DEFINEDTYPES = false;
-		
-		goal->print(os,indent+NINDENT);
-		
-		//Restore the previous values
-		PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-		PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-		PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	
+		// The goal prints plain: no types
+		PrintOptions sub = opts;
+		sub.numberType = false;
+		sub.objectType = false;
+		sub.definedTypes = false;
+
+		goal->print(os,indent+NINDENT, sub);
 	}else if(code)
 	    *os << s << "   {python}" << endl;
 	else
@@ -92,7 +75,8 @@ UnifierTable * Axiom::test(const State * state, const Unifier * context, bool po
 	else{
 	    ut = new UnifierTable();
 	    double res;
-	    if(engine->getAPI()->wpython.exec(code,this,context,ut,&res)){
+	    AxiomEvaluator * evaluator = engine ? engine->getAxiomEvaluator() : 0;
+	    if(evaluator && evaluator->exec(code,this,context,ut,&res)){
 		if(pol)
 		    return ut;
 		else {
@@ -117,7 +101,8 @@ UnifierTable * Axiom::test(const State * state, const Unifier * context, bool po
 
 bool Axiom::setCode(const char * c) {
 
-    if(!(code= engine->getAPI()->wpython.parse(this,c)))
+    AxiomEvaluator * evaluator = engine ? engine->getAxiomEvaluator() : 0;
+    if(!(evaluator && (code = evaluator->compile(this,c))))
     {
 	*errStream() << "Error: PyFunction::setCode(): Unable to parse python axiom: " << endl;
 	return false;

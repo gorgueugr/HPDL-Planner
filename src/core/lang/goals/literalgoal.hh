@@ -42,7 +42,7 @@ class LiteralGoal : public Goal, public Literal
         @brief Prints the content of the object.
         @param os An output stream.
         */
-        virtual void print(ostream * os, int indent=0) const;
+        virtual void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
         virtual void vcprint(ostream * os, int indent=0) const {print(os,indent);};
 
@@ -69,7 +69,7 @@ class LiteralGoal : public Goal, public Literal
 
 	virtual bool isReachable(ostream * err, bool pol) const;
 
-        virtual void printL(ostream * os, int indent=0) const {print(os,indent);};
+        virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const {print(os,indent,opts);};
 
 	virtual bool getPol(void) const {return getPolarity();};
 

@@ -14,6 +14,7 @@
 #include "core/common/termTable.hh"
 #include "bindings/python/pythonWrapper.hh"
 #include "input/papi.hh"
+#include "input/hpdl/debugparser.hh"
 #include "core/domain/problem.hh"
 #include "core/planner/selector.hh"
 #include "core/planner/plan.hh"
@@ -355,17 +356,31 @@ int main(int argc, char *argv[]){
     Engine * session = 0;
     try{
         session = new Engine();
+        // The parsing adapter (input facade) works on the session term table.
+        PAPI * papi = new PAPI(session->getTermTable());
+        session->setParser(papi);
         session->setErrorStream(&cerr);
         // this index keeps a counter of identifiers that are being assigned to
         // variables, literals, functions and constants.
         session->resetIds();
+        // Python axioms/functions (legacy SIADEX): the port is the input
+        // facade, which owns the interpreter wrapper (see AxiomEvaluator).
+#ifdef PYTHON_FOUND
+        session->setAxiomEvaluator(session->getAPI());
+#endif
         // parse the domain and the problem file
         session->parse(domainf.c_str(),problemf.c_str(),fast);
         if(session->hasErrors())
             errors = true;
+        if(FLAG_TREE){
+            // the -t tree trace is rendered by the presentation adapter
+            session->setTreePrinter(new TreePlanWriter());
+        }
         if(FLAG_DEBUG){
             // initialize the built-in debugger
             debugger = new Debugger(session);
+            // the debugger commands are HPDL syntax: the frontend interprets them
+            debugger->setCommandParser(new HpdlDebugCommandParser());
             if(verbosity == 0)
                 verbosity = 2;
         }

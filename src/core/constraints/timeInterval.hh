@@ -70,7 +70,7 @@ class TimeInterval : public SessionObject {
 	 * /param os The stream where the information will be written.
 	 * /indent The number of indentation spaces to leave.
 	 */
-	virtual void print(ostream * os, int indent) const;
+	virtual void print(ostream * os, int indent, const PrintOptions & opts = PrintOptions()) const;
 
 	/**
 	 * Returns the object description in an xml document.

@@ -4,7 +4,7 @@
 #include <list>
 #include "core/htn/tasknetwork.hh"
 #include "core/planner/state.hh"
-#include "input/papi.hh"
+#include "core/common/timeunits.hh"
 #include "core/common/meta.hh"
 
 using namespace std;

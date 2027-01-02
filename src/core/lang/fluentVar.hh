@@ -51,12 +51,12 @@ class FluentVar :public Evaluable, public ValueChangeable
      * @param os The output stream.
      * @param indent Number of spaces that will be used at the beginning of each line
      */
-    virtual void printEvaluable(ostream * os,int indent=0) const 
+    virtual void printEvaluable(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const 
     {
         string s(indent,' ');
         if(id.first != -1){
     	 *os << s;
-    	 engine->getTermTable()->print(id,os);
+    	 engine->getTermTable()->print(id, os, 0, opts);
         }
         else
     	*os << s << id.second;

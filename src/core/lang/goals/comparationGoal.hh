@@ -55,7 +55,7 @@ class ComparationGoal :public Goal
      @brief Prints the content of the object to standard output.
      @param indent the number of spaces to leave before the string.
     */
-    virtual void print(ostream * os, int indent) const;
+    virtual void print(ostream * os, int indent, const PrintOptions & opts = PrintOptions()) const;
 
     virtual void toxml(XmlWriter * writer) const;
 

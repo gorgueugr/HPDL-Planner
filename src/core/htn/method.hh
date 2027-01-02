@@ -59,7 +59,7 @@ class Method : public Unifiable, public ParameterContainer
 	  @brief Prints to the stream a descriptive string with the content of the method.
 	  If the stream is null (by default) it is printed to standard output
 	  */
-	void print(ostream * os, int indent=0) const;
+	void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
 	virtual void vcprint(ostream * os, int indent=0) const {print(os,indent);};
 

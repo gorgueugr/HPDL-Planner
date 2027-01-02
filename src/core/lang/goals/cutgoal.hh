@@ -48,10 +48,10 @@ class CutGoal: public Goal
 	    return goal->hasTerm(i);
 	};
 
-	virtual void print(ostream* out, int ind) const{
+	virtual void print(ostream* out, int ind, const PrintOptions & opts = PrintOptions()) const{
 	    string s(ind,' ');
 	    *out << s << "(! ";
-	    goal->print(out,ind);
+	    goal->print(out,ind,opts);
 	    *out << ")";
 	};
 

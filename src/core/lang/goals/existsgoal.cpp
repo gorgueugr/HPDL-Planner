@@ -37,22 +37,22 @@ Expression * ExistsGoal::clone(void) const
  return new ExistsGoal(engine, this);
 }
 
-void ExistsGoal::print(ostream * os, int indent) const
+void ExistsGoal::print(ostream * os, int indent, const PrintOptions & opts) const
 {
 	string s(indent,' ');
 
 	*os << s;
 	if(isTimed()){
 	    *os << "(";
-	    time->print(os,0);
+	    time->print(os,0,opts);
 	    *os << " ";
 	}
 	if(!polarity)
 		*os << "(not ";
 	*os << "(exists (";
-	for_each(parameters.begin(),parameters.end(),PrintKey(os, engine));
+	for_each(parameters.begin(),parameters.end(),PrintKey(os, engine, opts));
 	*os << ") " << endl;
-	goal->print(os,indent + NINDENT);
+	goal->print(os,indent + NINDENT, opts);
 	*os << s << ")";
 	if(!getPolarity())
 		*os << ")";

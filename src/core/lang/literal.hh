@@ -32,10 +32,26 @@ class Literal: public Header
 	virtual Literal * cloneL(void) const { return NULL; };
 
 	/**
+	 * Whether the literal is defined in Python (see AxiomEvaluator).
+	 */
+	virtual bool isPython(void) const { return false; };
+
+	/**
+	 * Opaque handle of the compiled python code (0 if it is not a python literal).
+	 */
+	virtual void * pythonCode(void) const { return 0; };
+
+	/**
+	 * Type check for literals that carry their own type table (python function
+	 * definitions). Plain literals have no types of their own.
+	 */
+	virtual bool matchesType(const Type * t) const { return false; };
+
+	/**
 	  @brief Prints the content of the object.
 	  @param os An output stream.
 	  */
-	virtual void printL(ostream * os, int indent=0) const;
+	virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
 	/**
 	 * Returns the description of the literal in an xml document.

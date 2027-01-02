@@ -11,7 +11,7 @@ adapter, not a change in the core.
 
 | File | Type | Meaning |
 |---|---|---|
-| `papi.hh/.cpp` | `PAPI` | Facade: `parse`, temporal configuration (`TimeUnit`, `getTFormat`, horizons), Python wrapper (`wpython`), `ModelLoaderRegistry loaders`; owns the model when not lent to an `Engine`. |
+| `papi.hh/.cpp` | `PAPI` | Facade: `parse`, temporal configuration (`getTFormat`, horizons; `TimeUnit` lives in `core/common/timeunits.hh`), Python wrapper (`wpython`), `ModelLoaderRegistry loaders`, source names (`recordFile`/`fileName`, stored in the `Engine` registry), the requirements table and parser diagnostics (`addRequirement`/`hasRequirement`, `err*`, `loaded`); implements the `ModelParserPort` and `AxiomEvaluator` ports of the session; owns the model when not lent to an `Engine`. |
 | `modelloader.hh/.cpp` | `ModelLoader`, `HddlLoader`, `HpdlLoader`, `ModelLoaderRegistry` | The port (`name`, `accepts(text)`, `loadDomain`, `loadProblem`) and the ordered registry: first adapter whose `accepts` returns true wins; `HpdlLoader` accepts everything as the historic fallback. |
 
 ## Subfolders
@@ -19,15 +19,16 @@ adapter, not a change in the core.
 | Folder | Language | Frontend |
 |---|---|---|
 | `grammar/` | HPDL | Bison/flex grammar (`parser.yy`, `lexer.ll`) + `generated/` (versioned output). |
-| `hpdl/` | HPDL | `MyLexer`: the lexer class the grammar uses. |
+| `hpdl/` | HPDL | `MyLexer` (the lexer class the grammar uses), `debugparser` (`HpdlDebugCommandParser`: the debugger command interpreter, `DebugCommandParser` port) and `texttag` (`processTextTag`: the `?variable` metatag interpretation). |
 | `hddl/` | HDDL (IPC) | Native frontend: `sexp` (S-expression reader) + `hddl` (builder that fills `Domain`/`Problem`). |
 
 ## Key points
 
-- The overload of `PAPI` is a normal `Engine` session object: `Engine::parse`
-  calls PAPI and adopts the resulting pointers, so `PAPI` only lends them in
-  that mode. Constructing `PAPI` without a shared `TermTable` makes it the
-  owner.
+- `main.cpp` creates the `PAPI` with the session term table and installs it on
+  the `Engine` as `ModelParserPort` (and as `AxiomEvaluator` when the embedded
+  Python is built): `Engine::parse` delegates to it and adopts the resulting
+  pointers, so `PAPI` only lends them in that mode. Constructing `PAPI` without
+  a shared `TermTable` makes it the owner.
 - `PAPI` also carries the temporal settings (time unit, format, start, horizons)
   that the grammar/frontend read while parsing.
 - Diagnostics go to the session error stream (`PAPI::errStream()`), not to a

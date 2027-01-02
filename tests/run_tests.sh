@@ -1266,9 +1266,15 @@ t_layout() {
     done
     for f in main.cpp input/papi.hh input/papi.cpp input/modelloader.hh input/modelloader.cpp \
              input/grammar/parser.yy input/grammar/lexer.ll \
+             input/hpdl/debugparser.hh input/hpdl/debugparser.cpp \
+             input/hpdl/texttag.hh input/hpdl/texttag.cpp \
              output/planwriter.hh output/planwriter.cpp output/planwriters.hh \
+             output/modelwriter.cpp output/treewriter.cpp \
              output/xmlwriter.hh output/xmlwriter.cpp \
              core/lang/textTag.hh core/lang/textTag.cpp \
+             core/common/timeunits.hh core/common/timeunits.cpp \
+             core/engine/axiomevaluator.hh core/engine/modelparser.hh core/debug/commandparser.hh \
+             core/common/printoptions.hh core/planner/planstatistics.hh core/planner/treeprinter.hh \
              core/planner/search/searchstrategy.hh core/planner/search/searchstrategy.cpp \
              core/planner/search/dfs/dfssearch.hh core/planner/search/dfs/dfssearch.cpp \
              core/planner/search/dfs/dfspass.hh core/planner/search/dfs/dfspass.cpp \
@@ -1292,6 +1298,32 @@ t_sin_flex_bison_en_cmake() {
     if grep -qE 'find_package\(\s*(FLEX|BISON)' "$ROOT/CMakeLists.txt"; then
         no "el build no exige flex ni bison" "CMakeLists.txt los busca"
     else ok "el build no exige flex ni bison (usa grammar/generated/)"; fi
+}
+# The hexagon (src/core) must not depend on the frontends nor on the
+# presentation layer, nor carry the syntax of an input language:
+#  - no #include "input/..." or "bindings/...": the parsing adapter (PAPI)
+#    and the Python evaluator are ports installed from main.cpp;
+#  - no #include "output/..." except output/xmlwriter.hh, the documented
+#    toxml exception of the model objects;
+#  - no getAPI()-> : the core only hands the opaque PAPI pointer back to input;
+#  - no HPDL/HDDL task/plan syntax tokens: the model's text serialization lives
+#    in output/modelwriter.cpp and the plan/tree formats in output/planwriter
+#    and output/treewriter.cpp.
+t_sin_fugas_core() {
+    local hits
+    hits="$(grep -rnE '#include "(input|bindings)/' "$ROOT/src/core" 2>/dev/null \
+            | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core no incluye input/ ni bindings/" "$hits" ""
+    hits="$(grep -rnE '#include "output/' "$ROOT/src/core" 2>/dev/null \
+            | grep -v '#include "output/xmlwriter.hh"' | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core solo incluye output/xmlwriter.hh (excepcion toxml)" "$hits" ""
+    hits="$(grep -rnE 'getAPI\(\)->' "$ROOT/src/core" 2>/dev/null \
+            | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core no llama a getAPI()->" "$hits" ""
+    hits="$(grep -rnE '(:inline|:action|:unexpanded|:durative-action|:task\b|:method\b|:parameters|:precondition|:condition\b|:effect\b|:duration|:tasks\b|noop-empty|Lista de tareas|Tarea:)' \
+            "$ROOT/src/core" --include='*.cpp' --include='*.hh' 2>/dev/null \
+            | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core sin tokens de sintaxis HPDL/HDDL del modelo de tareas" "$hits" ""
 }
 t_sin_bridge() {
     local hits
@@ -1419,7 +1451,7 @@ plan_hddl_types_multi lack_hddl_types_multi
 plan_hddl_htn_goal lack_hddl_htn_goal
 plan_iteracion plan_over_all plan_over_all_and ciclo_sin_avance parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
 salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl format_output format_output_repeat format_output_order
-panda_valida search_dfs_por_defecto search_desconocida search_bfs search_ids search_dls search_config search_random_replay search_stats includes_resueltos gramatica_sincronizada
+panda_valida search_dfs_por_defecto search_desconocida search_bfs search_ids search_dls search_config search_random_replay search_stats includes_resueltos gramatica_sincronizada sin_fugas_core
 sin_python2 layout sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
 sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto plan_undo_readd plan_method_no_subtasks plan_dup_agenda tree_numbering"
 

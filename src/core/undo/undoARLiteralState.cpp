@@ -1,4 +1,3 @@
-#include "input/papi.hh"
 #include "core/planner/state.hh"
 #include "core/domain/problem.hh"
 #include "core/undo/undoARLiteralState.hh"

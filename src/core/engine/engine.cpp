@@ -3,7 +3,7 @@
 #include <iostream>
 #include "core/engine/sessionobject.hh"
 #include "core/common/constants.hh"
-#include "input/papi.hh"
+#include "core/engine/modelparser.hh"
 #include "core/domain/domain.hh"
 #include "core/domain/problem.hh"
 #include "core/common/termTable.hh"
@@ -12,14 +12,20 @@
 using namespace std;
 
 Engine::Engine(void)
-    : api(0), domain(0), problem(0), termtable(0), plan(0), current(0),
+    : parser(0), evaluator(0), tree_printer(0), domain(0), problem(0), termtable(0), plan(0), current(0),
       err_stream(&cerr), next_id(0)
 {
     // The term table and the model belong to the session; the parsing
-    // adapter works on them and only lends the pointers (see PAPI).
+    // adapter (installed by main.cpp) works on them and only lends the
+    // pointers. It is created with the shared term table.
     termtable = new TermTable(this);
-    api = new PAPI(termtable);
-    api->setEngine(this);
+}
+
+void Engine::setParser(ModelParserPort * p)
+{
+    parser = p;
+    if (parser)
+        parser->setEngine(this);
 }
 
 Engine::~Engine(void)
@@ -37,10 +43,11 @@ Engine::~Engine(void)
         delete domain;
         domain = 0;
     }
-    if (api) {
-        api->setEngine(0);
-        delete api;
-        api = 0;
+    if (parser) {
+        ModelParserPort * p = parser;
+        parser = 0;
+        p->setEngine(0);
+        delete p;
     }
     // The Plan is not freed here: its destructor (StackNode -> Task ->
     // ParameterContainer) touches variables that the search already collected in the
@@ -54,42 +61,70 @@ Engine::~Engine(void)
     err_stream = &cerr;
 }
 
+PAPI * Engine::getAPI(void) const
+{
+    return parser ? parser->api() : 0;
+}
+
 Domain * Engine::getDomain(void) const {
-    return (api && api->domain) ? api->domain : domain;
+    Domain * parsed = parser ? parser->parsedDomain() : 0;
+    return parsed ? parsed : domain;
 }
 
 Problem * Engine::getProblem(void) const {
-    return (api && api->problem) ? api->problem : problem;
+    Problem * parsed = parser ? parser->parsedProblem() : 0;
+    return parsed ? parsed : problem;
 }
 
 TermTable * Engine::getTermTable(void) const {
-    return termtable ? termtable : (api ? api->termtable : 0);
+    TermTable * lent = parser ? parser->parsedTermTable() : 0;
+    return termtable ? termtable : lent;
 }
 
 
 
 bool Engine::parse(const char * domainfile, const char * problemfile, bool fast)
 {
-    bool r = api->parse(domainfile, problemfile, fast);
+    if (!parser)
+        return false;
+    bool r = parser->parse(domainfile, problemfile, fast);
     adopt();
     return r;
 }
 
 void Engine::adopt(void)
 {
-    domain = api->domain;
-    problem = api->problem;
-    termtable = api->termtable;
+    if (!parser)
+        return;
+    domain = parser->parsedDomain();
+    problem = parser->parsedProblem();
+    TermTable * lent = parser->parsedTermTable();
+    if (lent)
+        termtable = lent;
 }
 
 bool Engine::hasErrors(void) const
 {
-    return api && api->errors;
+    return parser && parser->hasErrors();
 }
 
 void Engine::setErrorStream(ostream * os)
 {
     err_stream = os ? os : &cerr;
+}
+
+int Engine::recordSource(const std::string & name)
+{
+    sources.push_back(name);
+    return (int) sources.size() - 1;
+}
+
+const std::string & Engine::sourceName(int id) const
+{
+    static const std::string none;
+    if (id < 0 || id >= (int) sources.size())
+        return none;
+    return sources[id];
 }
 
 Plan * Engine::createPlan(void)

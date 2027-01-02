@@ -38,7 +38,7 @@ public:
     @brief Prints the content of the object.
     @param os An output stream, standard output by default.
     */
-    virtual void print(ostream * os, int indent = 0) const;
+    virtual void print(ostream * os, int indent = 0, const PrintOptions & opts = PrintOptions()) const;
 
     virtual void vcprint(ostream * os, int indent = 0) const {
         print(os, indent);
@@ -59,21 +59,13 @@ public:
 
     /**
     @brief True if the task this header refers to is an inline primitive task
-    (the `:inline` of the HPDL frontend or the action the HDDL frontend
-    synthesises for an empty method network): it does nothing in the plan.
+    (the inline marker of the HPDL frontend or the filler action the HDDL
+    frontend synthesises for an empty method network): it does nothing in
+    the plan.
     */
     bool isInlineTask() const;
 
-    virtual void printHead(ostream * os) const {
-        if (isInlineTask()) {
-            // the line an inline primitive prints (PrimitiveTask::printHead)
-            *os << ":action (:inline)" << endl;
-            return;
-        }
-        *os << ":unexpanded ";
-        print(os);
-    }
-    ;
+    virtual void printHead(ostream * os) const;
 
     virtual pkey getTermId(const char * name) const;
 

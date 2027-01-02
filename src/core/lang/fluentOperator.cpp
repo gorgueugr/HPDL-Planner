@@ -4,10 +4,6 @@
 
 //Variable to control the printing
 
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 FluentOperator::FluentOperator(Engine * e, const FluentOperator * other)
     : SessionObject(e), Evaluable(e, other) 
 {
@@ -55,11 +51,8 @@ const char * FluentOperator::printOp(Operation c) const
     return s.c_str();
 };
 
-void FluentOperator::printEvaluable(ostream * os, int indent) const
+void FluentOperator::printEvaluable(ostream * os, int indent, const PrintOptions & opts) const
 {
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-	
-	
 	string s(indent,' ');
 
 	*os << s;
@@ -67,27 +60,18 @@ void FluentOperator::printEvaluable(ostream * os, int indent) const
 	*os << "(" << printOp(getOperator());
 
 	
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = false;
-	PRINT_OBJECTTYPE = false;
-	PRINT_DEFINEDTYPES = false;	
-	
-	first->printEvaluable(os,1);
+	// the operands print plain: no types
+	PrintOptions sub = opts;
+	sub.numberType = false;
+	sub.objectType = false;
+	sub.definedTypes = false;
+
+	first->printEvaluable(os,1,sub);
 	if(second){
-	    second->printEvaluable(os,1);
+	    second->printEvaluable(os,1,sub);
 	}
 
-	
-	//Restore the previous values
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;	
-	
+
 	*os << ")";
 	
 }

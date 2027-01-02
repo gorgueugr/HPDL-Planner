@@ -2,9 +2,6 @@
 #include "core/common/constants.hh"
 
 //Variable to control the printing
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
 
 BoundGoal::BoundGoal(Engine * e, const BoundGoal * o) 
     : SessionObject(e), Goal(e, o) 
@@ -98,35 +95,23 @@ bool BoundGoal::hasTerm(int id) const
 	return exp->compHasTerm(id);
 };
 
-void BoundGoal::print(ostream* os, int nindent) const
+void BoundGoal::print(ostream* os, int nindent, const PrintOptions & opts) const
 {
-    bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-	
 	string s(nindent,' ');
 
 
 	*os << s << "(bind ";
     
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = false;
-	PRINT_OBJECTTYPE = false;
-	PRINT_DEFINEDTYPES = false;
-	
-	var->printEvaluable(os,0);
-	
-	    
-	exp->printEvaluable(os,nindent + NINDENT);
-    
-	//Restore the previous values
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-		
+	// The bound variable and the expression print plain: no types
+	PrintOptions sub = opts;
+	sub.numberType = false;
+	sub.objectType = false;
+	sub.definedTypes = false;
+
+	var->printEvaluable(os,0,sub);
+
+	exp->printEvaluable(os,nindent + NINDENT,sub);
+
 	*os << ")" << endl;
 };
 

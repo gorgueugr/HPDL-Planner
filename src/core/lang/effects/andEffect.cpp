@@ -24,13 +24,13 @@ Expression * AndEffect::clone(void) const
     return new AndEffect(engine, this);
 }
 
-void AndEffect::print(ostream * os, int indent) const
+void AndEffect::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
 
     *os << s;
     *os << "(and" << endl;
-    for_each(effects.begin(),effects.end(),Print<Effect>(os,indent + 3));
+    for_each(effects.begin(),effects.end(),Print<Effect>(os,indent + 3, opts));
     *os << s;
     *os << ")" << endl;
 }

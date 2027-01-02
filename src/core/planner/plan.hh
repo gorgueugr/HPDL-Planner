@@ -10,9 +10,10 @@
 #include "core/constraints/tcnm.hh"
 #include "core/planner/stacknode.hh"
 #include "core/common/clock.hh"
+#include "core/common/timeunits.hh"
+#include "core/planner/planstatistics.hh"
 #include "core/planner/search/rng.hh"
 #include "core/planner/search/searchmetrics.hh"
-#include "output/planwriter.hh"
 
 using namespace std;
 using namespace Pocima;
@@ -228,9 +229,10 @@ class Plan : public SessionObject {
     inline void setTermTable(TermTable * tt) {termtable = tt;};
 
     /**
-    * Returns the statistics of the last search in the form consumed by
-    * the PlanWriter port (see output/planwriter.hh).
-    */
+     * Returns the statistics of the last search in the form consumed by
+     * the PlanWriter port (see output/planwriter.hh; the struct lives in
+     * core/planner/planstatistics.hh).
+     */
     PlanStatistics getStatistics(void) const;
 
     /** Real search metrics (replay-free), see search/searchmetrics.hh. */

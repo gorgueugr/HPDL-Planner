@@ -5,14 +5,6 @@
 #include "core/common/constants.hh"
 #include "core/lang/textTag.hh"
 
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 template<class T>
 struct CloneVM
 {
@@ -54,109 +46,10 @@ void CompoundTask::addMethod(Method * m)
   methods.push_back(m);
 }
 
-void CompoundTask::print(ostream * os, int indent) const
-{
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-	string s(indent,' ');
-
-	*os << s << "(:task " << getName() << endl;
-	
-	
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = true;
-	PRINT_OBJECTTYPE = true;
-	PRINT_DEFINEDTYPES = true;
-	
-	*os << s << "   :parameters (";
-	for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
-	*os << ")" << endl;
-
-	//Restore the previous values
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;
-	
-
-	
-	if(isFirst())
-		*os << "(!" << endl;
-	for_each(methods.begin(),methods.end(),Print<Method>(os,indent + NINDENT));
-	*os << s << ")" << endl;
-	if(isFirst())
-		*os << ")" << endl;
-
-}
-
 void CompoundTask::toxml(XmlWriter * writer, bool complete) const
 {
 }
 
-
-void CompoundTask::printHead(ostream * os) const
-{
-    *os << ":task (" << getName();
-    for_each(parameters.begin(),parameters.end(), PrintKey(os, engine));
-    * os << ")" << endl;
-}
-
-void CompoundTask::prettyPrint(ostream * os) const
-{
-    // get the string to process
-    const Tag * t = engine->getDomain()->metainfo[getMetaId()]->getTag("prettyprint"); 
-    if(t == 0){
-	printHead(os);
-	return;
-    }
-
-    string s = ((TextTag *)t)->getValue();
-
-    string var="";
-    string output="";
-    string::iterator b, e = s.end();
-    bool invar=false;
-    int v = 0;
-    for(b=s.begin();b!=e;b++){
-	if(invar) {
-	    if(isdigit(*b)){
-		var.push_back(*b);
-	    }
-	    else {
-		// substitute with the argument
-		v = atoi(var.c_str());
-		if(v <= 0 || v > (int) parameters.size())
-		    output = output + "$" + var;
-		else {
-		    output = output + engine->getTermTable()->getTerm(parameters[v - 1])->getName();
-		}
-		output.push_back(*b);
-		invar = false;
-	    }
-	}
-	else if (*b == '$') {
-	    invar = true;
-	    var = "";
-	}
-	else {
-	    output.push_back(*b);
-	}
-    }
-    // avoid the problem of ending right on a variable.
-    if(invar) {
-	// substitute with the argument
-	v = atoi(var.c_str());
-	if(v <= 0 || v > (int) parameters.size())
-	    output = output + "$" + var;
-	else {
-	    output = output + engine->getTermTable()->getTerm(parameters[v - 1])->getName();
-	}
-    }
-    *os << output << endl;
-};
 
 Expression * CompoundTask::clone(void) const
 {
@@ -195,7 +88,7 @@ bool CompoundTask::isReachable(ostream * err) const
     for(i=methods.begin();i!=e; i++){
 	if(!(*i)->isReachable(err)) {
 	    *err << "In task: " << getName() << " defined near or in: ";
-	    *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+	    *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
 	    *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
 	    return false;
 	}

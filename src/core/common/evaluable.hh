@@ -45,7 +45,7 @@ class Evaluable : public virtual SessionObject
         * @param An indentation (number of blank spaces at the beginning of
         * each line.
         */
-        virtual void printEvaluable(ostream * os,int indent=0) const = 0;
+        virtual void printEvaluable(ostream * os,int indent=0, const PrintOptions & opts = PrintOptions()) const = 0;
 
         /**
         * Returns the description of the object in an xml document.

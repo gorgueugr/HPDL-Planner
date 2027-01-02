@@ -4,6 +4,7 @@
 #include "core/common/constants.hh"
 #include "core/lang/goals/goal.hh"
 #include "core/common/header.hh"
+#include "core/engine/axiomevaluator.hh"
 #include <vector>
 
 using namespace std;
@@ -33,10 +34,9 @@ class Axiom: public Header
       @brief Destructor
       */
     virtual ~Axiom(void) {
-        if(goal) {delete goal;} 
-#ifdef PYTHON_FOUND
-        if(code) {Py_DECREF(code);}
-#endif
+        if(goal) {delete goal;}
+        if(code && engine && engine->getAxiomEvaluator())
+            engine->getAxiomEvaluator()->release(code);
     };
 
     /**
@@ -59,7 +59,7 @@ class Axiom: public Header
       @brief Prints the content of the object.
       @param os An output stream.
       */
-    virtual void print(ostream * os, int indent=0) const;
+    virtual void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
         virtual void vcprint(ostream * os, int indent=0) const {print(os,indent);};
 
@@ -96,8 +96,8 @@ class Axiom: public Header
 
     protected:
     Goal *goal;     /**< @brief Antecedent: Goal that will have to be satisfied for the axiom to be applicable */
-    /** python object that stores the code to execute */
-    PyObject * code;
+    /** opaque handle of the compiled python code to execute (see AxiomEvaluator) */
+    void * code;
 };
 
 #endif

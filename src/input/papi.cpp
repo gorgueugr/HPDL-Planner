@@ -10,9 +10,6 @@ char ver_str[] = ""
 "\nSiadex Planner\nOscar García, Luis Castillo, Juan Fdez-Olivares\n\n"
 "Parsing process: Ignacio Vellido\n";
 
-// Array for doing temporal transformations.
-int TU_Transform[6] = {1,60,3600,86400,31536000,60};
-
 extern int yyparse(Engine * engine, PAPI * papi);
 
 // the object that contains the lexer (used by the generated grammar)
@@ -40,6 +37,18 @@ PAPI::PAPI(TermTable * shared_termtable)
     n_domain_errors=0;
     n_domain_warnings=0;
     hddlInput=true;
+    errtyping = false;
+    errfluents = false;
+    errdisjunctive = false;
+    errexistential = false;
+    erruniversal = false;
+    errnegative = false;
+    errconditionals = false;
+    errmetatags = false;
+    errhtn = false;
+    errder = false;
+    errdurative = false;
+    loaded = false;
     loaders = ModelLoaders::create(hddlInput);
 };
 
@@ -137,8 +146,7 @@ Domain * PAPI::loadDomain(istream * flow, const char * debugname)
 {
     lexer = new MyLexer(flow,errStream(),engine);
     lexer->setFileName(debugname);
-    fileid = files.size();
-    files.push_back(debugname);
+    recordFile(debugname);
     domain = new Domain(engine);
 
     if(yyparse(engine, this) || lexer->getErrors()){
@@ -184,8 +192,7 @@ Problem * PAPI::loadProblem(const char * problemfile)
 Problem * PAPI::loadProblem(istream * flow, const char * debugname){
     lexer = new MyLexer(flow,errStream(),engine);
     lexer->setFileName(debugname);
-    fileid = files.size();
-    files.push_back(debugname);
+    recordFile(debugname);
     problem = new Problem(domain);
 
 
@@ -209,8 +216,22 @@ Problem * PAPI::loadProblem(istream * flow, const char * debugname){
 
 void PAPI::recordFile(const std::string & name)
 {
-    fileid = (int) files.size();
-    files.push_back(name);
+    fileid = engine ? engine->recordSource(name)
+                    : (int) (ownFiles.push_back(name), ownFiles.size() - 1);
+}
+
+std::string PAPI::fileName(int id) const
+{
+    if (engine)
+        return engine->sourceName(id);
+    if (id < 0 || id >= (int) ownFiles.size())
+        return std::string();
+    return ownFiles[id];
+}
+
+int PAPI::fileCount(void) const
+{
+    return engine ? engine->sourceCount() : (int) ownFiles.size();
 }
 
 ostream * PAPI::errStream(void)
@@ -298,23 +319,68 @@ void PAPI::setTStart(time_t t){
     domain->FLAG_TIME_START = t;
 };
 
-string TimeUnit2String(const TimeUnit t){
-    switch(t){
-    case TU_MINUTES:
-        return "minutes";
-    case TU_HOURS:
-        return "hours";
-    case TU_SECONDS:
-        return "seconds";
-    case TU_YEARS:
-        return "years";
-    case TU_MONTHS:
-        return "months";
-    case TU_DAYS:
-        return "days";
-    case TU_UNDEFINED:
-        return "minutes";
-    }
-    return "";
-};
 
+// --- AxiomEvaluator port (core/engine/axiomevaluator.hh) ---------------------
+
+void * PAPI::compile(const Header * func, const char * code)
+{
+    return (void *) wpython.parse(func, code);
+}
+
+void PAPI::release(void * handle)
+{
+#ifdef PYTHON_FOUND
+    if(handle)
+        Py_DECREF((PyObject *) handle);
+#endif
+}
+
+bool PAPI::exec(void * handle, const Header * func, const Unifier * context,
+                UnifierTable * ut, double * res) const
+{
+    return wpython.exec((PyObject *) handle, func, context, ut, res);
+}
+
+void PAPI::execQueue(void)
+{
+    wpython.execQueue();
+}
+
+// --- Frontend parse state: requirements and parser diagnostics --------------
+
+void PAPI::addRequirement(const char * requirement)
+{
+    if(!hasRequirement(requirement))
+        requirements.push_back(requirement);
+    if(domain && !domain->isTimed() && hasRequirement(":durative-actions"))
+        domain->setTimed();
+}
+
+bool PAPI::hasRequirement(const char * requirement) const
+{
+    vector<string>::const_iterator i;
+    for(i=requirements.begin(); i!= requirements.end();i++)
+        if(0==(*i).compare(requirement))
+            return true;
+
+    //special cases (implies).
+    if(strcmp(requirement,":strips") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":typing") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":negative-preconditions") == 0 && (hasRequirement(":adl") || hasRequirement(":quantified-preconditions")))
+        return true;
+    if(strcmp(requirement,":disjunctive-preconditions") == 0 && (hasRequirement(":adl") || hasRequirement(":quantified-preconditions")))
+        return true;
+    if(strcmp(requirement,":equality") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":quantified-preconditions") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":conditional-effects") == 0 && hasRequirement(":adl"))
+        return true;
+    if(strcmp(requirement,":durative-actions") == 0 && hasRequirement(":timed-initial-literals")){
+        return true;
+    }
+
+    return false;
+}

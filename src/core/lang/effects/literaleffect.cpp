@@ -3,14 +3,11 @@
 #include "core/planner/state.hh"
 #include "core/undo/undoARLiteralState.hh"
 #include "core/domain/problem.hh"
-#include "input/papi.hh"
 #include "core/lang/fluentNumber.hh"
 #include "core/domain/domain.hh"
 #include "core/common/constants.hh"
 #include "core/planner/plan.hh"
-
-//Variable to control printing
-extern bool PRINTING_FUNCTIONS;
+#include "core/unify/unify.hh"
 
 LiteralEffect::LiteralEffect(Engine * e, int id, int mid, bool p)
     : SessionObject(e), Effect(e), Literal(e, id,mid), TimeStamped()
@@ -43,9 +40,9 @@ Literal * LiteralEffect::cloneL(void) const
     return new LiteralEffect(engine, this);
 };
 
-void LiteralEffect::print(ostream * os, int indent) const
+void LiteralEffect::print(ostream * os, int indent, const PrintOptions & opts) const
 {
-    if(!PRINTING_FUNCTIONS) {
+    if(!opts.functions) {
 	string s(indent,' ');
 	bool printed = false;
 
@@ -64,13 +61,13 @@ void LiteralEffect::print(ostream * os, int indent) const
 	    }
 	    if(!printed){
 		*os << "at ";
-		time->printEvaluable(os,0);
+		time->printEvaluable(os,0,opts);
 		*os << " ";
 	    }
 	}
 	if(!polarity)
 	    *os << "(not ";
-	headerPrint(os);
+	headerPrint(os, opts);
 	if(!getPolarity())
 	    *os << ")";
 	if(isTimed())

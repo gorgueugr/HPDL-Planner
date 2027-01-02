@@ -9,16 +9,13 @@ class Engine;
 
 using namespace std;
 
-/** 
- * function to process the metatags of interpreted text.
- * @param input The string to process.
- * @param pc The object that contains a list of named parameters that we can
- * replace in the given string.
- **/
-string processTextTag(Engine * engine, const string & input, const ParameterContainer * pc);
-
 /**
  * This class implements a meta-property that contains a text string.
+ * The text is already in the `$n` substitution form the presentation layer
+ * expands; the HPDL `?variable` interpretation is done by the frontend
+ * (input/hpdl/texttag.hh, processTextTag). The name of the tag the
+ * presentation layer looks up (the template to print for a task) lives in
+ * the output writer (output/modelwriter.cpp).
  **/
 class TextTag : public Tag{
     public:

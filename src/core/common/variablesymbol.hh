@@ -45,7 +45,7 @@ class VariableSymbol: public Term, public TypeChangeable {
         /**
           @brief Prints the description of the variable to a stream, standard output by default 
           */
-        virtual void print(ostream * os, int indent=0) const;
+        virtual void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
         virtual void toxml(XmlWriter * writer) const;
 

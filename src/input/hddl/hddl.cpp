@@ -2122,7 +2122,7 @@ public:
                     return true;
                 }
                 le->setTime(new FluentNumber(engine, atof(n.kids[1].atom.c_str())));
-                dom->addRequirement(":durative-actions");
+                engine->getAPI()->addRequirement(":durative-actions");
                 *out = le;
             }
             return true;
@@ -2160,7 +2160,7 @@ public:
                 delete le;
                 tl->setInterval(t1, t2);
                 tl->setGap(gap);
-                dom->addRequirement(":durative-actions");
+                engine->getAPI()->addRequirement(":durative-actions");
                 *out = tl;
             }
             return true;
@@ -3101,7 +3101,7 @@ public:
      *   - `:effect` -> `setEffect` with timed effects.
      * A durative action also makes the domain temporal: the engine
      * only knows through `Domain::isTimed()`, which requires
-     * `:durative-actions` in the requirements (`Domain::addRequirement`).
+     * `:durative-actions` in the requirements (`PAPI::addRequirement`).
      */
     void buildActions(const vector<Node> & body) {
         const char * keys[] = { ":action", ":durative-action", 0 };
@@ -3117,7 +3117,7 @@ public:
                 int id = nameId(name);
                 PrimitiveTask * task = new PrimitiveTask(engine, id, newMeta(name));
                 if (durative)
-                    dom->addRequirement(":durative-actions");
+                    engine->getAPI()->addRequirement(":durative-actions");
                 Scope sc;
                 map<string, Node>::const_iterator pit = f.find(":parameters");
                 if (pit != f.end()) {
@@ -3540,7 +3540,7 @@ bool loadDomain(const std::string & text, const std::string & origin, Domain * d
     domain->setDomainName(define->kids[1].kids.size() > 1
                               ? define->kids[1].kids[1].atom.c_str()
                               : "domain");
-    domain->loaded = true;
+    domain->getEngine()->getAPI()->loaded = true;
 
     vector<Node> body;
     for (size_t i = 2; i < define->kids.size(); i++)
@@ -3557,7 +3557,7 @@ bool loadDomain(const std::string & text, const std::string & origin, Domain * d
     }
 
     Engine * engine = domain->getEngine();
-    Builder b(engine, domain, 0, diag, (int) engine->getAPI()->files.size());
+    Builder b(engine, domain, 0, diag, engine->sourceCount());
 
     vector<string> typeOrder;
     map<string, string> typeParents;
@@ -3572,8 +3572,8 @@ bool loadDomain(const std::string & text, const std::string & origin, Domain * d
     // warn (once per domain) when a :when/:forall effect uses it undeclared.
     // :durative-actions and :timed-initial-literals are passed to the engine:
     // it only knows a domain is temporal through Domain::isTimed(), which
-    // Domain::addRequirement sets for :durative-actions (:timed-initial-literals
-    // implies it, see Domain::hasRequirement).
+    // PAPI::addRequirement sets for :durative-actions (:timed-initial-literals
+    // implies it, see PAPI::hasRequirement).
     const Node * reqSec = findSection(body, ":requirements");
     if (reqSec) {
         for (size_t k = 1; k < reqSec->kids.size(); k++) {
@@ -3583,15 +3583,15 @@ bool loadDomain(const std::string & text, const std::string & origin, Domain * d
             if (req == ":conditional-effects")
                 b.conditionalEffects = true;
             else if (req == ":durative-actions" || req == ":timed-initial-literals")
-                domain->addRequirement(":durative-actions");
+                domain->getEngine()->getAPI()->addRequirement(":durative-actions");
         }
     }
     b.buildActions(body);
     b.buildTasks(body);
 
     // requirements: the engine only needs to know there is HTN
-    domain->addRequirement("strips");
-    domain->addRequirement(":htn-expansion");
+    domain->getEngine()->getAPI()->addRequirement("strips");
+    domain->getEngine()->getAPI()->addRequirement(":htn-expansion");
 
     // network checking, the same as the HPDL grammar does
     bool changes = true;
@@ -3659,7 +3659,7 @@ bool loadProblem(const std::string & text, const std::string & origin, Problem *
 
     Engine * engine = problem->getEngine();
     Domain * dom = engine->getDomain();
-    Builder b(engine, dom, problem, diag, (int) engine->getAPI()->files.size());
+    Builder b(engine, dom, problem, diag, engine->sourceCount());
     // recover the domain preconditions (needed to compile :goal)
     for (size_t a = 0; a < info.actionPreconditions.size(); a++) {
         vector<Node> forms;

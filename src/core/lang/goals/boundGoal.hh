@@ -24,7 +24,7 @@ class BoundGoal: public Goal
 	virtual void renameVars(Unifier*, VUndo*);
 	virtual pkey getTermId(const char*) const;
 	virtual bool hasTerm(int) const;
-	virtual void print(ostream*, int) const;
+	virtual void print(ostream*, int, const PrintOptions & opts = PrintOptions()) const;
 	virtual void toxml(XmlWriter * writer) const;
 
     protected:

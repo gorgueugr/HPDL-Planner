@@ -5,10 +5,6 @@
 #include "core/common/constants.hh"
 
 //Variables to control printing
-extern bool PRINT_NUMBERTYPE;
-extern bool PRINT_OBJECTTYPE;
-extern bool PRINT_DEFINEDTYPES;
-
 ForallEffect::ForallEffect(Engine * e, Effect * eff)
     : SessionObject(e), Effect(e), ParameterContainer(e)
 {
@@ -41,33 +37,20 @@ Expression * ForallEffect::clone(void) const
  return new ForallEffect(engine, this);
 }
 
-void ForallEffect::print(ostream * os, int indent) const
+void ForallEffect::print(ostream * os, int indent, const PrintOptions & opts) const
 {
 	string s(indent,' ');
-	bool PRINT_NUMBERTYPE2, PRINT_OBJECTTYPE2, PRINT_DEFINEDTYPES2;
-	
-	
-	
-	//Save the old values
-	PRINT_NUMBERTYPE2 = PRINT_NUMBERTYPE;
-	PRINT_OBJECTTYPE2 = PRINT_OBJECTTYPE;
-	PRINT_DEFINEDTYPES2 = PRINT_DEFINEDTYPES;
-	
-	//Set the new values
-	PRINT_NUMBERTYPE = true;
-	PRINT_OBJECTTYPE = true;
-	PRINT_DEFINEDTYPES = true;
+	// The parameters print with their types; the effect prints plain
+	PrintOptions sub = opts;
+	sub.numberType = true;
+	sub.objectType = true;
+	sub.definedTypes = true;
 		
 	*os << s << "(forall (";
-	for_each(parameters.begin(),parameters.end(),PrintKey(os, engine));
+	for_each(parameters.begin(),parameters.end(),PrintKey(os, engine, sub));
 	*os << ") " << endl;
 	
-	//Restore the previous values
-	PRINT_OBJECTTYPE = PRINT_OBJECTTYPE2;
-	PRINT_DEFINEDTYPES = PRINT_DEFINEDTYPES2;
-	PRINT_NUMBERTYPE = PRINT_NUMBERTYPE2;	
-	
-	effect->print(os,indent + NINDENT);
+	effect->print(os,indent + NINDENT, opts);
 	*os << s << ")";
 }
 
