@@ -16,7 +16,7 @@ class ImplyGoal: public Goal
 	virtual void renameVars(Unifier* u, VUndo* undo);
 	virtual pkey getTermId(const char* n) const;
 	virtual bool hasTerm(int id) const;
-	virtual void print(ostream* out, int nindent) const;
+	virtual void print(ostream* out, int nindent, const PrintOptions & opts = PrintOptions()) const;
 	virtual void toxml(XmlWriter * writer) const;
 	virtual Expression* clone(void) const;
 	/**

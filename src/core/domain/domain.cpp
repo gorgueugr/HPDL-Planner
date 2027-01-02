@@ -2,16 +2,8 @@
 #include "core/htn/primitivetask.hh"
 #include "core/htn/compoundtask.hh"
 #include "core/common/termTable.hh"
-#include "input/hpdl/MyLexer.hh"
+#include "core/unify/unify.hh"
 #include "core/common/constants.hh"
-
-//Global variables to control the printing
-bool PRINTING_FUNCTIONS = false;
-bool PRINTING_CONSTANTSLIST = false;
-bool PRINT_NUMBERTYPE = false;
-bool PRINT_OBJECTTYPE = false;
-bool PRINT_DEFINEDTYPES = false;
-bool PRINT_CONSTANTTYPE = false;
 
 Domain::~Domain()
 {
@@ -23,18 +15,6 @@ Domain::~Domain()
 }
 
 Domain::Domain(Engine * e) : SessionObject(e) {
-    errtyping = false;
-    errfluents = false;
-    errdisjunctive = false;
-    errexistential = false;
-    erruniversal = false;
-    errnegative = false;
-    errconditionals = false;
-    errmetatags = false;
-    errhtn = false;
-    errder = false;
-    errdurative=false;
-    loaded=false;
     ntypes=0;
     initTypes();
     istimed = false;
@@ -47,18 +27,6 @@ Domain::Domain(Engine * e) : SessionObject(e) {
 
 Domain::Domain(Engine * e, const char * n)
 : SessionObject(e), name(n) {
-    errtyping = false;
-    errfluents = false;
-    errdisjunctive = false;
-    errexistential = false;
-    erruniversal = false;
-    errnegative = false;
-    errconditionals = false;
-    errmetatags = false;
-    errhtn = false;
-    errder = false;
-    errdurative = false;
-    loaded=false;
     ntypes=0;
     initTypes();
     istimed = false;
@@ -209,43 +177,6 @@ vector<Task *> * Domain::getUnifyTask(TaskHeader * th,
     return vt;
 };
 
-void Domain::addRequirement(const char * requirement) {
-    if(!hasRequirement(requirement))
-        requirements.push_back(requirement);
-    if(!istimed && hasRequirement(":durative-actions"))
-        istimed = true;
-}
-
-bool Domain::hasRequirement(const char * requirement)
-{
-    vector<string>::const_iterator i;
-    for(i=requirements.begin(); i!= requirements.end();i++)
-        if(0==(*i).compare(requirement))
-            return true;
-
-    //special cases (implies).
-    if(strcmp(requirement,":strips") == 0 && hasRequirement(":adl"))
-        return true;
-    if(strcmp(requirement,":typing") == 0 && hasRequirement(":adl"))
-        return true;
-    if(strcmp(requirement,":negative-preconditions") == 0 && (hasRequirement(":adl") || hasRequirement(":quantified-preconditions")))
-        return true;
-    if(strcmp(requirement,":disjunctive-preconditions") == 0 && (hasRequirement(":adl") || hasRequirement(":quantified-preconditions")))
-        return true;
-    if(strcmp(requirement,":equality") == 0 && hasRequirement(":adl"))
-        return true;
-    if(strcmp(requirement,":quantified-preconditions") == 0 && hasRequirement(":adl"))
-        return true;
-    if(strcmp(requirement,":conditional-effects") == 0 && hasRequirement(":adl"))
-        return true;
-    if(strcmp(requirement,":durative-actions") == 0 && hasRequirement(":timed-initial-literals")){
-        return true;
-    }
-
-    return false;
-}
-
-
 void Domain::typeHierarchyToxml(XmlWriter * writer) const{
     writer->startTag("types");
     typetablecit i, e = typetable.end();
@@ -266,13 +197,9 @@ void Domain::toxml(XmlWriter * writer) const {
     writer->startTag("domain")
     ->addAttrib("name",name);
 
+    // the requirements are frontend parse state (PAPI), not model data:
+    // the domain XML keeps a empty <requirements> list
     writer->startTag("requirements");
-    vector<string>::const_iterator reqb,reqe;
-    reqe = requirements.end();
-    for(reqb=requirements.begin(); reqb != reqe; reqb++)
-        writer->startTag("requierement")
-        ->addAttrib("name",*reqb)
-        ->endTag();
     writer->endTag();
 
     typeHierarchyToxml(writer);

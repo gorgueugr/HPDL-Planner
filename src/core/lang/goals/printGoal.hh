@@ -27,7 +27,7 @@ class PrintGoal: public Goal, public ParameterContainer
 	       return (Expression *) new PrintGoal(engine, this);
 	   };
 
-           virtual void print(ostream * os, int indent=0) const{
+           virtual void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const{
 	       string s(indent,' ');
 
 	       *os << s;
@@ -40,9 +40,9 @@ class PrintGoal: public Goal, public ParameterContainer
 		   *os << "(not ";
 	       *os << "(:print" << endl;
 	       if(goal)
-		   goal->print(os,indent+NINDENT);
+		   goal->print(os,indent+NINDENT,opts);
 	       else if(!parameters.empty()){
-		   for_each(parameters.begin(),parameters.end(),PrintKey(os, engine));
+		   for_each(parameters.begin(),parameters.end(),PrintKey(os, engine, opts));
 	       }
 	       else
 		   *os << s << "   \"" << str<< "\"" << endl;

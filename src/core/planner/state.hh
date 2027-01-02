@@ -73,6 +73,8 @@ public:
   */
   inline ISTable * getLiteralTable(void) {return &Literaltable;};
 
+  inline const ISTable * getLiteralTable(void) const {return &Literaltable;};
+
   /**
    * Makes a clone of this object
    **/

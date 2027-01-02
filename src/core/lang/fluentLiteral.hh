@@ -31,7 +31,7 @@ class FluentLiteral: public Evaluable, public Literal
 	virtual ~FluentLiteral(void) {};
 	virtual Evaluable * cloneEvaluable(void) const;
 	virtual Literal * cloneL(void) const;
-	virtual void printEvaluable(ostream * os, int indent=0) const;
+	virtual void printEvaluable(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 	virtual void vcprint(ostream * os, int indent=0) const {printEvaluable(os,indent);};
 	virtual void toxmlEvaluable(XmlWriter * writer) const;
 	virtual pkey compGetTermId(const char * name) const;
@@ -42,7 +42,7 @@ class FluentLiteral: public Evaluable, public Literal
 	virtual pkey eval(const State* sta, const Unifier* u, Function ** f) const;
 	virtual bool isType(const Type * t) const;
 	virtual const char * toString(void) const {static string s; ostringstream os; printEvaluable(&os,0); s = os.str(); return s.c_str();}; 
-	virtual void printL(ostream * os, int indent=0) const {printEvaluable(os,indent);};
+	virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const {printEvaluable(os,indent,opts);};
 	virtual void toxmlL(XmlWriter * writer) const {toxmlEvaluable(writer);};
 	virtual bool getPol(void) const {return true;};
 	virtual void setPol(bool t){};

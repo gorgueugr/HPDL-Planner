@@ -50,7 +50,12 @@ class PyDefFunction: public Literal
        * Distinguishes between normal definitions and
        * python function definitions.
        */
-      inline bool isPython(void) const {return code != 0;};
+      virtual bool isPython(void) const {return code != 0;};
+
+      /**
+       * Opaque handle of the compiled code (core Literal hook, see AxiomEvaluator).
+       */
+      virtual void * pythonCode(void) const {return (void *) code;};
 
       /**
        * Sets the code of a python function.
@@ -77,7 +82,7 @@ class PyDefFunction: public Literal
       /**
        * Prints a description of the object to an output stream.
        */
-      virtual void printL(ostream * os, int indent=0) const;
+      virtual void printL(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
       virtual void vcprint(ostream * os, int indent=0) const {printL(os,indent);};
 
@@ -132,6 +137,12 @@ class PyDefFunction: public Literal
 	@brief Returns true if the term is of the given type, false otherwise
 	*/
       virtual bool isType(const Type *t) const {for(typecit i=types.begin(); i!= types.end(); i++) if((*i)->isSubTypeOf(t)) return true; return false;};
+
+      /**
+       * Core Literal hook (see FluentLiteral::isType): a python function
+       * definition checks its own type table.
+       */
+      virtual bool matchesType(const Type *t) const {return isType(t);};
 
       virtual bool hasType(const Type *t) const {for(typecit i=types.begin(); i!= types.end(); i++) if((*i)->equal(t)) return true; return false;};
 

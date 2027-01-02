@@ -169,6 +169,12 @@ void JsonPlanWriter::write(Plan * plan, const PlanStatistics & stats, ostream * 
     out << "    \"nodes\": " << stats.nodes << "," << endl;
     out << "    \"expansions\": " << stats.expansions << "," << endl;
     out << "    \"inferences\": " << stats.inferences << "," << endl;
+    out << "    \"iterations\": " << stats.iterations << "," << endl;
+    out << "    \"generated\": " << stats.generated << "," << endl;
+    out << "    \"expanded\": " << stats.expanded << "," << endl;
+    out << "    \"frontier_peak\": " << stats.frontier_peak << "," << endl;
+    out << "    \"closed\": " << stats.closed << "," << endl;
+    out << "    \"pruned\": " << stats.pruned << "," << endl;
     out << "    \"planning_time_ticks\": " << stats.planning_ticks << "," << endl;
     out << "    \"planning_time_seconds\": "
         << (stats.planning_time_seconds > 0 ? stats.planning_time_seconds : 0.0)

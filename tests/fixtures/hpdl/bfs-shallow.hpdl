@@ -1,0 +1,25 @@
+(define (domain bfs-shallow)
+  (:requirements :strips :htn-expansion)
+  (:predicates (ready) (mid) (done))
+
+  (:action short
+     :parameters ()
+     :precondition (ready)
+     :effect (done))
+
+  (:action step1
+     :parameters ()
+     :precondition (ready)
+     :effect (mid))
+
+  (:action step2
+     :parameters ()
+     :precondition (mid)
+     :effect (done))
+
+  (:task do-it
+     :parameters ()
+     (:method m-long
+        :tasks ( (step1) (step2) ))
+     (:method m-short
+        :tasks ( (short) ))))

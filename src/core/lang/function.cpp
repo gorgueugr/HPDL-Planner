@@ -20,13 +20,13 @@ Literal * Function::cloneL(void) const{
     return new Function(engine, this);
 };
 
-void Function::printL(ostream * os, int indent) const 
+void Function::printL(ostream * os, int indent, const PrintOptions & opts) const 
 {
     string s(indent,' '); 
     *os << s << "(= ";
-    headerPrint(os);
+    headerPrint(os, opts);
     *os << s;
-    engine->getTermTable()->print(value,os);
+    engine->getTermTable()->print(value, os, 0, opts);
     *os << ")";
 };
 

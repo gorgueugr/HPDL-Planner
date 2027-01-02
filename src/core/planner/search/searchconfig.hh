@@ -10,7 +10,9 @@
  * the limits that used to be set field by field on Plan from main. It is the
  * single place the CLI (and future callers) describe "how to search"; the
  * defaults are the historical behaviour: dfs + lifo + zero (no guidance) and
- * no limits.
+ * no limits. BreadthFirstSearch consumes the frontier discipline and the
+ * heuristic (main defaults bfs to fifo); the other strategies accept them as
+ * part of the configuration.
  *
  * The limits mirror the Plan flags of the same name (<= 0 means no limit, as
  * in the planner today). main.cpp still assigns them to the Plan flags to

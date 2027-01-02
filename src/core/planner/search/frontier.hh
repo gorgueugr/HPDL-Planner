@@ -14,9 +14,9 @@ class StackNode;
  * depth-first strategy does not consume it: its stack is Plan::stack, because
  * that vector is also the context chain the model and Plan's own accessors
  * (getContext, getCurrentAgenda, the decomposition-tree copy) read during the
- * search, and replacing it would put that invariant at risk. The port is the
- * contract future best-first / breadth-first strategies share, with the same
- * LIFO discipline available as a detached adapter (LifoFrontier).
+ * search, and replacing it would put that invariant at risk. BreadthFirstSearch
+ * reads its name() to choose between FIFO and LIFO path ordering; the same
+ * LIFO discipline is available as a detached adapter (LifoFrontier).
  *
  * Ownership: the adapter returned by Frontiers::create() is heap-allocated;
  * the caller owns it (SearchConfig hands it to Plan, which owns it, see
@@ -25,6 +25,9 @@ class StackNode;
 class Frontier {
     public:
         virtual ~Frontier(void) {}
+
+        /** Short name for diagnostics and --frontier configuration. */
+        virtual const char * name(void) const = 0;
 
         /** Adds a context to the open list. */
         virtual void push(StackNode * node) = 0;
@@ -42,6 +45,7 @@ class Frontier {
 /** LIFO frontier: pop returns the most recently pushed context (DFS order). */
 class LifoFrontier : public Frontier {
     public:
+        virtual const char * name(void) const { return "lifo"; }
         virtual void push(StackNode * node);
         virtual StackNode * pop(void);
         virtual bool empty(void) const;
@@ -54,6 +58,7 @@ class LifoFrontier : public Frontier {
 /** FIFO frontier: pop returns the oldest pushed context (BFS order). */
 class FifoFrontier : public Frontier {
     public:
+        virtual const char * name(void) const { return "fifo"; }
         virtual void push(StackNode * node);
         virtual StackNode * pop(void);
         virtual bool empty(void) const;

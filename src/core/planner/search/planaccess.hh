@@ -5,12 +5,16 @@
 #include <vector>
 
 #include "core/planner/stacknode.hh"
+#include "core/planner/search/rng.hh"
+#include "core/planner/search/searchmetrics.hh"
 
 class Plan;
 class StackNode;
 class TaskNetwork;
 class Domain;
 class STP;
+class Frontier;
+class Heuristic;
 
 /**
  * Narrow accessor to Plan's search internals, for the search strategies in
@@ -52,6 +56,37 @@ class PlanSearchAccess {
 
         /** Search start clock used by FLAG_TLIMIT (Plan::TSTART). */
         static clock_t startTime(Plan * plan);
+
+        /** Injected open-list adapter (Plan::frontier, owned by Plan). */
+        static const Frontier * frontier(Plan * plan);
+
+        /** Injected heuristic adapter (Plan::heuristic, owned by Plan). */
+        static const Heuristic * heuristic(Plan * plan);
+
+        /** Real search metrics of the running strategy (Plan::searchMetrics). */
+        static SearchMetrics & searchMetrics(Plan * plan);
+
+        /** Session RNG state, for deterministic replay in BFS/IDS. */
+        static PlannerRngState randomState(Plan * plan);
+        static void setRandomState(Plan * plan, const PlannerRngState & state);
+
+        /**
+         * Undoes a generated context (garbage-collecting the term table when
+         * it grew too much) and frees it, as the DFS loop does on backtracking.
+         */
+        static void releaseContext(Plan * plan, StackNode * context);
+
+        /**
+         * Rewinds the search to the initial plan state: every active context
+         * is undone (deepest first) and released, and the state, task network,
+         * temporal network and root context are rebuilt from the problem, as
+         * Plan::init()/solve() do before the strategy starts. Counters and
+         * timers are kept so limits and statistics cover the whole search.
+         *
+         * A stateful strategy with an open list (BreadthFirstSearch) uses it
+         * to replay a frontier path from the root.
+         */
+        static void restart(Plan * plan);
 };
 
 #endif

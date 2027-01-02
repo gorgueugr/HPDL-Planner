@@ -2,6 +2,7 @@
 #define HPDL_ENGINE_ENGINE_HH
 
 #include <string>
+#include <vector>
 #include <sstream>
 #include <iosfwd>
 
@@ -10,6 +11,9 @@ class Problem;
 class TermTable;
 class Plan;
 class PAPI;
+class AxiomEvaluator;
+class TreePrinter;
+class ModelParserPort;
 
 /**
  * Planner session.
@@ -19,8 +23,9 @@ class PAPI;
  *  - the error stream of the session;
  *  - the planner state (the Plan) and its identifier counter;
  *
- * parse() delegates to the parsing adapter (PAPI) and adopts the model
- * it creates. PAPI lends those pointers: the Engine frees them.
+ * parse() delegates to the parsing adapter (the ModelParserPort installed by
+ * main.cpp, implemented by PAPI in input/) and adopts the model it creates.
+ * The adapter lends those pointers: the Engine frees them.
  *
  * Every model object knows the session it belongs to (SessionObject).
  * The grammar and the core receive the Engine explicitly; there is no
@@ -36,7 +41,19 @@ class Engine {
         Domain * getDomain(void) const;
         Problem * getProblem(void) const;
         TermTable * getTermTable(void) const;
-        PAPI * getAPI(void) const { return api; }
+        PAPI * getAPI(void) const;
+
+        /** Installs the parsing adapter (the session owns it). */
+        void setParser(ModelParserPort * p);
+        ModelParserPort * getParser(void) const { return parser; }
+
+        /** Optional port for the Python axioms/functions (0 = none). */
+        AxiomEvaluator * getAxiomEvaluator(void) const { return evaluator; }
+        void setAxiomEvaluator(AxiomEvaluator * e) { evaluator = e; }
+
+        /** Optional port for the `-t` decomposition tree format (0 = silent). */
+        TreePrinter * getTreePrinter(void) const { return tree_printer; }
+        void setTreePrinter(TreePrinter * p) { tree_printer = p; }
         bool hasErrors(void) const;
 
         /** Error stream of this session. */
@@ -48,6 +65,11 @@ class Engine {
         /** Plan the session is working on right now (0 if there is none). */
         Plan * getCurrentPlan(void) const { return current ? current : plan; }
         void setCurrentPlan(Plan * p) { current = p; }
+
+        /** Registry of source files the model was read from (diagnostics). */
+        int recordSource(const std::string & name);
+        const std::string & sourceName(int id) const;
+        int sourceCount(void) const { return (int) sources.size(); }
 
         /** Identifier counter of the session. */
         int takeId(void) { return next_id++; }
@@ -61,13 +83,16 @@ class Engine {
 
         void adopt(void);
 
-        PAPI * api;
+        ModelParserPort * parser;
+        AxiomEvaluator * evaluator;
+        TreePrinter * tree_printer;
         Domain * domain;
         Problem * problem;
         TermTable * termtable;
         Plan * plan;
         Plan * current;
         std::ostream * err_stream;
+        std::vector<std::string> sources;
         int next_id;
 };
 

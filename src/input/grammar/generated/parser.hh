@@ -209,7 +209,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 211 "src/input/grammar/parser.yy"
+#line 212 "src/input/grammar/parser.yy"
 
         void * otype;
         const void * cotype;

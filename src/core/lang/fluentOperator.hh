@@ -46,7 +46,7 @@ class FluentOperator: public Evaluable
 
 	const char * printOp(Operation c) const;
 
-	void printEvaluable(ostream * os, int indent) const;
+	void printEvaluable(ostream * os, int indent, const PrintOptions & opts = PrintOptions()) const;
 
 	void toxmlEvaluable(XmlWriter * writer) const;
 

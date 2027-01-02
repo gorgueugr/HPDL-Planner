@@ -11,16 +11,16 @@ adapter (`src/output/`) only reads a solved `Plan`.
 
 | Folder | Responsibility |
 |---|---|
-| `common/` | Base types: `Term`, `Type`, `TermTable`, symbol classes, `ParameterContainer`, `Header`, `Meta`/`Tag`, constants, clock, evaluable/expression/unifiable interfaces. |
+| `common/` | Base types: `Term`, `Type`, `TermTable`, symbol classes, `ParameterContainer`, `Header`, `Meta`/`Tag`, constants, clock, time units (`timeunits.hh`), print options (`printoptions.hh`), evaluable/expression/unifiable interfaces. |
 | `lang/` | Domain language: `Literal`, `Fluent*`, `Function`, `Axiom`, `TextTag`, plus `goals/` and `effects/`. |
 | `htn/` | HTN model: `Task`, `CompoundTask`, `PrimitiveTask`, `TaskHeader`, `Method`, `TaskNetwork`. |
 | `domain/` | `Domain` (types, predicates, actions, tasks, methods, axioms) and `Problem` (objects, initial state, goal task network, metainfo). |
-| `engine/` | Session: `Engine` owns the model, error stream, plan and id counter; `SessionObject` is the virtual base pointing to its `Engine`. |
+| `engine/` | Session: `Engine` owns the model, error stream, plan and id counter; `SessionObject` is the virtual base pointing to its `Engine`. Ports carried optionally by the session: `ModelParserPort` (parsing adapter), `AxiomEvaluator` (Python axioms/functions), `TreePrinter` (`-t` tree format). |
 | `planner/` | The search: `Plan`, `StackNode`, `State`, `Causal`/`CausalTable`, `Selector`, and the `search/` ports. |
 | `constraints/` | Temporal constraint network: `STP`/TCNM with AC3 propagation, `TimeInterval`, `TimeStamped`. |
 | `unify/` | Unification of terms (`unify`, `unifier`, `unifierTable`). |
 | `undo/` | Backtracking undo log (`UndoElement` and the `undo*` change records). |
-| `debug/` | Integrated debugger (`Debugger`, used by `-g`). |
+| `debug/` | Integrated debugger (`Debugger`, used by `-g`); the command interpreter is a port (`commandparser.hh`) implemented in `input/hpdl`. |
 
 ## Dependency direction
 
@@ -33,7 +33,15 @@ adapter (`src/output/`) only reads a solved `Plan`.
   or `main.cpp`; the plan is rendered by `output/planwriter` or by the `toxml`
   methods of the model objects.
 - `input/` depends on `core/`; `core/` must never depend on `input/`'s
-  language-specific frontends.
+  language-specific frontends. The parsing adapter (`ModelParserPort`), the
+  Python evaluator (`AxiomEvaluator`) and the `-t` tree printer (`TreePrinter`)
+  are ports the session receives from `main.cpp`; the core only sees their
+  interfaces.
+- The model keeps its text hooks (`print`, `printHead`, `printL`, ...) but the
+  HPDL/HDDL text of the tasks and the plan/tree formats are implemented in
+  `output/modelwriter.cpp` and `output/treewriter.cpp`. The only `output/`
+  include left in the core is `output/xmlwriter.hh` (the `toxml` exception).
+  The invariant test `sin_fugas_core` protects all of this.
 
 ## Adding code here
 

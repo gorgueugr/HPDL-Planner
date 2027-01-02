@@ -1035,7 +1035,195 @@ t_search_desconocida() {
         ok "search: nombre desconocido no escribe fichero de plan"
     fi
     out="$({ "$BIN" --search list 2>&1; } | tr -d '\r')"
-    has "search: --search list lista las estrategias" "$out" "Available search strategies: dfs"
+    has "search: --search list lista las estrategias" "$out" "Available search strategies: dfs bfs ids dls"
+}
+# BFS (--search bfs): it returns the shallowest plan. The blocks fixture must
+# give the same plan as DFS; the bfs-shallow fixture has two methods, the
+# first one (chosen by DFS) takes two actions and the second one a single
+# action, so DFS returns (step1 step2) and BFS returns (short).
+t_search_bfs() {
+    local got
+    got="$(plan --seed 1 --search bfs -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: --search bfs da el plan de blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 1 --search bfs -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: --search bfs devuelve el plan mas superficial" "$got" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    got="$(plan --seed 1 --search dfs -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: dfs explora primero el metodo largo" "$got" \
+       "$(cat "$EXP/bfs-shallow-dfs.plan")"
+}
+# IDS (--search ids): iterative deepening DFS, also shallowest-first and with
+# DFS memory. It must return the short method on bfs-shallow, the same blocks
+# plan, honour --depth_limit as the deepest bound (limit 1 cannot expand past
+# the root) and terminate with no plan on an unsolvable tree (ciclo).
+t_search_ids() {
+    local got
+    got="$(plan --seed 1 --search ids -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: --search ids da el plan de blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 1 --search ids -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: --search ids devuelve el plan mas superficial" "$got" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    got="$(plan --seed 1 --search ids --depth_limit 1 \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: ids respeta --depth_limit como cota maxima" "$got" ""
+    got="$(plan --seed 1 --search ids -d "$FIX_HPDL/ciclo.hpdl" \
+        -p "$FIX_HPDL/ciclo-problem.hpdl")"
+    eq "search: ids termina sin plan en un arbol sin solucion" "$got" ""
+}
+# DLS (--search dls): one depth-limited DFS pass. Without a limit it returns
+# the DFS plan; with --depth_limit it cannot expand past the bound, so a small
+# bound on bfs-shallow yields no plan and a sufficient one the DFS (long) plan.
+t_search_dls() {
+    local got
+    got="$(plan --seed 1 --search dls -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: --search dls da el plan de blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 1 --search dls --depth_limit 2 \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: dls respeta --depth_limit" "$got" ""
+    got="$(plan --seed 1 --search dls --depth_limit 10 \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: dls con cota suficiente da el plan de dfs" "$got" \
+       "$(cat "$EXP/bfs-shallow-dfs.plan")"
+}
+# CLI configuration of the remaining search ports: --frontier, --heuristic
+# and --selector list/validate names, and BFS consumes frontier and heuristic.
+t_search_config() {
+    local out got a b
+    out="$({ "$BIN" --frontier list 2>&1; } | tr -d '\r')"
+    has "search: --frontier list lista las fronteras" "$out" \
+        "Available frontiers: lifo fifo"
+    out="$({ "$BIN" --heuristic list 2>&1; } | tr -d '\r')"
+    has "search: --heuristic list lista las heuristicas" "$out" \
+        "Available heuristics: zero goal_count agenda_size plan_cost"
+    out="$({ "$BIN" --selector list 2>&1; } | tr -d '\r')"
+    has "search: --selector list lista los selectores" "$out" \
+        "Available selectors: default agenda_fifo most_constrained random_methods"
+
+    out="$({ "$BIN" --frontier whatever -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl" 2>&1; } | tr -d '\r')"
+    has "search: frontera desconocida se rechaza" "$out" "unknown frontier 'whatever'"
+    lack "search: frontera desconocida no genera plan" "$out" ":action "
+    out="$({ "$BIN" --heuristic whatever -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl" 2>&1; } | tr -d '\r')"
+    has "search: heuristica desconocida se rechaza" "$out" "unknown heuristic 'whatever'"
+    lack "search: heuristica desconocida no genera plan" "$out" ":action "
+    out="$({ "$BIN" --selector whatever -d "$ROOT/examples/blocks.hpdl" \
+        -p "$ROOT/examples/blocks-problem.hpdl" 2>&1; } | tr -d '\r')"
+    has "search: selector desconocido se rechaza" "$out" "unknown selector 'whatever'"
+    lack "search: selector desconocido no genera plan" "$out" ":action "
+
+    got="$(plan --seed 1 --search bfs --heuristic agenda_size \
+        -d "$ROOT/examples/blocks.hpdl" -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: bfs con heuristica agenda_size da el plan de blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 1 --search bfs --heuristic goal_count \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: bfs con heuristica goal_count da el plan superficial" "$got" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    got="$(plan --seed 1 --search bfs --frontier fifo \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: bfs --frontier fifo es amplitud" "$got" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    got="$(plan --seed 1 --search bfs --frontier lifo \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: bfs --frontier lifo es profundidad" "$got" \
+       "$(cat "$EXP/bfs-shallow-dfs.plan")"
+
+    got="$(plan --seed 7 --selector agenda_fifo \
+        -d "$ROOT/examples/blocks.hpdl" -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: selector agenda_fifo resuelve blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    got="$(plan --seed 7 --selector most_constrained \
+        -d "$ROOT/examples/blocks.hpdl" -p "$ROOT/examples/blocks-problem.hpdl")"
+    eq "search: selector most_constrained resuelve blocks" "$got" \
+       "$(cat "$EXP/blocks.plan")"
+    a="$(plan --seed 5 --selector random_methods \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    b="$(plan --seed 5 --selector random_methods \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: selector random_methods es determinista con --seed" "$a" "$b"
+    if [ -n "$a" ]; then ok "search: selector random_methods produce un plan"
+    else no "search: selector random_methods produce un plan" "plan vacio"; fi
+}
+# Deterministic replay of the session RNG: BFS/IDS with the random_methods
+# selector replay the same choices from the root and still return the
+# shallowest plan on bfs-shallow.
+t_search_random_replay() {
+    local a b
+    a="$(plan --seed 5 --search bfs --selector random_methods \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    b="$(plan --seed 5 --search bfs --selector random_methods \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: bfs replay determinista con selector aleatorio" "$a" "$b"
+    eq "search: bfs replay aleatorio da el plan superficial" "$a" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+    a="$(plan --seed 5 --search ids --selector random_methods \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    b="$(plan --seed 5 --search ids --selector random_methods \
+        -d "$FIX_HPDL/bfs-shallow.hpdl" -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    eq "search: ids replay determinista con selector aleatorio" "$a" "$b"
+    eq "search: ids replay aleatorio da el plan superficial" "$a" \
+       "$(cat "$EXP/bfs-shallow.plan")"
+}
+# Search statistics: JSON/XML expose the real metrics (iterations, generated,
+# expanded, frontier_peak, closed, pruned), BFS closed list/frontier is used,
+# its node counter is not inflated by path replays, and IDS reports per-pass
+# counters in verbose mode.
+t_search_stats() {
+    local out
+    run --seed 1 --search bfs -j "$TMP/bfs.json" \
+        -d "$ROOT/examples/blocks.hpdl" -p "$ROOT/examples/blocks-problem.hpdl" >/dev/null
+    if [ ! -f "$TMP/bfs.json" ]; then
+        no "search: bfs escribe estadisticas json" "no existe $TMP/bfs.json"; return
+    fi
+    out="$(cat "$TMP/bfs.json")"
+    has "stats: json iterations" "$out" '"iterations": 1'
+    has "stats: json generated" "$out" '"generated":'
+    has "stats: json expanded" "$out" '"expanded":'
+    has "stats: json frontier_peak" "$out" '"frontier_peak":'
+    has "stats: json closed" "$out" '"closed":'
+    has "stats: json pruned" "$out" '"pruned":'
+    if command -v python3 >/dev/null 2>&1; then
+        python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["statistics"]; assert d["iterations"]==1 and d["generated"]>0 and d["expanded"]>0 and d["frontier_peak"]>0 and d["closed"]>0 and d["nodes"]==d["generated"], d' "$TMP/bfs.json" \
+            && ok "stats: bfs metricas reales sin inflar nodeCounter" \
+            || no "stats: bfs metricas reales sin inflar nodeCounter" "valores inesperados"
+    fi
+    run --seed 1 --search ids -j "$TMP/ids.json" \
+        -d "$ROOT/examples/blocks.hpdl" -p "$ROOT/examples/blocks-problem.hpdl" >/dev/null
+    if [ ! -f "$TMP/ids.json" ]; then
+        no "search: ids escribe estadisticas json" "no existe $TMP/ids.json"; return
+    fi
+    out="$(cat "$TMP/ids.json")"
+    has "stats: ids json iterations" "$out" '"iterations":'
+    if command -v python3 >/dev/null 2>&1; then
+        python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["statistics"]; assert d["iterations"]>1 and d["generated"]>0 and d["expanded"]>0 and d["closed"]>0, d' "$TMP/ids.json" \
+            && ok "stats: ids itera y acumula metricas" \
+            || no "stats: ids itera y acumula metricas" "valores inesperados"
+    fi
+    out="$(run --seed 1 --search ids -v -d "$FIX_HPDL/bfs-shallow.hpdl" \
+        -p "$FIX_HPDL/bfs-shallow-problem.hpdl")"
+    has "stats: ids verbose contadores por iteracion" "$out" \
+        "Iterative deepening: depth limit 1, generated"
+    has "stats: ids verbose profundiza" "$out" "depth limit 3, generated"
+    run --seed 1 --search bfs -x "$TMP/bfs.xml" \
+        -d "$ROOT/examples/blocks.hpdl" -p "$ROOT/examples/blocks-problem.hpdl" >/dev/null
+    if [ -f "$TMP/bfs.xml" ]; then
+        out="$(cat "$TMP/bfs.xml")"
+        has "stats: xml search_iterations" "$out" 'search_iterations="1"'
+        has "stats: xml search_generated" "$out" 'search_generated='
+    fi
 }
 
 # --------------------------------------------------------------------------
@@ -1067,7 +1255,8 @@ t_sin_python2() {
 t_layout() {
     local missing="" d
     # the core (hexagon): everything the engine needs, without I/O
-    for d in common lang lang/goals lang/effects htn domain planner planner/search constraints unify undo \
+    for d in common lang lang/goals lang/effects htn domain planner planner/search \
+             planner/search/dfs planner/search/bfs planner/search/ids planner/search/dls constraints unify undo \
              engine debug; do
         [ -d "$ROOT/src/core/$d" ] || missing="$missing src/core/$d"
     done
@@ -1077,11 +1266,25 @@ t_layout() {
     done
     for f in main.cpp input/papi.hh input/papi.cpp input/modelloader.hh input/modelloader.cpp \
              input/grammar/parser.yy input/grammar/lexer.ll \
+             input/hpdl/debugparser.hh input/hpdl/debugparser.cpp \
+             input/hpdl/texttag.hh input/hpdl/texttag.cpp \
              output/planwriter.hh output/planwriter.cpp output/planwriters.hh \
+             output/modelwriter.cpp output/treewriter.cpp \
              output/xmlwriter.hh output/xmlwriter.cpp \
              core/lang/textTag.hh core/lang/textTag.cpp \
+             core/common/timeunits.hh core/common/timeunits.cpp \
+             core/engine/axiomevaluator.hh core/engine/modelparser.hh core/debug/commandparser.hh \
+             core/common/printoptions.hh core/planner/planstatistics.hh core/planner/treeprinter.hh \
              core/planner/search/searchstrategy.hh core/planner/search/searchstrategy.cpp \
-             core/planner/search/dfssearch.hh core/planner/search/dfssearch.cpp \
+             core/planner/search/dfs/dfssearch.hh core/planner/search/dfs/dfssearch.cpp \
+             core/planner/search/dfs/dfspass.hh core/planner/search/dfs/dfspass.cpp \
+             core/planner/search/bfs/bfssearch.hh core/planner/search/bfs/bfssearch.cpp \
+             core/planner/search/ids/idssearch.hh core/planner/search/ids/idssearch.cpp \
+             core/planner/search/dls/dlssearch.hh core/planner/search/dls/dlssearch.cpp \
+             core/planner/search/agendaprep.hh core/planner/search/agendaprep.cpp \
+             core/planner/search/rng.hh \
+             core/planner/search/searchmetrics.hh \
+             core/planner/search/statefingerprint.hh core/planner/search/statefingerprint.cpp \
              core/planner/search/frontier.hh core/planner/search/frontier.cpp \
              core/planner/search/heuristic.hh core/planner/search/heuristic.cpp \
              core/planner/search/searchconfig.hh core/planner/search/planaccess.hh \
@@ -1095,6 +1298,32 @@ t_sin_flex_bison_en_cmake() {
     if grep -qE 'find_package\(\s*(FLEX|BISON)' "$ROOT/CMakeLists.txt"; then
         no "el build no exige flex ni bison" "CMakeLists.txt los busca"
     else ok "el build no exige flex ni bison (usa grammar/generated/)"; fi
+}
+# The hexagon (src/core) must not depend on the frontends nor on the
+# presentation layer, nor carry the syntax of an input language:
+#  - no #include "input/..." or "bindings/...": the parsing adapter (PAPI)
+#    and the Python evaluator are ports installed from main.cpp;
+#  - no #include "output/..." except output/xmlwriter.hh, the documented
+#    toxml exception of the model objects;
+#  - no getAPI()-> : the core only hands the opaque PAPI pointer back to input;
+#  - no HPDL/HDDL task/plan syntax tokens: the model's text serialization lives
+#    in output/modelwriter.cpp and the plan/tree formats in output/planwriter
+#    and output/treewriter.cpp.
+t_sin_fugas_core() {
+    local hits
+    hits="$(grep -rnE '#include "(input|bindings)/' "$ROOT/src/core" 2>/dev/null \
+            | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core no incluye input/ ni bindings/" "$hits" ""
+    hits="$(grep -rnE '#include "output/' "$ROOT/src/core" 2>/dev/null \
+            | grep -v '#include "output/xmlwriter.hh"' | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core solo incluye output/xmlwriter.hh (excepcion toxml)" "$hits" ""
+    hits="$(grep -rnE 'getAPI\(\)->' "$ROOT/src/core" 2>/dev/null \
+            | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core no llama a getAPI()->" "$hits" ""
+    hits="$(grep -rnE '(:inline|:action|:unexpanded|:durative-action|:task\b|:method\b|:parameters|:precondition|:condition\b|:effect\b|:duration|:tasks\b|noop-empty|Lista de tareas|Tarea:)' \
+            "$ROOT/src/core" --include='*.cpp' --include='*.hh' 2>/dev/null \
+            | sed "s|$ROOT/||" | tr '\n' ' ')"
+    eq "core sin tokens de sintaxis HPDL/HDDL del modelo de tareas" "$hits" ""
 }
 t_sin_bridge() {
     local hits
@@ -1222,7 +1451,7 @@ plan_hddl_types_multi lack_hddl_types_multi
 plan_hddl_htn_goal lack_hddl_htn_goal
 plan_iteracion plan_over_all plan_over_all_and ciclo_sin_avance parse_hddl plan_bloques determinismo rechaza_goal_plano rechaza_sintaxis rechaza_dominio_incorrecto
 salida_texto salida_xml salida_xml_temporal salida_json arbol arbol_hddl format_output format_output_repeat format_output_order
-panda_valida search_dfs_por_defecto search_desconocida includes_resueltos gramatica_sincronizada
+panda_valida search_dfs_por_defecto search_desconocida search_bfs search_ids search_dls search_config search_random_replay search_stats includes_resueltos gramatica_sincronizada sin_fugas_core
 sin_python2 layout sin_flex_bison_en_cmake parser_reproducible sin_bridge sin_arbol_viejo
 sin_hpdl_anidado estandar_cpp23 sin_idioms_cpp98 sin_check_key sin_codigo_muerto plan_undo_readd plan_method_no_subtasks plan_dup_agenda tree_numbering"
 

@@ -1,4 +1,5 @@
 #include "bindings/python/pyDefFunction.hh"
+#include "input/papi.hh"
 
 PyDefFunction::PyDefFunction(Engine * e, int id, int mid) 
     : SessionObject(e), Literal(e, id,mid) 
@@ -22,7 +23,7 @@ PyDefFunction::~PyDefFunction(void)
 };
 
 
-void PyDefFunction::printL(ostream * os, int indent) const 
+void PyDefFunction::printL(ostream * os, int indent, const PrintOptions & opts) const 
 {
     string s(indent,' '); 
     *os << s << "(= ";

@@ -63,4 +63,47 @@ class Selector{
 	virtual int selectUnification(Plan * plan);
 };
 
+/**
+ * Agenda FIFO policy: expands the oldest pending task (agenda.front())
+ * instead of the default LIFO choice (agenda.back()).
+ */
+class AgendaFifoSelector : public Selector {
+    public:
+        virtual int selectFromAgenda(Plan * plan);
+};
+
+/**
+ * Most-constrained agenda policy: picks the pending task with the fewest
+ * candidate tasks in the domain (MetaTH::candidates), breaking ties by the
+ * number of ground parameters and then by the most recent agenda entry.
+ */
+class MostConstrainedSelector : public Selector {
+    public:
+        virtual int selectFromAgenda(Plan * plan);
+};
+
+/**
+ * Random method policy: chooses the method to expand uniformly from the
+ * session RNG (Plan::nextRandom, seeded by --seed and replayed safely by
+ * BFS/IDS). Used as an example of a branching policy that changes the plan.
+ */
+class RandomMethodsSelector : public Selector {
+    public:
+        virtual int selectMethod(Plan * plan);
+};
+
+/** Selector registry/factory by name. */
+class Selectors {
+    public:
+        /**
+         * Creates the selector registered under `name` ("default",
+         * "agenda_fifo", "most_constrained", "random_methods"), or 0 if no
+         * selector has that name. The caller owns the returned object.
+         */
+        static Selector * create(const std::string & name);
+
+        /** Registered selector names in listing order. */
+        static std::vector<std::string> names(void);
+};
+
 #endif /* SELECTOR_HH */

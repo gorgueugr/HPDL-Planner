@@ -1,6 +1,5 @@
 #include "core/planner/stacknode.hh"
 #include "core/lang/function.hh"
-#include "input/papi.hh"
 #include "core/domain/problem.hh"
 #include "core/planner/causalTable.hh"
 #include "core/planner/plan.hh"

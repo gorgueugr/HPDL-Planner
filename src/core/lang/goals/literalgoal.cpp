@@ -4,11 +4,11 @@
 #include "core/planner/state.hh"
 #include "core/common/constants.hh"
 #include "core/domain/domain.hh"
-#include "input/papi.hh"
 #include "core/domain/problem.hh"
 #include "core/lang/effects/literaleffect.hh"
 #include "core/lang/goals/literalgoal.hh"
 #include "core/planner/plan.hh"
+#include "core/unify/unify.hh"
 
 int mCounter=0;
 
@@ -35,19 +35,19 @@ Expression *LiteralGoal::clone(void) const
     return new LiteralGoal(engine, this);
 }
 
-void LiteralGoal::print(ostream * os, int indent) const
+void LiteralGoal::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
 
     *os << s;
     if(isTimed()){
         *os << "(";
-        time->print(os,0);
+        time->print(os,0,opts);
         *os << " ";
     }
     if(!polarity)
         *os << "(not ";
-    headerPrint(os);
+    headerPrint(os, opts);
     if(!getPolarity())
         *os << ")";
     if(isTimed())
@@ -421,7 +421,7 @@ bool LiteralGoal::isReachable(ostream * err, bool inheritPolarity) const
         *err << "Warning Literal: ";
         print(err,0);
         *err << " may be not reachable, defined near or in: ";
-        *err << "[" << engine->getAPI()->files[engine->getDomain()->metainfo[getMetaId()]->fileid] << "]";
+        *err << "[" << engine->sourceName(engine->getDomain()->metainfo[getMetaId()]->fileid) << "]";
         *err << ":" << engine->getDomain()->metainfo[getMetaId()]->linenumber << endl;
         return false;
     }

@@ -21,20 +21,20 @@ Expression * AndGoal::clone(void) const
     return new AndGoal(engine, this);
 }
 
-void AndGoal::print(ostream * os, int indent) const
+void AndGoal::print(ostream * os, int indent, const PrintOptions & opts) const
 {
 	string s(indent,' ');
 
 	*os << s;
 	if(isTimed()){
 	    *os << "(";
-	    time->print(os,0);
+	    time->print(os,0,opts);
 	    *os << " ";
 	}
 	if(!getPolarity())
 		*os << "(not ";
 	*os << "(and" << endl;
-	for_each(goals.begin(),goals.end(),Print<Goal>(os,indent + 3));
+	for_each(goals.begin(),goals.end(),Print<Goal>(os,indent + 3, opts));
 	*os << s;
 	if(!getPolarity())
 		*os << ")"; 

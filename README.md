@@ -336,7 +336,7 @@ their implementation (`.hh` + `.cpp` in the same folder).
 | `core/htn/` | core | tasks, methods and task networks |
 | `core/domain/` | core | domain and problem |
 | `core/planner/` | core | engine: plan, agenda (`stacknode`), causality, search ports |
-| `core/planner/search/` | core (ports) | search strategy (`SearchStrategy` + `DepthFirstSearch`), open list (`Frontier`: `LifoFrontier`, `FifoFrontier`), heuristic (`Heuristic` + `ZeroHeuristic`) and `SearchConfig` |
+| `core/planner/search/` | core (ports) | search strategy (`SearchStrategy` + `DepthFirstSearch`, `BreadthFirstSearch`), open list (`Frontier`: `LifoFrontier`, `FifoFrontier`), heuristic (`Heuristic` + `ZeroHeuristic`) and `SearchConfig` |
 | `core/constraints/` | core | temporal constraint network (TCNM/AC3) |
 | `core/unify/` | core | term unification |
 | `core/undo/` | core | undo state changes |
@@ -354,9 +354,22 @@ The search algorithm is a port (`core/planner/search/searchstrategy.hh`):
 
 - **`SearchStrategy`** (`searchstrategy.hh`): `search(Plan *)` runs the whole search
   over an already initialised plan. The `SearchStrategies` registry resolves it by name
-  (`create`, `names`). Default adapter: **`DepthFirstSearch`** (`dfssearch.hh/.cpp`),
+  (`create`, `names`). Default adapter: **`DepthFirstSearch`** (`dfs/dfssearch.hh/.cpp`),
   SIADEX's historical DFS (the old `Plan::mainLoop`), byte for byte the same as before
-  the port.
+  the port. **`BreadthFirstSearch`** (`bfs/bfssearch.hh/.cpp`, `--search bfs`) returns the
+  shallowest plan: because the engine state is one mutable context chain with undo
+  deltas, its FIFO queue holds paths (the child index per level) replayed from the root
+  with `PlanSearchAccess::restart()`; both algorithms share `prepareAgenda`.
+  **`IterativeDeepeningSearch`** (`ids/idssearch.hh/.cpp`, `--search ids`) repeats the
+  shared depth-first pass (`dfs/dfspass`) with a growing depth bound and restarts
+  between passes: also shallowest-first, with DFS memory; `--depth_limit` caps the bound.
+  **`DepthLimitedSearch`** (`dls/dlssearch.hh/.cpp`, `--search dls`) is one depth-limited
+  pass. `--frontier` (`lifo`/`fifo`), `--heuristic` (`zero`, `goal_count`, `agenda_size`,
+  `plan_cost`) and `--selector` (`default`, `agenda_fifo`, `most_constrained`,
+  `random_methods`) configure the ports; BFS consumes frontier and heuristic, applies a
+  closed list of configuration fingerprints and replays with a deterministic session RNG
+  (`PlannerRng`, seeded by `--seed`). Search metrics (`iterations`, `generated`,
+  `expanded`, `frontier_peak`, `closed`, `pruned`) are exported in JSON/XML statistics.
 - **`Frontier`** (`frontier.hh`): open-list contract with the adapters `LifoFrontier`
   (default, DFS order) and `FifoFrontier` (BFS order), and its `Frontiers` registry. The
   current DFS still uses `Plan::stack` as its open list: it is also the context chain

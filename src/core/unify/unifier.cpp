@@ -1,5 +1,4 @@
 #include "core/unify/unifier.hh"
-#include "input/papi.hh"
 #include "core/common/termTable.hh"
 #include "core/common/variablesymbol.hh"
 #include "core/lang/effects/literaleffect.hh"
@@ -154,7 +153,7 @@ struct PrintTSub{
     };
 };
 
-void Unifier::print(ostream * os, int indent) const
+void Unifier::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     for_each(substitutions.begin(),substitutions.end(),PrintSub(os,indent,engine));
     *os << substitutions.size() << " variable subtition(s)." << endl;

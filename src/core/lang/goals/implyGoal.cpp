@@ -1,6 +1,5 @@
 #include "core/lang/goals/implyGoal.hh"
 #include "core/domain/problem.hh"
-#include "input/papi.hh"
 
 ImplyGoal::ImplyGoal(Engine * e, const ImplyGoal * o) 
     : SessionObject(e), Goal(e, o) 
@@ -54,26 +53,26 @@ bool ImplyGoal::hasTerm(int id) const
     return false; 
 };
 
-void ImplyGoal::print(ostream* out, int nindent) const
+void ImplyGoal::print(ostream* out, int nindent, const PrintOptions & opts) const
 {
     string s(nindent,' ');
     *out << s;
     if(isTimed()){
 	*out << "(";
-	time->print(out,0);
+	time->print(out,0,opts);
 	*out << " ";
     }
     if(!getPolarity())
 	*out << "(not ";
     *out << "(imply" << endl;
     if(condition)
-	condition->print(out,nindent + NINDENT);
+	condition->print(out,nindent + NINDENT, opts);
     else
 	*out << s << "()";
     *out  << endl;
 
     if(goal)
-	goal->print(out,nindent + NINDENT);
+	goal->print(out,nindent + NINDENT, opts);
     else
 	*out << s << "()" ;
     *out << endl;

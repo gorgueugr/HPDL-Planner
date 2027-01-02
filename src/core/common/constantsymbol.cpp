@@ -1,17 +1,9 @@
 #include "core/common/constants.hh"
 #include <iostream>
 #include "core/common/constantsymbol.hh"
-#include "input/papi.hh"
+#include "core/common/termTable.hh"
 
-//Variable to control the printing
-extern bool PRINTING_CONSTANTSLIST;
-extern bool PRINT_DEFINEDTYPES;
-extern bool PRINT_CONSTANTTYPE;
-extern bool PRINT_NUMBERTYPE;
-
-extern string str2XML(string s);
-
-void ConstantSymbol::print(ostream * os, int indent) const
+void ConstantSymbol::print(ostream * os, int indent, const PrintOptions & opts) const
 {
     string s(indent,' ');
     *os << s << name;
@@ -22,11 +14,11 @@ void ConstantSymbol::print(ostream * os, int indent) const
 
     e=types.end();
     for(b=types.begin();b!=e;b++) {
-	if(!PRINT_NUMBERTYPE && (strcmp("number",(*b)->getName())==0))
+	if(!opts.numberType && (strcmp("number",(*b)->getName())==0))
 	    PRINT = false;
     }
 
-    if(PRINT_DEFINEDTYPES && PRINT_CONSTANTTYPE && PRINT){
+    if(opts.definedTypes && opts.constantType && PRINT){
 	if(types.size() > 0)
 	    *os << " -";
 	if(types.size() > 1)
@@ -38,7 +30,7 @@ void ConstantSymbol::print(ostream * os, int indent) const
 	    *os << ")";
     }
 
-    if(PRINTING_CONSTANTSLIST)
+    if(opts.constantsList)
 	*os << s << endl;
 }
 

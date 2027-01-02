@@ -161,7 +161,7 @@ class Unifier : public SessionObject
 	 * @param os the stream we will write to
 	 * @param indent the indentation to use
 	 */
-	void print(ostream * os, int indent=0) const;
+	void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 	void printUnifications(ostream * os, int indent=0) const;
 
 	/**

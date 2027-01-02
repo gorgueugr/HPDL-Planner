@@ -4,7 +4,6 @@
 #include "core/common/constants.hh"
 #include "core/undo/undoElement.hh"
 #include "core/common/termTable.hh"
-#include "input/papi.hh"
 #include "output/xmlwriter.hh"
 
 using namespace std;

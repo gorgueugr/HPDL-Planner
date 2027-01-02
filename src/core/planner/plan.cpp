@@ -10,14 +10,18 @@
 #include "core/domain/domain.hh"
 #include "core/planner/causalTable.hh"
 #include "core/lang/function.hh"
+#include "core/unify/unify.hh"
+#include "core/engine/axiomevaluator.hh"
 #include "core/debug/debugger.hh"
 #include "core/lang/effects/timeLineLitEffect.hh"
 #include "core/undo/undoARLiteralState.hh"
 #include "output/xmlwriter.hh"
-#include "core/planner/search/dfssearch.hh"
+#include "core/planner/treeprinter.hh"
+#include "core/planner/search/dfs/dfssearch.hh"
 #include "core/planner/search/frontier.hh"
 #include "core/planner/search/heuristic.hh"
 #include "core/planner/search/searchconfig.hh"
+#include "core/planner/search/statefingerprint.hh"
 
 #ifdef USE_AC3
 #include "core/constraints/tcnm-ac3.hh"
@@ -25,16 +29,6 @@
 
 using namespace std;
 
-extern int TU_Transform[6];
-
-// URBG for std::shuffle backed by rand(): srand(seed) in main.cpp keeps
-// controlling the method order of :random compound tasks.
-struct RandURBG {
-    using result_type = unsigned int;
-    static constexpr result_type min() { return 0; }
-    static constexpr result_type max() { return RAND_MAX; }
-    result_type operator()() { return (result_type)rand(); }
-};
 
 // Exception thrown when an error occurs in the temporal constraint network
 class Temporal_Exception: public exception {
@@ -146,8 +140,6 @@ void Plan::reset(void) {
         delete state;
     if (stp)
         delete stp;
-    if (state)
-        delete state;
     if (schedule)
         delete schedule;
     schedule = 0;
@@ -158,6 +150,7 @@ void Plan::reset(void) {
     nodeCounter = 0;
     mCounter = 0;
     eCounter = 0;
+    searchMetrics = SearchMetrics();
     hasplan = false;
 }
 ;
@@ -282,13 +275,15 @@ bool Plan::solve(void) {
             << " ***) Initializating planning process..." << endl;
     }
 
-#ifdef PYTHON_FOUND
-    if(FLAG_VERBOSE)
+    AxiomEvaluator * evaluator = engine->getAxiomEvaluator();
+    if(evaluator)
     {
-        *errStream() << "(*** " << stack.size() << " ***) Initializating python..." << endl;
+        if(FLAG_VERBOSE)
+        {
+            *errStream() << "(*** " << stack.size() << " ***) Initializating python..." << endl;
+        }
+        evaluator->execQueue();
     }
-    engine->getAPI()->wpython.execQueue();
-#endif
 
     // If the agenda is empty we have to carry out the empty task
     // network. We are done
@@ -374,55 +369,24 @@ bool Plan::solve(void) {
                 }
             }
         }
-        // For the Decomposition Tree
-        for (int i=0; i<stack_copy.size(); i++) {
-            int mpos = stack_copy.at(i)->mpos;
-            int explored_size = stack_copy.at(i)->explored.size();
-
-            // There are still garbage tasks at the end, it can be checked with explored
-            if (explored_size > 0) {
-                if (FLAG_TREE) {
-                    *errStream() << "\n===" << endl;
-
-                    *errStream() 
-                        << "Tarea:"
-                        << printed[stack_copy.at(i)->explored.at(explored_size-1).first]
-                        << endl;
-                }
-                    
-                // If it is not a primitive
-                if (FLAG_TREE) {
-                    if (mpos != -1) {    
-                        *errStream() << endl;
-                        stack_copy.at(i)->methods->at(mpos)->print(errStream());
-                    }
-                }
-            }
-        }        
-
+        // For the Decomposition Tree: the text is the TreePrinter port
+        // (core/planner/treeprinter.hh; output/planwriter has the TreePlanWriter)
         if (FLAG_TREE) {
-            *errStream() << "\n===" << endl;
-            for (int i=0; i<stack_copy.size(); i++) {
-                int mpos = stack_copy.at(i)->mpos;
-                int explored_size = stack_copy.at(i)->explored.size();
+            TreePrinter * treeprinter = engine ? engine->getTreePrinter() : 0;
+            if (treeprinter) {
+                for (int i=0; i<(int)stack_copy.size(); i++) {
+                    int mpos = stack_copy.at(i)->mpos;
+                    int explored_size = stack_copy.at(i)->explored.size();
 
-                // There are still garbage tasks at the end, it can be checked with explored
-                if (explored_size > 0) {
-                    // If there are unifications (>=)
-                    if (stack_copy.at(i)->unif >= 0) {
-                        Unifier * uf = stack_copy.at(i)->utable->getUnifierAt(stack_copy.at(i)->unif);
-                        vSubstitutions substitutions = uf->substitutions;
-                        
-                        if (substitutions.size() > 0) {
-                            uf->printUnifications(errStream());
-                        }
+                    // There are still garbage tasks at the end, it can be checked with explored
+                    if (explored_size > 0) {
+                        const Method * method = mpos != -1 ? stack_copy.at(i)->methods->at(mpos) : 0;
+                        treeprinter->printNode(errStream(),
+                            printed[stack_copy.at(i)->explored.at(explored_size-1).first], method);
                     }
                 }
+                treeprinter->printExpansion(errStream(), stack_copy, printed, tasknetwork);
             }
-            *errStream() << "===" << endl;
-        
-            tasknetwork->printDebug(errStream(), printed);
-            *errStream() << "###" << endl;
         }
 
         c1.Stop();
@@ -453,40 +417,8 @@ bool Plan::solve(void) {
 // task of the method that generated the current one; for each link the
 // already instantiated instance is compared (getParentHeader(), with settled arguments).
 
-// State fingerprint: 64-bit FNV-1a over the literals of the state
-// table, sorted so that it does not depend on the bucket iteration order.
-static unsigned long long stateFingerprint(State * st) {
-    const unsigned long long FNV_OFFSET = 1469598103934665603ULL;
-    const unsigned long long FNV_PRIME = 1099511628211ULL;
-    ISTable * table = st->getLiteralTable();
-    vector<unsigned long long> parts;
-    parts.reserve(table->size());
-    for (ISTable::iterator it = table->begin(); it != table->end(); ++it) {
-        const Literal * lit = it->second;
-        unsigned long long h = FNV_OFFSET;
-        h ^= (unsigned long long)((unsigned int)lit->getId());
-        h *= FNV_PRIME;
-        const KeyList * ps = lit->getParameters();
-        h ^= (unsigned long long)((unsigned int)ps->size());
-        h *= FNV_PRIME;
-        for (KeyList::const_iterator k = ps->begin(); k != ps->end(); ++k) {
-            h ^= (unsigned long long)((unsigned int)k->first);
-            h *= FNV_PRIME;
-            unsigned int bits = 0;
-            memcpy(&bits, &(k->second), sizeof(bits));
-            h ^= (unsigned long long)bits;
-            h *= FNV_PRIME;
-        }
-        parts.push_back(h);
-    }
-    sort(parts.begin(), parts.end());
-    unsigned long long total = FNV_OFFSET;
-    for (size_t i = 0; i < parts.size(); i++) {
-        total ^= parts[i];
-        total *= FNV_PRIME;
-    }
-    return total;
-}
+// State fingerprint (FNV-1a over the sorted literals of the state):
+// search/statefingerprint.cpp, shared with the closed lists of BFS and IDS.
 
 static bool isRepeatedInBranch(const Task * th, unsigned long long currentState) {
     const KeyList * params = th->getParameters();
@@ -849,8 +781,9 @@ bool Plan::selectUnification(StackNode * context) {
                     context->methods->push_back((*j));
                 }
                 if (ct->isRandom()) {
-                    // reorder the methods randomly
-                    std::shuffle(context->methods->begin(),context->methods->end(),RandURBG());
+                    // reorder the methods randomly with the session RNG so
+                    // strategies can replay the same order after restarting
+                    std::shuffle(context->methods->begin(),context->methods->end(), rng);
                 }
             } else
                 context->methods->erase(context->methods->begin()
@@ -1842,14 +1775,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1865,14 +1798,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1896,14 +1829,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1919,14 +1852,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is used by the action:"
+                                                    << "inside an inline task that is used by the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1975,14 +1908,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -1998,14 +1931,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -2029,14 +1962,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -2052,14 +1985,14 @@ bool Plan::CLThreatAnalisys(PrimitiveTask * pt, StackNode * context) {
                                                     << endl;
                                                 le->printL(errStream());
                                                 *errStream()
-                                                    << "inside a :inline action that is deleted in the action:"
+                                                    << "inside an inline task that is deleted in the action:"
                                                     << endl;
                                                 ((PrimitiveTask *) (*j)->getConsumer())->printHead(
                                                 errStream());
                                                 *errStream()
                                                     << "This causes a theat in the causal link structure that can not be solved.";
                                                 *errStream()
-                                                    << " :inline actions should be used for control flow only."
+                                                    << " inline tasks should be used for control flow only."
                                                     << endl;
                                                 exit(EXIT_FAILURE);
                                             } else if (!stp->AddTConstraint2(
@@ -2732,69 +2665,6 @@ void Plan::restoreTCN(StackNode * context) {
 }
 ;
 
-// -----------------------------------------------------------------------------
-template<class T, class TN>
-struct SPrintPlan {
-    SPrintPlan(ostream * os, const TN * tn, vector<pair<int, int> > * sched,
-            vector<pair<time_t, time_t> > * schedt) {
-        this->os = os;
-        this->tn = tn;
-        this->sched = sched;
-        this->schedt = schedt;
-    }
-    ;
-
-    void operator()(long t) const {
-        const T * e = tn->getTask(t);
-        if (e->isPrimitiveTask() && !((PrimitiveTask *) e)->getInline()) {
-            if (sched) {
-                pair<unsigned int, unsigned int> tpoints =
-                    ((PrimitiveTask *) e)->getTPoints();
-                ((PrimitiveTask *) e)->prettyPrint(os, tpoints, sched);
-            } else if (schedt) {
-                pair<unsigned int, unsigned int> tpoints =
-                    ((PrimitiveTask *) e)->getTPoints();
-                ((PrimitiveTask *) e)->prettyPrint(os, tpoints, schedt);
-            } else
-                ((PrimitiveTask *) e)->prettyPrintNoDur(os);
-            *os << endl;
-        }
-    }
-    ;
-
-    ostream * os;
-    const TN * tn;
-    vector<pair<int, int> > * sched;
-    vector<pair<time_t, time_t> > * schedt;
-};
-
-void Plan::printPlan(ostream * os) {
-    if (hasPlan()) {
-        if (domain->isTimed()) {
-            if (!problem->FLAG_TIME_START || problem->FLAG_TIME_UNIT
-                    == TU_UNDEFINED) {
-                vector<pair<int, int> > v;
-#ifdef __tcnm3
-                stp->ResetSchedule();
-#endif
-                stp->Schedule(v);
-                for_each(plan.begin(), plan.end(),
-                        SPrintPlan<Task, TaskNetwork> (os, tasknetwork, &v, 0));
-            } else {
-                if (!schedule)
-                    calculateSchedule();
-                for_each(plan.begin(), plan.end(),
-                        SPrintPlan<Task, TaskNetwork> (os, tasknetwork, 0,
-                            schedule));
-            }
-        } else {
-            for_each(plan.begin(), plan.end(), SPrintPlan<Task, TaskNetwork> (
-                        os, tasknetwork, 0, 0));
-        }
-    }
-}
-;
-
 // ----------------------------------------------------------------------------
 
 
@@ -2832,7 +2702,13 @@ void Plan::toxml(XmlWriter * writer, bool primitives, bool types, bool tcnm,
 	    ->addAttrib("planning_time", (float) ((TEND -TSTART)*1.0))
 	    ->addAttrib("nodes",nodeCounter)
 	    ->addAttrib("expansions",eCounter)
-	    ->addAttrib("inferences",mCounter);
+	    ->addAttrib("inferences",mCounter)
+	    ->addAttrib("search_iterations", searchMetrics.iterations)
+	    ->addAttrib("search_generated", searchMetrics.generated)
+	    ->addAttrib("search_expanded", searchMetrics.expanded)
+	    ->addAttrib("search_frontier_peak", searchMetrics.frontier_peak)
+	    ->addAttrib("search_closed", searchMetrics.closed)
+	    ->addAttrib("search_pruned", searchMetrics.pruned);
 
         if (domain->isTimed()) {
             writer->addAttrib("start-date", s) ->addAttrib("time-format",
@@ -2953,6 +2829,12 @@ int Plan::getNumberOfActions(void) const {
         s.expansions = eCounter;
         s.inferences = mCounter;
         s.planning_time_seconds = ((double) (TEND - TSTART)) / (CLOCKS_PER_SEC * 1.0);
+        s.iterations = searchMetrics.iterations;
+        s.generated = searchMetrics.generated;
+        s.expanded = searchMetrics.expanded;
+        s.frontier_peak = searchMetrics.frontier_peak;
+        s.closed = searchMetrics.closed;
+        s.pruned = searchMetrics.pruned;
         return s;
     }
 

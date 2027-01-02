@@ -42,7 +42,7 @@ class AndEffect : public ContainerEffect
 	  @brief Prints the object content to the standard output.
 	  @param indent the number of spaces to leave before the string.
 	  */
-	virtual void print(ostream * os,int indent=0) const;
+	virtual void print(ostream * os, int indent=0, const PrintOptions & opts = PrintOptions()) const;
 
 	virtual void toxml(XmlWriter * writer) const;
 
