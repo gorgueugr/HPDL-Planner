@@ -18,6 +18,8 @@ using namespace std;
 
 bool DepthFirstSearch::search(Plan * plan)
 {
+    PlanSearchAccess::searchMetrics(plan).iterations = 1;
+
     // Root task IDs, in the order the decomposition tree expands them (a
     // linearization of the ordering of the initial task network)
     if (plan->FLAG_TREE) {

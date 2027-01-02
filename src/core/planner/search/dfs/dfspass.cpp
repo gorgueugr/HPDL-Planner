@@ -20,25 +20,22 @@
 #include "core/planner/search/dfs/dfspass.hh"
 #include "core/planner/search/agendaprep.hh"
 #include "core/planner/search/planaccess.hh"
+#include "core/planner/search/statefingerprint.hh"
 #include "core/planner/plan.hh"
 #include "core/planner/stacknode.hh"
-#include "core/domain/domain.hh"
 #include "core/htn/tasknetwork.hh"
-#include "core/engine/engine.hh"
-#include "core/common/termTable.hh"
-#include "core/common/constants.hh"
 #include "core/common/clock.hh"
 
 using namespace std;
 
-DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty)
+DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty,
+        std::unordered_map<unsigned long long, int> * closed)
 {
     vector<StackNode *> & stack = PlanSearchAccess::stack(plan);
     vector<StackNode *> & stack_copy = PlanSearchAccess::stackCopy(plan);
     TaskNetwork * tasknetwork = PlanSearchAccess::taskNetwork(plan);
-    const Domain * domain = PlanSearchAccess::domain(plan);
-    STP * stp = PlanSearchAccess::stp(plan);
     int & nodeCounter = PlanSearchAccess::nodeCounter(plan);
+    SearchMetrics & metrics = PlanSearchAccess::searchMetrics(plan);
 
     const int FLAG_EXPANSIONS_LIMIT = plan->FLAG_EXPANSIONS_LIMIT;
     const int FLAG_DEPTH_LIMIT = plan->FLAG_DEPTH_LIMIT;
@@ -66,6 +63,7 @@ DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty)
         // that so IDS knows there are deeper nodes to try in the next pass.
         if (FLAG_DEPTH_LIMIT > 0 && (int) stack.size() >= FLAG_DEPTH_LIMIT)
             cut = true;
+        metrics.expanded++;
         if (!(next = PlanSearchAccess::expand(plan, stack.back()))) {
             // if null is returned, there is nothing more to do in this
             // context. The changes are undone, and we go back to the previous
@@ -81,31 +79,13 @@ DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty)
             if (stack.empty()) {
                 if (announceEmpty)
                     *plan->errStream() << "\n[Error]: Empty stack\n";
-                TaskNetwork * tn = PlanSearchAccess::taskNetwork(plan);
-                TPlan & current = PlanSearchAccess::currentPlan(plan);
-                if ((int) (plan->getEngine()->getTermTable()->variables.size()
-                            - next->ttsize) > LIMIT_GARBAGE)
-                    plan->getEngine()->getTermTable()
-                        ->performGarbageCollection(next->ttsize);
-                if (!domain->isTimed())
-                    next->undo(tn, &current);
-                else
-                    next->undo(tn, &current, PlanSearchAccess::stp(plan));
-                delete next;
-                current.clear();
+                PlanSearchAccess::releaseContext(plan, next);
+                PlanSearchAccess::currentPlan(plan).clear();
                 return cut ? DFS_PASS_CUT : DFS_PASS_EXHAUSTED;
             }
-            if ((int) (plan->getEngine()->getTermTable()->variables.size() - next->ttsize)
-                    > LIMIT_GARBAGE)
-                plan->getEngine()->getTermTable()->performGarbageCollection(next->ttsize);
-            if (!domain->isTimed()) {
-                next->undo(tasknetwork, &PlanSearchAccess::currentPlan(plan));
-            }
-            else {
-                next->undo(tasknetwork, &PlanSearchAccess::currentPlan(plan), stp);
-            }
-            delete next;
+            PlanSearchAccess::releaseContext(plan, next);
         } else {
+            metrics.generated++;
             // Otherwise a new context has been generated
             stack.push_back(next);
             // For the decomposition tree
@@ -119,6 +99,23 @@ DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty)
             // Drop duplicate agenda entries and apply the :inmediate /
             // join-point ordering restrictions (shared with the BFS adapter).
             prepareAgenda(tasknetwork, next);
+
+            // Transposition-table pruning for IDS: skip a configuration that
+            // was already reached at the same or a smaller depth in this pass.
+            if (closed) {
+                unsigned long long fp = configurationFingerprint(plan);
+                int depth = (int) stack.size();
+                std::unordered_map<unsigned long long, int>::iterator it =
+                    closed->find(fp);
+                if (it != closed->end() && it->second <= depth) {
+                    metrics.pruned++;
+                    stack.pop_back();
+                    stack_copy.pop_back();
+                    PlanSearchAccess::releaseContext(plan, next);
+                    continue;
+                }
+                (*closed)[fp] = depth;
+            }
         }
     }
     return cut ? DFS_PASS_CUT : DFS_PASS_EXHAUSTED;

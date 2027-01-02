@@ -21,7 +21,20 @@ struct PlanStatistics {
     int expansions;
     int inferences;
     double planning_time_seconds;
+    int iterations;
+    int generated;
+    int expanded;
+    int frontier_peak;
+    int closed;
+    int pruned;
 };
+
+/** Default-initialised so writers can rely on every field. */
+inline PlanStatistics emptyPlanStatistics(void)
+{
+    PlanStatistics s = {};
+    return s;
+}
 
 /**
  * Output port: renders a solved plan (plus its statistics) on a stream.

@@ -5,8 +5,14 @@
  * the loop lives in search/dfs/dfssearch.cpp instead of plan.cpp.
  */
 #include "core/planner/search/planaccess.hh"
+#include "core/planner/search/frontier.hh"
+#include "core/planner/search/heuristic.hh"
 #include "core/planner/plan.hh"
 #include "core/planner/stacknode.hh"
+#include "core/domain/domain.hh"
+#include "core/common/constants.hh"
+#include "core/engine/engine.hh"
+#include "core/common/termTable.hh"
 #include <algorithm>
 
 #ifdef USE_AC3
@@ -57,6 +63,50 @@ int & PlanSearchAccess::nodeCounter(Plan * plan)
 clock_t PlanSearchAccess::startTime(Plan * plan)
 {
     return plan->TSTART;
+}
+
+const Frontier * PlanSearchAccess::frontier(Plan * plan)
+{
+    return plan->frontier;
+}
+
+const Heuristic * PlanSearchAccess::heuristic(Plan * plan)
+{
+    return plan->heuristic;
+}
+
+SearchMetrics & PlanSearchAccess::searchMetrics(Plan * plan)
+{
+    return plan->searchMetrics;
+}
+
+PlannerRngState PlanSearchAccess::randomState(Plan * plan)
+{
+    return plan->rng.state();
+}
+
+void PlanSearchAccess::setRandomState(Plan * plan, const PlannerRngState & state)
+{
+    plan->rng.setState(state);
+}
+
+void PlanSearchAccess::releaseContext(Plan * plan, StackNode * context)
+{
+    const Domain * domain = plan->domain;
+    TaskNetwork * tasknetwork = plan->tasknetwork;
+    TPlan & currentPlan = plan->plan;
+    STP * stp = plan->stp;
+
+    if ((int) (plan->getEngine()->getTermTable()->variables.size()
+                - context->ttsize) > LIMIT_GARBAGE)
+        plan->getEngine()->getTermTable()
+            ->performGarbageCollection(context->ttsize);
+    if (!domain->isTimed()) {
+        context->undo(tasknetwork, &currentPlan);
+    } else {
+        context->undo(tasknetwork, &currentPlan, stp);
+    }
+    delete context;
 }
 
 void PlanSearchAccess::restart(Plan * plan)

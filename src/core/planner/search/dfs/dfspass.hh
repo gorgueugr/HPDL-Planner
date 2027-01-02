@@ -1,6 +1,8 @@
 #ifndef HPDL_SEARCH_DFS_PASS_HH
 #define HPDL_SEARCH_DFS_PASS_HH
 
+#include <unordered_map>
+
 class Plan;
 
 /** Outcome of one depth-first pass (see dfs/dfspass.cpp). */
@@ -24,7 +26,12 @@ enum DepthFirstPassResult {
  * `announceEmpty` keeps the historical "\n[Error]: Empty stack\n" message of
  * the plain DFS adapter when the tree is exhausted; IDS passes false because
  * ending a bounded pass at the depth bound is expected, not an error.
+ *
+ * `closed`, when non-null, is the per-pass transposition table of IDS:
+ * configuration fingerprint -> smallest depth reached. A generated non-leaf
+ * context already recorded at a depth <= its own is pruned (metrics.pruned).
  */
-DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty);
+DepthFirstPassResult runDepthFirstPass(Plan * plan, bool announceEmpty,
+        std::unordered_map<unsigned long long, int> * closed = 0);
 
 #endif

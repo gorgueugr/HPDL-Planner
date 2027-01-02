@@ -19,6 +19,7 @@ class Plan;
  *  - DepthFirstSearch : the historical SIADEX search (default, dfs/dfssearch.hh)
  *  - BreadthFirstSearch : shallowest plan first (bfs/bfssearch.hh)
  *  - IterativeDeepeningSearch : depth-limited DFS passes, deepest bound grows (ids/idssearch.hh)
+ *  - DepthLimitedSearch : single depth-limited DFS pass (dls/dlssearch.hh)
  */
 class SearchStrategy {
     public:

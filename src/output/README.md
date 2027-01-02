@@ -16,8 +16,10 @@ format with `-o` (text), `-x` (XML) or `-j` (JSON).
 ## Key points
 
 - `PlanStatistics` is the second half of the writer input: primitives, inlines,
-  planning ticks, nodes, expansions, inferences and seconds — extracted from
-  `Plan::getStatistics()` so a writer never touches planner internals.
+  planning ticks, nodes, expansions, inferences, seconds and the real search
+  metrics (`iterations`, `generated`, `expanded`, `frontier_peak`, `closed`,
+  `pruned`) — extracted from `Plan::getStatistics()` so a writer never touches
+  planner internals.
 - Text and XML adapters delegate to the pre-existing `Plan` print methods, which
   keeps their output byte-identical to the historical binary; JSON is new.
 - `createPlanWriter(name)` returns `0` for an unknown name and the caller owns

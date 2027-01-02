@@ -18,6 +18,7 @@
 #include "core/planner/search/frontier.hh"
 #include "core/planner/search/heuristic.hh"
 #include "core/planner/search/searchconfig.hh"
+#include "core/planner/search/statefingerprint.hh"
 
 #ifdef USE_AC3
 #include "core/constraints/tcnm-ac3.hh"
@@ -26,15 +27,6 @@
 using namespace std;
 
 extern int TU_Transform[6];
-
-// URBG for std::shuffle backed by rand(): srand(seed) in main.cpp keeps
-// controlling the method order of :random compound tasks.
-struct RandURBG {
-    using result_type = unsigned int;
-    static constexpr result_type min() { return 0; }
-    static constexpr result_type max() { return RAND_MAX; }
-    result_type operator()() { return (result_type)rand(); }
-};
 
 // Exception thrown when an error occurs in the temporal constraint network
 class Temporal_Exception: public exception {
@@ -146,8 +138,6 @@ void Plan::reset(void) {
         delete state;
     if (stp)
         delete stp;
-    if (state)
-        delete state;
     if (schedule)
         delete schedule;
     schedule = 0;
@@ -158,6 +148,7 @@ void Plan::reset(void) {
     nodeCounter = 0;
     mCounter = 0;
     eCounter = 0;
+    searchMetrics = SearchMetrics();
     hasplan = false;
 }
 ;
@@ -453,40 +444,8 @@ bool Plan::solve(void) {
 // task of the method that generated the current one; for each link the
 // already instantiated instance is compared (getParentHeader(), with settled arguments).
 
-// State fingerprint: 64-bit FNV-1a over the literals of the state
-// table, sorted so that it does not depend on the bucket iteration order.
-static unsigned long long stateFingerprint(State * st) {
-    const unsigned long long FNV_OFFSET = 1469598103934665603ULL;
-    const unsigned long long FNV_PRIME = 1099511628211ULL;
-    ISTable * table = st->getLiteralTable();
-    vector<unsigned long long> parts;
-    parts.reserve(table->size());
-    for (ISTable::iterator it = table->begin(); it != table->end(); ++it) {
-        const Literal * lit = it->second;
-        unsigned long long h = FNV_OFFSET;
-        h ^= (unsigned long long)((unsigned int)lit->getId());
-        h *= FNV_PRIME;
-        const KeyList * ps = lit->getParameters();
-        h ^= (unsigned long long)((unsigned int)ps->size());
-        h *= FNV_PRIME;
-        for (KeyList::const_iterator k = ps->begin(); k != ps->end(); ++k) {
-            h ^= (unsigned long long)((unsigned int)k->first);
-            h *= FNV_PRIME;
-            unsigned int bits = 0;
-            memcpy(&bits, &(k->second), sizeof(bits));
-            h ^= (unsigned long long)bits;
-            h *= FNV_PRIME;
-        }
-        parts.push_back(h);
-    }
-    sort(parts.begin(), parts.end());
-    unsigned long long total = FNV_OFFSET;
-    for (size_t i = 0; i < parts.size(); i++) {
-        total ^= parts[i];
-        total *= FNV_PRIME;
-    }
-    return total;
-}
+// State fingerprint (FNV-1a over the sorted literals of the state):
+// search/statefingerprint.cpp, shared with the closed lists of BFS and IDS.
 
 static bool isRepeatedInBranch(const Task * th, unsigned long long currentState) {
     const KeyList * params = th->getParameters();
@@ -849,8 +808,9 @@ bool Plan::selectUnification(StackNode * context) {
                     context->methods->push_back((*j));
                 }
                 if (ct->isRandom()) {
-                    // reorder the methods randomly
-                    std::shuffle(context->methods->begin(),context->methods->end(),RandURBG());
+                    // reorder the methods randomly with the session RNG so
+                    // strategies can replay the same order after restarting
+                    std::shuffle(context->methods->begin(),context->methods->end(), rng);
                 }
             } else
                 context->methods->erase(context->methods->begin()
@@ -2832,7 +2792,13 @@ void Plan::toxml(XmlWriter * writer, bool primitives, bool types, bool tcnm,
 	    ->addAttrib("planning_time", (float) ((TEND -TSTART)*1.0))
 	    ->addAttrib("nodes",nodeCounter)
 	    ->addAttrib("expansions",eCounter)
-	    ->addAttrib("inferences",mCounter);
+	    ->addAttrib("inferences",mCounter)
+	    ->addAttrib("search_iterations", searchMetrics.iterations)
+	    ->addAttrib("search_generated", searchMetrics.generated)
+	    ->addAttrib("search_expanded", searchMetrics.expanded)
+	    ->addAttrib("search_frontier_peak", searchMetrics.frontier_peak)
+	    ->addAttrib("search_closed", searchMetrics.closed)
+	    ->addAttrib("search_pruned", searchMetrics.pruned);
 
         if (domain->isTimed()) {
             writer->addAttrib("start-date", s) ->addAttrib("time-format",
@@ -2953,6 +2919,12 @@ int Plan::getNumberOfActions(void) const {
         s.expansions = eCounter;
         s.inferences = mCounter;
         s.planning_time_seconds = ((double) (TEND - TSTART)) / (CLOCKS_PER_SEC * 1.0);
+        s.iterations = searchMetrics.iterations;
+        s.generated = searchMetrics.generated;
+        s.expanded = searchMetrics.expanded;
+        s.frontier_peak = searchMetrics.frontier_peak;
+        s.closed = searchMetrics.closed;
+        s.pruned = searchMetrics.pruned;
         return s;
     }
 

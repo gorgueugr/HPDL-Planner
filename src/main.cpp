@@ -23,6 +23,8 @@
 #include "core/planner/search/searchstrategy.hh"
 #include "core/planner/search/frontier.hh"
 #include "core/planner/search/heuristic.hh"
+#include "core/planner/selector.hh"
+#include <memory>
 
 using namespace std;
 
@@ -46,6 +48,9 @@ void sintaxis(string progName)
     cerr << "\t--time_limit <number> :\tMaximun time of execution, in seconds." << endl;
     cerr << "\t--seed (-s) <number> :\tRandom seed." << endl;
     cerr << "\t--search <name> :\tSearch strategy (default dfs; '--search list' lists every strategy)." << endl;
+    cerr << "\t--frontier <name> :\tOpen-list discipline (default fifo for bfs, lifo otherwise; '--frontier list')." << endl;
+    cerr << "\t--heuristic <name> :\tNode heuristic (default zero; '--heuristic list')." << endl;
+    cerr << "\t--selector <name> :\tBranching policy (default default; '--selector list')." << endl;
     cerr << endl << PAPI::version();
     exit(EXIT_FAILURE);
 }
@@ -69,8 +74,8 @@ int main(int argc, char *argv[]){
     string json_out="";
     // verbosity level of the planner messages on screen
     int verbosity = 0;
-    // Module used to make the decisions at the decision points
-    Selector select;
+    // Selector policy (default = the historical selection rules).
+    string selector_name = "default";
     // expansions, depth and time limits to stop the planner
     int elimit = 0;
     int dlimit = 0;
@@ -81,6 +86,10 @@ int main(int argc, char *argv[]){
     // Search strategy (SearchStrategy port); dfs by default, the
     // historical search, with which the binary behaves as it always did.
     string search_name = "dfs";
+    // Open-list discipline (empty = strategy default: fifo for bfs, lifo else)
+    // and node heuristic.
+    string frontier_name = "";
+    string heuristic_name = "zero";
 
     bool FLAG_TREE = false;
 
@@ -114,6 +123,9 @@ int main(int argc, char *argv[]){
         {"time_limit",	    required_argument,	    0,   '2'},
         {"depth_limit",	    required_argument,	    0,   '3'},
         {"search",	    required_argument,	    0,   '4'},
+        {"frontier",	    required_argument,	    0,   '5'},
+        {"heuristic",	    required_argument,	    0,   '6'},
+        {"selector",	    required_argument,	    0,   '7'},
         {0,		    0,			    0,   0  }
     };
 
@@ -199,6 +211,21 @@ int main(int argc, char *argv[]){
                     search_name=optarg;
                 break;
 
+            case '5' : /* --frontier */
+                if(optarg)
+                    frontier_name=optarg;
+                break;
+
+            case '6' : /* --heuristic */
+                if(optarg)
+                    heuristic_name=optarg;
+                break;
+
+            case '7' : /* --selector */
+                if(optarg)
+                    selector_name=optarg;
+                break;
+
             case 's' : /* -s or --seed */
                 if(optarg){
                     seed = atoi(optarg);
@@ -251,6 +278,49 @@ int main(int argc, char *argv[]){
         }
     }
 
+    auto printNames = [](const char * what, const vector<string> & names) {
+        cerr << "Available " << what << ":";
+        for (size_t i = 0; i < names.size(); i++)
+            cerr << " " << names[i];
+        cerr << endl;
+    };
+    auto knownName = [](const string & name, const vector<string> & names) {
+        for (size_t i = 0; i < names.size(); i++)
+            if (names[i] == name)
+                return true;
+        return false;
+    };
+
+    if (frontier_name == "list") {
+        printNames("frontiers", Frontiers::names());
+        exit(EXIT_SUCCESS);
+    }
+    if (!frontier_name.empty() && !knownName(frontier_name, Frontiers::names())) {
+        cerr << "Error: unknown frontier '" << frontier_name << "'." << endl;
+        printNames("frontiers", Frontiers::names());
+        exit(EXIT_FAILURE);
+    }
+    if (heuristic_name == "list") {
+        printNames("heuristics", Heuristics::names());
+        exit(EXIT_SUCCESS);
+    }
+    if (!knownName(heuristic_name, Heuristics::names())) {
+        cerr << "Error: unknown heuristic '" << heuristic_name << "'." << endl;
+        printNames("heuristics", Heuristics::names());
+        exit(EXIT_FAILURE);
+    }
+    if (selector_name == "list") {
+        printNames("selectors", Selectors::names());
+        exit(EXIT_SUCCESS);
+    }
+    if (!knownName(selector_name, Selectors::names())) {
+        cerr << "Error: unknown selector '" << selector_name << "'." << endl;
+        printNames("selectors", Selectors::names());
+        exit(EXIT_FAILURE);
+    }
+
+    unsigned int random_seed = seed != -1 ? (unsigned int) seed
+        : (unsigned int) time(0);
     if(seed != -1) {
         srand((unsigned int)seed);
     }
@@ -304,26 +374,37 @@ int main(int argc, char *argv[]){
             // if no errors occurred.
             // The planning algorithm is initialized
             plan = session->createPlan();
+            plan->seedRandom(random_seed);
 
+            std::unique_ptr<Selector> selector_holder;
             if(FLAG_DEBUG){
                 // The debugger is set as the object that takes control at the decision points
                 plan->setSelector(debugger);
             }
             else {
-                // Default decision rules 
-                plan->setSelector(&select);
+                // Configured branching policy (default = historical Selector)
+                selector_holder.reset(Selectors::create(selector_name));
+                plan->setSelector(selector_holder.get());
             }
 
             // Search configuration: the requested strategy (default dfs,
             // byte-identical to the historical one) and the same limits and flags as always.
             SearchConfig cfg;
             cfg.strategy = search_name;
+            if (!frontier_name.empty())
+                cfg.frontier = frontier_name;
+            else
+                cfg.frontier = (search_name == "bfs") ? "fifo" : "lifo";
+            cfg.heuristic = heuristic_name;
             cfg.expansions_limit = elimit;
             cfg.depth_limit = dlimit;
             cfg.time_limit = tlimit;
             cfg.verbose = verbosity;
             cfg.tree = FLAG_TREE;
-            plan->configureSearch(cfg);
+            if (!plan->configureSearch(cfg)) {
+                cerr << "Error: invalid search configuration." << endl;
+                exit(EXIT_FAILURE);
+            }
             plan->solve();
 
             // Plan output goes through the PlanWriter port (see

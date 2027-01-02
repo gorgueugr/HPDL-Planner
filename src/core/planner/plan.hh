@@ -10,6 +10,8 @@
 #include "core/constraints/tcnm.hh"
 #include "core/planner/stacknode.hh"
 #include "core/common/clock.hh"
+#include "core/planner/search/rng.hh"
+#include "core/planner/search/searchmetrics.hh"
 #include "output/planwriter.hh"
 
 using namespace std;
@@ -226,10 +228,19 @@ class Plan : public SessionObject {
     inline void setTermTable(TermTable * tt) {termtable = tt;};
 
     /**
-     * Returns the statistics of the last search in the form consumed by
-     * the PlanWriter port (see output/planwriter.hh).
-     */
+    * Returns the statistics of the last search in the form consumed by
+    * the PlanWriter port (see output/planwriter.hh).
+    */
     PlanStatistics getStatistics(void) const;
+
+    /** Real search metrics (replay-free), see search/searchmetrics.hh. */
+    const SearchMetrics & getSearchMetrics(void) const {return searchMetrics;}
+
+    /** Seeds the session RNG used by :random tasks and random selectors. */
+    void seedRandom(unsigned int seed) {rng.seed(seed);}
+
+    /** Next value of the session RNG (URBG-friendly). */
+    unsigned int nextRandom(void) {return rng.next();}
 
     /**
     * Returns the temporal reference of the schedule for a given time-point.
@@ -304,10 +315,10 @@ class Plan : public SessionObject {
     /** Injected search strategy; 0 = DepthFirstSearch by default. */
     SearchStrategy * searchstrategy;
 
-    /** Injected open list (Frontier port; reserved for future strategies). */
+    /** Injected open list (Frontier port; BreadthFirstSearch reads its name). */
     Frontier * frontier;
 
-    /** Injected heuristic (Heuristic port; reserved for future strategies). */
+    /** Injected heuristic (Heuristic port; BreadthFirstSearch orders with it). */
     Heuristic * heuristic;
 
     /** Counter of the nodes generated during the exploration */
@@ -318,6 +329,12 @@ class Plan : public SessionObject {
 
     /** Counter of inferences made */
     int mCounter;
+
+    /** Deterministic session RNG (seeded from --seed in main). */
+    PlannerRng rng;
+
+    /** Real search metrics, updated by the search strategies. */
+    SearchMetrics searchMetrics;
 
     /** Time at which the planner execution started. */
     clock_t TSTART;

@@ -9,11 +9,19 @@
  * DFS_PASS_EXHAUSTED means every reachable node was explored without any cut,
  * so the problem has no plan. On a solution the bound is restored to the value
  * the caller had set and the plan is left in place as DFS leaves it.
+ *
+ * Every pass starts from the same session RNG state (so :random domains and
+ * the random_methods selector replay identically across iterations) and uses
+ * a per-pass transposition table (configuration fingerprint -> smallest
+ * depth) to prune already visited configurations.
  */
 #include "core/planner/search/ids/idssearch.hh"
 #include "core/planner/search/dfs/dfspass.hh"
 #include "core/planner/search/planaccess.hh"
+#include "core/planner/search/statefingerprint.hh"
 #include "core/planner/plan.hh"
+#include <algorithm>
+#include <unordered_map>
 #include <vector>
 
 using namespace std;
@@ -22,6 +30,8 @@ bool IterativeDeepeningSearch::search(Plan * plan)
 {
     const int originalDepthLimit = plan->FLAG_DEPTH_LIMIT;
     const int maxLimit = originalDepthLimit > 0 ? originalDepthLimit : -1;
+    SearchMetrics & metrics = PlanSearchAccess::searchMetrics(plan);
+    const PlannerRngState initialRng = PlanSearchAccess::randomState(plan);
 
     // Root task IDs, in the order the decomposition tree expands them (a
     // linearization of the ordering of the initial task network)
@@ -34,13 +44,31 @@ bool IterativeDeepeningSearch::search(Plan * plan)
     }
 
     for (int limit = 1; maxLimit < 0 || limit <= maxLimit; limit++) {
-        if (plan->FLAG_VERBOSE)
-            *plan->errStream() << "(***) Iterative deepening: depth limit "
-                << limit << endl;
+        PlanSearchAccess::setRandomState(plan, initialRng);
+        metrics.iterations++;
+
+        // One transposition table per pass: configuration -> minimum depth.
+        unordered_map<unsigned long long, int> closed;
+        closed[configurationFingerprint(plan)] = (int) PlanSearchAccess::stack(plan).size();
+
+        int generatedBefore = metrics.generated;
+        int expandedBefore = metrics.expanded;
+        int prunedBefore = metrics.pruned;
 
         plan->FLAG_DEPTH_LIMIT = limit;
-        DepthFirstPassResult result = runDepthFirstPass(plan, false);
+        DepthFirstPassResult result = runDepthFirstPass(plan, false, &closed);
         plan->FLAG_DEPTH_LIMIT = originalDepthLimit;
+
+        metrics.closed = max(metrics.closed, (int) closed.size());
+        if (plan->FLAG_VERBOSE) {
+            *plan->errStream() << "(***) Iterative deepening: depth limit "
+                << limit
+                << ", generated " << (metrics.generated - generatedBefore)
+                << ", expanded " << (metrics.expanded - expandedBefore)
+                << ", closed " << closed.size()
+                << ", pruned " << (metrics.pruned - prunedBefore)
+                << endl;
+        }
 
         if (result == DFS_PASS_SOLUTION)
             return true;
@@ -48,7 +76,8 @@ bool IterativeDeepeningSearch::search(Plan * plan)
             return false;
 
         // DFS_PASS_CUT: there are deeper contexts, deepen on a fresh plan.
-        PlanSearchAccess::restart(plan);
+        if (maxLimit < 0 || limit < maxLimit)
+            PlanSearchAccess::restart(plan);
     }
     return false;
 }

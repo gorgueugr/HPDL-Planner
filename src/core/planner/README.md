@@ -16,8 +16,8 @@ policy at the four backtracking points. The search algorithm is plugged in from
 | `state.hh/.cpp` | `State` | Set of literals (hash table) with add/remove and unification lookups; the world state. |
 | `causal.hh/.cpp` | `Causal` | A causal link between a producer effect and a consumer literal (`Protection`). |
 | `causalTable.hh/.cpp` | `CausalTable` | Double hash table of causal links per task (produced/consumed). |
-| `selector.hh/.cpp` | `Selector` | Branching policy: `selectFromAgenda`, `selectTask`, `selectMethod`, `selectUnification` (default returns constants; subclass to change). |
-| `search/` | ports | Search ports (`SearchStrategy`, `Frontier`, `Heuristic`, `SearchConfig`, `PlanSearchAccess`, `prepareAgenda`) and one folder per algorithm: `dfs/` (`DepthFirstSearch`), `bfs/` (`BreadthFirstSearch`), `ids/` (`IterativeDeepeningSearch`). |
+| `selector.hh/.cpp` | `Selector`, `Selectors` | Branching policy: `selectFromAgenda`, `selectTask`, `selectMethod`, `selectUnification`; adapters `AgendaFifoSelector`, `MostConstrainedSelector`, `RandomMethodsSelector` and registry (`--selector`). |
+| `search/` | ports | Search ports (`SearchStrategy`, `Frontier`, `Heuristic`, `SearchConfig`, `PlanSearchAccess`, `prepareAgenda`, `stateFingerprint`, `SearchMetrics`, `PlannerRng`) and one folder per algorithm: `dfs/` (`DepthFirstSearch`), `bfs/` (`BreadthFirstSearch`), `ids/` (`IterativeDeepeningSearch`), `dls/` (`DepthLimitedSearch`). |
 
 ## Key points
 
@@ -33,6 +33,11 @@ policy at the four backtracking points. The search algorithm is plugged in from
 - `FLAG_*` fields on `Plan` are the historical CLI limits
   (`FLAG_EXPANSIONS_LIMIT`, `FLAG_DEPTH_LIMIT`, `FLAG_TLIMIT`, `FLAG_VERBOSE`,
   `FLAG_TREE`); `SearchConfig` is the value-object seam that copies them.
+- `SearchMetrics` (iterations, generated, expanded, frontier_peak, closed,
+  pruned) holds the real search counters; `nodeCounter`/`eCounter` keep their
+  historical meaning (BFS/IDS exclude replay regenerations from nodeCounter).
+- `Plan::rng` (`PlannerRng`) is the deterministic session RNG seeded from
+  `--seed`; BFS/IDS snapshot and restore its state so replays are identical.
 - The term table grows until a backtrack (`LIMIT_GARBAGE`): a search that only
   descends grows memory by ~1 KB per node.
 

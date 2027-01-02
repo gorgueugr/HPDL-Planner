@@ -2,17 +2,29 @@
  * BreadthFirstSearch: the BFS adapter of the search port
  * (core/planner/search/bfs/bfssearch.hh).
  *
- * The open list is a FIFO queue of paths from the root; a path is the vector
- * of child indices chosen at each level. To expand a queued node the plan is
+ * The open list is a queue of paths from the root; a path is the vector of
+ * child indices chosen at each level. To expand a queued node the plan is
  * restarted (PlanSearchAccess::restart) and the path is replayed by
  * re-expanding each ancestor and discarding the preceding siblings. The
  * children of the reached context are then enumerated in order, normalized
  * with prepareAgenda (same normalization as DFS) and queued; the first child
  * with an empty agenda is the shallowest solution.
+ *
+ * Configuration consumed:
+ *  - Plan::frontier ("fifo" default from main, or "lifo"): open-list order.
+ *  - Plan::heuristic: generated children are ordered by heuristic score
+ *    (stable; with the zero heuristic the historical order is preserved).
+ *  - Closed list: configuration fingerprints already visited are pruned.
+ *  - Session RNG state is restored before every replay so :random tasks and
+ *    the random_methods selector produce the same children on replay.
+ *  - Replay regenerations do not increment nodeCounter (real metrics only).
  */
 #include "core/planner/search/bfs/bfssearch.hh"
 #include "core/planner/search/agendaprep.hh"
 #include "core/planner/search/planaccess.hh"
+#include "core/planner/search/frontier.hh"
+#include "core/planner/search/heuristic.hh"
+#include "core/planner/search/statefingerprint.hh"
 #include "core/planner/plan.hh"
 #include "core/planner/stacknode.hh"
 #include "core/domain/domain.hh"
@@ -21,41 +33,32 @@
 #include "core/common/termTable.hh"
 #include "core/common/constants.hh"
 #include "core/common/clock.hh"
+#include <algorithm>
 #include <deque>
+#include <string>
+#include <unordered_set>
 #include <vector>
 #include <ctime>
 
 using namespace std;
 
-/** Undoes a generated context and frees it, as the DFS loop does on backtrack. */
-static void releaseContext(Plan * plan, const Domain * domain, StackNode * node)
-{
-    TaskNetwork * tasknetwork = PlanSearchAccess::taskNetwork(plan);
-    TPlan & currentPlan = PlanSearchAccess::currentPlan(plan);
-    STP * stp = PlanSearchAccess::stp(plan);
-
-    if ((int) (plan->getEngine()->getTermTable()->variables.size() - node->ttsize)
-            > LIMIT_GARBAGE)
-        plan->getEngine()->getTermTable()->performGarbageCollection(node->ttsize);
-    if (!domain->isTimed()) {
-        node->undo(tasknetwork, &currentPlan);
-    } else {
-        node->undo(tasknetwork, &currentPlan, stp);
-    }
-    delete node;
-}
-
 bool BreadthFirstSearch::search(Plan * plan)
 {
     vector<StackNode *> & stack = PlanSearchAccess::stack(plan);
     vector<StackNode *> & stack_copy = PlanSearchAccess::stackCopy(plan);
-    const Domain * domain = PlanSearchAccess::domain(plan);
     int & nodeCounter = PlanSearchAccess::nodeCounter(plan);
+    SearchMetrics & metrics = PlanSearchAccess::searchMetrics(plan);
+    const Frontier * frontierPort = PlanSearchAccess::frontier(plan);
+    const Heuristic * heuristic = PlanSearchAccess::heuristic(plan);
+    const bool lifo = frontierPort && string(frontierPort->name()) == "lifo";
 
     const int FLAG_EXPANSIONS_LIMIT = plan->FLAG_EXPANSIONS_LIMIT;
     const int FLAG_TLIMIT = plan->FLAG_TLIMIT;
     const bool FLAG_TREE = plan->FLAG_TREE;
     const clock_t TSTART = PlanSearchAccess::startTime(plan);
+    const PlannerRngState initialRng = PlanSearchAccess::randomState(plan);
+
+    metrics.iterations = 1;
 
     // Root task IDs, in the order the decomposition tree expands them
     if (FLAG_TREE) {
@@ -82,19 +85,41 @@ bool BreadthFirstSearch::search(Plan * plan)
         return false;
     };
 
-    // FIFO open list of paths: the sequence of child indices from the root.
+    // Expands a context during replay: regenerated nodes are not real search
+    // work, so nodeCounter is restored (limits and stats stay replay-free).
+    auto replayExpand = [&](StackNode * parent) -> StackNode * {
+        int saved = nodeCounter;
+        StackNode * child = PlanSearchAccess::expand(plan, parent);
+        nodeCounter = saved;
+        return child;
+    };
+
+    // Open list of paths: the sequence of child indices from the root.
     deque<vector<int> > frontier;
     frontier.push_back(vector<int>());
+    unordered_set<unsigned long long> visited;
+    visited.insert(configurationFingerprint(plan));
+    metrics.closed = (int) visited.size();
+    metrics.frontier_peak = 1;
 
     while (!frontier.empty()) {
         if (limitsHit())
             return false;
 
-        vector<int> path = frontier.front();
-        frontier.pop_front();
+        vector<int> path;
+        if (lifo) {
+            path = frontier.back();
+            frontier.pop_back();
+        } else {
+            path = frontier.front();
+            frontier.pop_front();
+        }
+        metrics.expanded++;
 
-        // Rewind to the initial plan state and replay the path from the root.
+        // Rewind to the initial plan state, restore the RNG state and replay
+        // the path from the root.
         PlanSearchAccess::restart(plan);
+        PlanSearchAccess::setRandomState(plan, initialRng);
         bool replayFailed = false;
 
         for (size_t depth = 0; depth < path.size() && !replayFailed; depth++) {
@@ -105,7 +130,7 @@ bool BreadthFirstSearch::search(Plan * plan)
             for (int k = 0; k <= want; k++) {
                 if (limitsHit())
                     return false;
-                target = PlanSearchAccess::expand(plan, parent);
+                target = replayExpand(parent);
                 if (!target) {
                     // The stored path no longer matches the tree (should not
                     // happen on deterministic domains): drop this frontier node.
@@ -113,7 +138,7 @@ bool BreadthFirstSearch::search(Plan * plan)
                     break;
                 }
                 if (k < want) {
-                    releaseContext(plan, domain, target);
+                    PlanSearchAccess::releaseContext(plan, target);
                     target = 0;
                 }
             }
@@ -131,8 +156,14 @@ bool BreadthFirstSearch::search(Plan * plan)
         if (replayFailed)
             continue;
 
-        // Enumerate the children of the reached context and queue them.
+        // Enumerate the children of the reached context, score them with the
+        // heuristic and queue the new configurations in frontier order.
         StackNode * parent = stack.back();
+        struct ScoredChild {
+            int index;
+            double score;
+        };
+        vector<ScoredChild> children;
         int childIndex = 0;
         while (true) {
             if (limitsHit())
@@ -140,6 +171,7 @@ bool BreadthFirstSearch::search(Plan * plan)
             StackNode * child = PlanSearchAccess::expand(plan, parent);
             if (!child)
                 break;
+            metrics.generated++;
 
             stack.push_back(child);
             stack_copy.push_back(child);
@@ -147,15 +179,51 @@ bool BreadthFirstSearch::search(Plan * plan)
                 return true;
             prepareAgenda(PlanSearchAccess::taskNetwork(plan), child);
 
-            vector<int> childPath(path);
-            childPath.push_back(childIndex++);
-            frontier.push_back(childPath);
+            int index = childIndex++;
+            unsigned long long fp = configurationFingerprint(plan);
+            if (visited.find(fp) != visited.end()) {
+                metrics.pruned++;
+            } else {
+                visited.insert(fp);
+                metrics.closed = (int) visited.size();
+                double score = heuristic ? heuristic->evaluate(plan, child) : 0.0;
+                ScoredChild sc;
+                sc.index = index;
+                sc.score = score;
+                children.push_back(sc);
+            }
 
             // Undo the child so the next call expands the next sibling of
             // `parent`, exactly as the DFS loop does on backtracking.
             stack.pop_back();
             stack_copy.pop_back();
-            releaseContext(plan, domain, child);
+            PlanSearchAccess::releaseContext(plan, child);
+        }
+
+        // Stable heuristic ordering of the generated children. For LIFO the
+        // lowest score must end at the back to be popped next.
+        stable_sort(children.begin(), children.end(),
+                [](const ScoredChild & a, const ScoredChild & b) {
+                    return a.score < b.score;
+                });
+        if (lifo) {
+            for (vector<ScoredChild>::reverse_iterator it = children.rbegin();
+                    it != children.rend(); ++it) {
+                vector<int> childPath(path);
+                childPath.push_back(it->index);
+                frontier.push_back(childPath);
+                metrics.frontier_peak = max(metrics.frontier_peak,
+                        (int) frontier.size());
+            }
+        } else {
+            for (vector<ScoredChild>::const_iterator it = children.begin();
+                    it != children.end(); ++it) {
+                vector<int> childPath(path);
+                childPath.push_back(it->index);
+                frontier.push_back(childPath);
+                metrics.frontier_peak = max(metrics.frontier_peak,
+                        (int) frontier.size());
+            }
         }
     }
     return false;
